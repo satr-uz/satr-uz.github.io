@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "games": [
   {
    "id": "grb",
@@ -41,6 +41,24 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605"
   },
   {
+   "id": "meltdown-crew",
+   "name": "Meltdown Crew",
+   "kind": "Matn (menyu, o'quv, qo'llanma)",
+   "version": "1.0.0",
+   "appid": "4824220",
+   "steam_dir": "Meltdown Crew",
+   "exe": "MeltdownCrew.exe",
+   "process": "MeltdownCrew-Win64-Shipping",
+   "launch": "steam",
+   "description": "Menyu, o'quv qismi va qo'llanma o'zbek tilida (829 ta matn). Qaysi til tanlanmasin, o'zbekcha chiqadi.",
+   "note": "O'yindagi raqamlar va birliklar o'zgartirilmagan. O'chirish uchun launcherdagi O'chirish tugmasi yetarli.",
+   "size": 1025442,
+   "sha256": "b4884c5d9ae282a59173b83024d943e8242946c59169811faee9abf19f83215a",
+   "updated": "2026-12-11",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/meltdown-crew-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/be20def0e7a94da0b6b512ed76841153554de996/header.jpg?t=1796918418"
+  },
+  {
    "id": "pc-store-simulator",
    "name": "PC Store Simulator Together",
    "kind": "Matn (BepInEx plagin)",
@@ -56,6 +74,23 @@
    "updated": "2026-12-10",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/pc-store-simulator-1.0.0.zip",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/ed4ad9ac6b819d4ea1a94ea3cbfdc919713ab0da/header.jpg?t=1796861983"
+  },
+  {
+   "id": "put-out-the-sun",
+   "name": "Put Out The Sun",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "5575420",
+   "steam_dir": "Put Out The Sun",
+   "exe": "PutOutTheSun.exe",
+   "launch": "direct",
+   "description": "100% tarjima (830 satr). Tillar ro'yxatida Türkçe o'rniga O'zbekcha chiqadi.",
+   "note": "O'yin ichida: Sozlamalar -> Til -> O'zbekcha.",
+   "size": 56555,
+   "sha256": "12c53d13c12acee56ca4e7cd6ec24f3ad099f808104835a4f208a096ec76e8f9",
+   "updated": "2026-12-11",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/put-out-the-sun-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6/header.jpg?t=1796827157"
   },
   {
    "id": "shred-a-billion",
