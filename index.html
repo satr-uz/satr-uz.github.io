@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SATR — O'zbekcha o'yinlar</title>
+<meta name="description" content="O'yinlar uchun o'zbekcha tarjima va dublyajlar. SATR launcher orqali bir bosishda o'rnating.">
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#12151d; --card:#161a24; --line:#232938;
+    --text:#eef1f6; --muted:#9aa4b5; --accent:#f5b400; --accent2:#ffcf4a; --hot:#e0402f; --ok:#34d399;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:22px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#111;font-style:normal;font-weight:900}
+  nav{display:flex;gap:6px;margin-left:12px}
+  nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+  nav a:hover{color:var(--text);background:var(--bg2)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;color:var(--text)}
+  .btn:hover{border-color:#3a4256}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#14110a}
+  .btn.primary:hover{background:var(--accent2)}
+  header .btn{margin-left:auto}
+
+  .hero{margin:28px 0 10px;border-radius:24px;border:1px solid #3a2a10;padding:44px 44px 40px;position:relative;overflow:hidden;
+        background:radial-gradient(900px 420px at 85% 20%,rgba(224,64,47,.45),transparent 60%),
+                   radial-gradient(600px 400px at 10% 110%,rgba(245,180,0,.18),transparent 60%),
+                   linear-gradient(120deg,#17120b,#1a0f12 55%,#250c0c)}
+  .tag{display:inline-block;background:var(--accent);color:#14110a;font-weight:800;font-size:12px;letter-spacing:.8px;padding:4px 10px;border-radius:8px}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:16px 0 12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;max-width:720px}
+  .hero p{color:#d6dbe4;max-width:620px;margin:0 0 22px}
+  .steps{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:10px 22px}
+  .steps li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+  .steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#14110a;font-size:13px}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;margin-top:28px;color:var(--muted);font-size:14px}
+  .stats strong{display:block;color:var(--text);font-size:24px}
+
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:42px 0 18px}
+  .bar h2{margin:0 auto 0 0;font-size:26px}
+  .chips{display:flex;gap:6px}
+  .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-weight:600;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--text);color:#111;border-color:var(--text)}
+  .search{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);min-width:220px;font:inherit;font-size:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px);border-color:#3a4256}
+  .card .img{aspect-ratio:460/215;background:#1d2230 center/cover no-repeat;position:relative}
+  .card .img span{position:absolute;left:10px;top:10px}
+  .card .ph{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-weight:900;font-size:20px;text-transform:uppercase;
+            color:rgba(255,255,255,.85);background:radial-gradient(400px 200px at 80% 0,rgba(224,64,47,.35),transparent 70%),linear-gradient(135deg,#1d2230,#2a1a14)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:7px;background:var(--accent);color:#14110a;text-transform:uppercase}
+  .badge.voice{background:var(--hot);color:#fff}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{margin:0;font-size:17px;line-height:1.3}
+  .card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+  .meta{display:flex;gap:12px;color:var(--muted);font-size:12.5px;margin-top:6px}
+  .meta b{color:var(--text);font-weight:600}
+  .card .row{display:flex;gap:8px;margin-top:10px}
+  .card .row .btn{flex:1;justify-content:center;padding:9px 10px;font-size:13px}
+  .empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:56px 0}
+  .how div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .how h3{margin:8px 0 6px;font-size:17px}
+  .how p{margin:0;color:var(--muted);font-size:14px}
+  .how em{font-style:normal;color:var(--accent);font-weight:900;font-size:22px}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:26px 0 40px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+  @media (max-width:700px){nav{display:none}.hero{padding:28px 22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><i>S</i>SATR</a>
+    <nav>
+      <a href="#oyinlar">O'yinlar</a>
+      <a href="#qanday">Qanday ishlaydi</a>
+      <a href="#savollar">Savollar</a>
+    </nav>
+    <a class="btn primary" href="SatrOnline.zip">⬇ Launcher</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">YANGI · ONLAYN KATALOG</span>
+    <h1>Sevimli o'yinlaringiz o'zbek tilida</h1>
+    <p>Tarjima va dublyajlar bitta kichik launcher orqali o'rnatiladi. Launcher atigi ~80 KB: har bir o'yin tarjimasi faqat siz «O'rnatish»ni bosganingizda internetdan yuklanadi.</p>
+    <ol class="steps">
+      <li><b>1</b>SATR launcherni yuklab oling</li>
+      <li><b>2</b>O'yinni ro'yxatdan tanlang</li>
+      <li><b>3</b>«O'rnatish» va o'zbekcha o'ynang</li>
+    </ol>
+    <div class="actions">
+      <a class="btn primary" href="SatrOnline.zip">⬇ Launcherni yuklab olish</a>
+      <a class="btn" href="#oyinlar">O'yinlar ro'yxati</a>
+    </div>
+    <div class="stats">
+      <div><strong id="stCount">—</strong>tarjima</div>
+      <div><strong id="stVoice">—</strong>ovozli</div>
+      <div><strong id="stDate">—</strong>yangilangan</div>
+    </div>
+  </section>
+
+  <div class="bar" id="oyinlar">
+    <h2>O'yinlar</h2>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">Hammasi</button>
+      <button class="chip" data-f="text">Matn</button>
+      <button class="chip" data-f="voice">Ovoz</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Qidirish...">
+  </div>
+  <div class="grid" id="grid"><div class="empty">Ro'yxat yuklanmoqda...</div></div>
+
+  <section class="how" id="qanday">
+    <div><em>01</em><h3>Kichik launcher</h3><p>Launcher ichida tarjimalar yo'q. U onlayn katalogni o'qiydi va faqat kerakli paketni yuklaydi.</p></div>
+    <div><em>02</em><h3>Xavfsiz o'rnatish</h3><p>Har bir paket SHA-256 bilan tekshiriladi. O'yinning asl fayllari zaxiraga olinadi va bir bosishda tiklanadi.</p></div>
+    <div><em>03</em><h3>Asl fayllar tarqatilmaydi</h3><p>Paketda faqat tarjimamiz va kichik patch bor. O'zgargan fayl sizning kompyuteringizda, o'yiningizning o'z fayllaridan yasaladi.</p></div>
+  </section>
+
+  <section class="how" id="savollar" style="margin-top:0">
+    <div><h3>O'yin yangilansa-chi?</h3><p>Launcher o'yin fayli versiyasini tekshiradi. Mos kelmasa o'rnatmaydi va yangi tarjima versiyasini kutishni aytadi.</p></div>
+    <div><h3>Qanday olib tashlayman?</h3><p>Launcherda «Olib tashlash» tugmasi: o'yin fayllari asl holiga qaytadi. Steam'dagi «Verify integrity» ham ishlaydi.</p></div>
+    <div><h3>O'yinni qayerdan olaman?</h3><p>Tarjimalar faqat Steam'dan sotib olingan asl o'yin uchun. O'yinning o'zi saytda tarqatilmaydi.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© SATR — havaskorlar tarjimasi. O'yin nomlari va rasmlari ularning egalariga tegishli.</span>
+    <span>Katalog: <a href="catalog.json" style="text-decoration:underline">catalog.json</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var all=[], filter='all', q='';
+  var grid=document.getElementById('grid');
+  function isVoice(g){return /ovoz|dublyaj/i.test((g.kind||'')+' '+(g.name||''))}
+  function size(b){if(b>=1073741824)return (b/1073741824).toFixed(1)+' GB';if(b>=1048576)return (b/1048576).toFixed(1)+' MB';return Math.max(1,Math.round(b/1024))+' KB'}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function render(){
+    grid.textContent='';
+    var list=all.filter(function(g){
+      if(filter==='voice'&&!isVoice(g))return false;
+      if(filter==='text'&&isVoice(g))return false;
+      return !q||(g.name+' '+(g.description||'')).toLowerCase().indexOf(q)>=0;
+    });
+    if(!list.length){grid.appendChild(el('div','empty','Hech narsa topilmadi.'));return}
+    list.forEach(function(g){
+      var c=el('article','card');
+      var img=el('div','img');
+      var ph=el('div','ph',g.name); img.appendChild(ph);
+      if(g.image){var probe=new Image();probe.onload=function(){img.style.backgroundImage='url("'+encodeURI(g.image)+'")';ph.remove()};probe.src=g.image}
+      var b=el('span'); b.appendChild(el('span','badge'+(isVoice(g)?' voice':''),isVoice(g)?'Ovoz':'Matn')); img.appendChild(b);
+      c.appendChild(img);
+      var body=el('div','body');
+      body.appendChild(el('h3',null,g.name));
+      body.appendChild(el('p',null,g.description||''));
+      var m=el('div','meta');
+      m.appendChild(el('span',null,g.kind||'Tarjima'));
+      var v=el('span'); v.appendChild(el('b',null,'v'+g.version)); m.appendChild(v);
+      m.appendChild(el('span',null,size(g.size)));
+      body.appendChild(m);
+      var row=el('div','row');
+      var a1=el('a','btn primary','Launcher orqali'); a1.href='SatrOnline.zip'; row.appendChild(a1);
+      if(g.appid){var a2=el('a','btn','Steam'); a2.href='https://store.steampowered.com/app/'+encodeURIComponent(g.appid)+'/'; a2.target='_blank'; a2.rel='noopener'; row.appendChild(a2)}
+      body.appendChild(row);
+      c.appendChild(body);
+      grid.appendChild(c);
+    });
+  }
+  document.getElementById('chips').addEventListener('click',function(e){
+    var t=e.target.closest('.chip'); if(!t)return;
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===t)});
+    filter=t.getAttribute('data-f'); render();
+  });
+  document.getElementById('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();render()});
+  fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
+    all=(c.games||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    document.getElementById('stCount').textContent=all.length;
+    document.getElementById('stVoice').textContent=all.filter(isVoice).length;
+    document.getElementById('stDate').textContent=c.updated||'—';
+    render();
+  }).catch(function(){
+    grid.textContent='';grid.appendChild(el('div','empty','Katalogni yuklab boʼlmadi (catalog.json). Sahifani veb-server orqali oching.'));
+  });
+})();
+</script>
+</body>
+</html>
