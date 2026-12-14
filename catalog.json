@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "games": [
   {
    "id": "grb",
@@ -39,6 +39,24 @@
    "updated": "2026-12-10",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/wukong-matn-1.0.0.zip",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605"
+  },
+  {
+   "id": "how-they-built-the-pyramids",
+   "name": "How They Built the Pyramids",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "5458210",
+   "steam_dir": "How They Built the Pyramids",
+   "exe": "Pyramid.exe",
+   "process": "Pyramid",
+   "launch": "steam",
+   "description": "100% tarjima (6518 satr): menyular, maslahatlar, binolar, Shabtilar, savdogar. Tillar ro'yxatida Türkçe o'rniga O'zbekcha chiqadi.",
+   "note": "O'yin ichida: Sozlamalar -> Til -> O'zbekcha. DIQQAT: o'yinning 2026-12-14 dagi versiyasi uchun; o'yin yangilansa, paketni ham yangilash kerak.",
+   "size": 163601,
+   "sha256": "c5a4dc1fd9769f9f302c0c3a6e587855285f2bc3901a502be63de14ccc926743",
+   "updated": "2026-12-14",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/how-they-built-the-pyramids-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/599d916ffb86b5b08f77205dff6b762d4a9ed836/header.jpg?t=1796980171"
   },
   {
    "id": "meltdown-crew",
