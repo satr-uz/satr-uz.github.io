@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "games": [
   {
    "id": "grb",
@@ -109,6 +109,24 @@
    "updated": "2026-12-11",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/put-out-the-sun-1.1.0.zip",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6/header.jpg?t=1796827157"
+  },
+  {
+   "id": "shift-at-midnight",
+   "name": "Shift At Midnight",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "3722330",
+   "steam_dir": "Shift At Midnight",
+   "exe": "ShiftAtMidnight.exe",
+   "process": "ShiftAtMidnight",
+   "launch": "steam",
+   "description": "100% tarjima (4634 satr): menyular, barcha xaridorlar bilan dialoglar, ID va mashina bazasi, gazeta, hujjatlar, Norbert iqtiboslari. Til menyusida Braziliya bayrog'i o'rnida O'zbekiston bayrog'i chiqadi.",
+   "note": "O'yin ichida: bosh menyu, o'ng yuqoridagi bayroqlardan O'zbekiston bayrog'ini tanlang. DIQQAT: o'yinning v1.2.0.1213.2231 versiyasi uchun; o'yin yangilansa, paketni ham yangilash kerak.",
+   "size": 1036073,
+   "sha256": "176b66b137f4d12eeb8af01b6b17d225ecb6b3cc28e36931f89f94555e466835",
+   "updated": "2026-12-15",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/shift-at-midnight-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/49ecbe3893d5369ffedb17dc3d14a47d702f883a/header_alt_assets_2.jpg?t=1797350071"
   },
   {
    "id": "shred-a-billion",
