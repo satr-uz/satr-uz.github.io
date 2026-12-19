@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-15",
+ "updated": "2026-12-19",
  "games": [
   {
    "id": "grb",
@@ -92,6 +92,24 @@
    "updated": "2026-12-10",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/pc-store-simulator-1.0.0.zip",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/ed4ad9ac6b819d4ea1a94ea3cbfdc919713ab0da/header.jpg?t=1796861983"
+  },
+  {
+   "id": "potato-please",
+   "name": "Potato Please",
+   "kind": "Ovoz + matn",
+   "version": "1.0.0",
+   "appid": "5266240",
+   "steam_dir": "Potato Please",
+   "exe": "PotatoPlease.exe",
+   "process": "PotatoPlease",
+   "launch": "steam",
+   "description": "100% tarjima (1588 satr): menyular, vazifalar, o'g'ilning xatlari, Varenka qishlog'i va Qarshilik maktublari, buyruqlar, yakunlar, subtitrlar. 32 ta karnay e'loni o'zbekcha ovozda (Navoiy TTS).",
+   "note": "O'yin ichida: Settings -> Language -> O'zbekcha (turkcha o'rnida). Karnay ovozi har qanday tilda o'zbekcha eshitiladi. O'yin yangilansa, paketni ham yangilash kerak.",
+   "size": 14210751,
+   "sha256": "8f6e8d2a5796dfb1918cc3defd4ba8bab5a3c4c17f3d18a5ee26104940fde8f7",
+   "updated": "2026-12-19",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/potato-please-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797677024"
   },
   {
    "id": "put-out-the-sun",
