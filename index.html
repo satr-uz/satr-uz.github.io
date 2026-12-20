@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#"><img src="logo-256.png" alt=""><span>SATR</span></a>
   <div class="links"><a href="#oyinlar">O'yinlar</a><a href="#yangiliklar">Yangiliklar</a><a href="#tezorada">Tez orada</a></div>
-  <a class="btn red sm cta" href="SatrOnline.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Yuklab olish</a>
+  <a class="btn red sm cta" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Yuklab olish</a>
 </div></nav>
 
 <header class="hero" id="hero">
@@ -165,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="tag">O'yinlaringiz o'zbek tilida</div>
     <h1 class="disp">SATR</h1>
     <p>Tarjima va dublyajlar — bitta tugma bilan.</p>
-    <div class="acts"><a class="btn red" href="SatrOnline.exe" download>SATR'ni yuklab olish</a></div>
+    <div class="acts"><a class="btn red" href="SATR-Setup.exe" download>SATR'ni yuklab olish</a></div>
   </div></div>
   <div class="dots" id="dots"></div>
 </header>
@@ -191,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2 class="disp">O'zbekcha o'ynashga tayyormisiz?</h2>
     <div class="steps"><span><b>1</b>Yuklab oling</span><span><b>2</b>O'yinni tanlang</span><span><b>3</b>O'zbekcha qiling</span></div>
   </div>
-  <div><a class="btn red" href="SatrOnline.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows · bepul</small></div>
+  <div><a class="btn red" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows · bepul</small></div>
 </div></div></div>
 
 <footer><div class="wrap"><span>© SATR — o'zbekcha o'yinlar</span><span>O'yinlar o'z egalariga tegishli. Biz faqat tarjima qilamiz.</span></div></footer>
@@ -246,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     t.appendChild(el('h1','disp',g.name));
     t.appendChild(el('p',null,g.description||"To'liq o'zbekcha tarjima."));
     var a=el('div','acts');
-    var b1=el('a','btn red',"O'zbekcha qilish");b1.href='SatrOnline.exe';b1.setAttribute('download','');
+    var b1=el('a','btn red',"O'zbekcha qilish");b1.href='SATR-Setup.exe';b1.setAttribute('download','');
     var b2=el('button','btn ghost','Batafsil');b2.onclick=function(){openGame(g)};
     a.appendChild(b1);a.appendChild(b2);t.appendChild(a);
     clearTimeout(timer);timer=setTimeout(function(){show(hi+1)},7000);
@@ -313,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       g.shots.forEach(function(u){var i=img(u.replace(/\.jpg(\?|$)/,'.600x338.jpg$1'),g.name);i.onclick=function(){$('lbimg').src=u;$('lb').classList.add('on')};sh.appendChild(i)});
       L.appendChild(sh);
     }
-    var b1=el('a','btn red',"O'zbekcha qilish");b1.href='SatrOnline.exe';b1.setAttribute('download','');R.appendChild(b1);
+    var b1=el('a','btn red',"O'zbekcha qilish");b1.href='SATR-Setup.exe';b1.setAttribute('download','');R.appendChild(b1);
     R.appendChild(el('p',null,"SATR launcherni yuklab oling, o'yinni toping va O'ZBEKCHA tugmasini yoqing."));
     if(g.appid){var b2=el('a','btn ghost','Steam sahifasi');b2.href='https://store.steampowered.com/app/'+g.appid+'/';b2.target='_blank';b2.rel='noopener';R.appendChild(b2)}
     body.appendChild(L);body.appendChild(R);m.appendChild(body);
