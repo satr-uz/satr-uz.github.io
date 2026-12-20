@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "games": [
   {
    "id": "grb",
@@ -13,13 +13,22 @@
    "exe": "GRB\\Binaries\\Win64\\GRBSteam-Win64-Shipping.exe",
    "process": "GRBSteam-Win64-Shipping",
    "launch": "direct",
-   "description": "418 ta matn: menyu, sozlamalar, yutuqlar, buyumlar, maslahatlar.",
-   "note": "Steam ochiq bo'lsin. O'yin ichida: Sozlamalar -> Umumiy -> Til -> O'zbekcha.",
+   "description": "Menyu, yutuqlar va maslahatlar — hammasi o'zbekcha.",
+   "note": "O'yinda: Sozlamalar → Umumiy → Til → O'zbekcha.",
    "size": 47441,
    "sha256": "85e1d62d9fc5ccac6a62f0c6c50af2dd840d3e8c3d237d800366795434976ef1",
    "updated": "2026-12-10",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/grb-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/5cdba8a2426b6ec9a84c834deeda41a59f2f1895/header.jpg?t=1796722594"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/5cdba8a2426b6ec9a84c834deeda41a59f2f1895/header.jpg?t=1796722594",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/23f6608b04c474c2657741e2c067979ed74337aa/library_capsule_2x.jpg?t=1796722594",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/f068d98c5d6119d89688daee9cde168d1da82584/library_hero.jpg?t=1796722594",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/5cdba8a2426b6ec9a84c834deeda41a59f2f1895/header.jpg?t=1796722594",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/a269798cc55f2f730b846afdd34cf556f52a7bba/ss_a269798cc55f2f730b846afdd34cf556f52a7bba.jpg?t=1796722594",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/474e7ecf0385c6ca909af4ac3c730a792d5ae9b2/ss_474e7ecf0385c6ca909af4ac3c730a792d5ae9b2.jpg?t=1796722594",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/9cc0a0d17f499c80249f740e71a504abfdaafb88/ss_9cc0a0d17f499c80249f740e71a504abfdaafb88.jpg?t=1796722594",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4018610/2c0fd2f6293450fa4df0f864f08df2038f7b0cbd/ss_2c0fd2f6293450fa4df0f864f08df2038f7b0cbd.jpg?t=1796722594"
+   ]
   },
   {
    "id": "wukong-matn",
@@ -33,12 +42,21 @@
    "launch": "steam",
    "args": "-culture=tr -fileopenlog",
    "description": "Menyu va subtitrlar o'zbek tilida.",
-   "note": "O'yin launcherdagi O'YNASH tugmasi orqali (-culture=tr) ochilishi kerak. Steam Launch Options ga ham -culture=tr yozsangiz bo'ladi.",
+   "note": "O'yinni SATR'dagi O'YNASH tugmasi bilan oching.",
    "size": 3386460,
    "sha256": "339131b6b502a94c494be4eb51acca97d2dcde2df7550f7b9976296ad5ff7f74",
    "updated": "2026-12-10",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/wukong-matn-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900_2x.jpg?t=1760601605",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg?t=1760601605",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_86c4b7462bba219a0d0b89931a35812b9f188976.jpg?t=1760601605",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_d9391ab31a4d15dddf7ba4949bfa44f5d9170580.jpg?t=1760601605",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_524a39da392ee83dde091033562bc719d46b5838.jpg?t=1760601605",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_968bbc9caceb7d798bd0c393e1e9b4c44ed6d835.jpg?t=1760601605"
+   ]
   },
   {
    "id": "how-they-built-the-pyramids",
@@ -50,13 +68,29 @@
    "exe": "Pyramid.exe",
    "process": "Pyramid",
    "launch": "steam",
-   "description": "100% tarjima (6518 satr): menyular, maslahatlar, binolar, Shabtilar, savdogar. Tillar ro'yxatida Türkçe o'rniga O'zbekcha chiqadi.",
-   "note": "O'yin ichida: Sozlamalar -> Til -> O'zbekcha. DIQQAT: o'yinning 2026-12-14 dagi versiyasi uchun; o'yin yangilansa, paketni ham yangilash kerak.",
+   "description": "Butun o'yin o'zbek tilida: menyular, binolar, maslahatlar.",
+   "note": "O'yinda: Sozlamalar → Til → O'zbekcha.",
    "size": 163601,
    "sha256": "c5a4dc1fd9769f9f302c0c3a6e587855285f2bc3901a502be63de14ccc926743",
    "updated": "2026-12-14",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/how-they-built-the-pyramids-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/599d916ffb86b5b08f77205dff6b762d4a9ed836/header.jpg?t=1796980171"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/599d916ffb86b5b08f77205dff6b762d4a9ed836/header.jpg?t=1796980171",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/2066be0cfe7480e75c714968d1946369c95cfa21/library_capsule_2x.jpg?t=1796980171",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/3c187147f9dddb8c962e0a93cdc97d45ca7d0851/library_hero.jpg?t=1796980171",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/599d916ffb86b5b08f77205dff6b762d4a9ed836/header.jpg?t=1796980171",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/1843efe1288f88415a109fa250d5294bcf5de7c4/ss_1843efe1288f88415a109fa250d5294bcf5de7c4.jpg?t=1796980171",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/1112b6725f85df2fefb7f5e9bed47d25957f1346/ss_1112b6725f85df2fefb7f5e9bed47d25957f1346.jpg?t=1796980171",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/70929358ae26ba652c62d47bf1deaaaf25dbf034/ss_70929358ae26ba652c62d47bf1deaaaf25dbf034.jpg?t=1796980171",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/6e59863996858acfc65c7f2589b16cf15dfe5047/ss_6e59863996858acfc65c7f2589b16cf15dfe5047.jpg?t=1796980171"
+   ],
+   "detect": [
+    {
+     "path": "Pyramid_Data/sharedassets0.assets",
+     "src_size": 233895448,
+     "dst_size": 234376160
+    }
+   ]
   },
   {
    "id": "meltdown-crew",
@@ -68,13 +102,22 @@
    "exe": "MeltdownCrew.exe",
    "process": "MeltdownCrew-Win64-Shipping",
    "launch": "steam",
-   "description": "Menyu, o'quv qismi va qo'llanma o'zbek tilida (829 ta matn). Qaysi til tanlanmasin, o'zbekcha chiqadi.",
-   "note": "O'yindagi raqamlar va birliklar o'zgartirilmagan. O'chirish uchun launcherdagi O'chirish tugmasi yetarli.",
+   "description": "Menyu, o'quv qismi va qo'llanma o'zbekcha.",
+   "note": "Qaysi til tanlansa ham o'zbekcha chiqadi.",
    "size": 1025442,
    "sha256": "b4884c5d9ae282a59173b83024d943e8242946c59169811faee9abf19f83215a",
    "updated": "2026-12-11",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/meltdown-crew-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/be20def0e7a94da0b6b512ed76841153554de996/header.jpg?t=1796918418"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/be20def0e7a94da0b6b512ed76841153554de996/header.jpg?t=1796918418",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/337565c49ba314a1d007a587e89cf317d03e56f3/library_capsule_2x.jpg?t=1797351055",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/7f54b1229881fc2182537ac658c8892060396638/library_hero.jpg?t=1797351055",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/be20def0e7a94da0b6b512ed76841153554de996/header.jpg?t=1797351055",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/5c3b1d404e462d72eaefdec0318064e11cde47fa/ss_5c3b1d404e462d72eaefdec0318064e11cde47fa.jpg?t=1797351055",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/9afcec7ae332bd0745a94da4a0b21d754a951c88/ss_9afcec7ae332bd0745a94da4a0b21d754a951c88.jpg?t=1797351055",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/e1dc69ea58d5df9dc5754f058cacdcd5034610d3/ss_e1dc69ea58d5df9dc5754f058cacdcd5034610d3.jpg?t=1797351055",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/d8a2bc05c9a866584698dae021a0fe94bdf2bb93/ss_d8a2bc05c9a866584698dae021a0fe94bdf2bb93.jpg?t=1797351055"
+   ]
   },
   {
    "id": "pc-store-simulator",
@@ -85,13 +128,22 @@
    "steam_dir": "PC Store SIm - Copy",
    "exe": "PC Store Simulator Together.exe",
    "launch": "direct",
-   "description": "BepInEx + UzLang plagini orqali o'zbekcha matn.",
-   "note": "Papkada boshqa BepInEx modlari bo'lsa, ular bilan to'qnashishi mumkin.",
+   "description": "O'yin matnlari o'zbek tilida.",
+   "note": "Boshqa BepInEx modlari bilan to'qnashishi mumkin.",
    "size": 736028,
    "sha256": "0b9e2c9c4bf16c4f97ac768b0e74aa8068fbb3dbe5558b5eeedfec327997e3ab",
    "updated": "2026-12-10",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/pc-store-simulator-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/ed4ad9ac6b819d4ea1a94ea3cbfdc919713ab0da/header.jpg?t=1796861983"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/ed4ad9ac6b819d4ea1a94ea3cbfdc919713ab0da/header.jpg?t=1796861983",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/04df7190928865e0e70b8a8804c1d1b135cbc563/library_capsule_2x.jpg?t=1796861983",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/83ef5a38894e81c58d90bdd3821777f9339d37ce/library_hero.jpg?t=1796861983",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/ed4ad9ac6b819d4ea1a94ea3cbfdc919713ab0da/header.jpg?t=1796861983",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/265fd7b72e4629fe122b7499d9dddedfe0907a8e/ss_265fd7b72e4629fe122b7499d9dddedfe0907a8e.jpg?t=1796861983",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/1a844870097a3178d35f5c9c9a0330683066b141/ss_1a844870097a3178d35f5c9c9a0330683066b141.jpg?t=1796861983",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/08a498c39374bcf18a02a8f3116b762529a2146e/ss_08a498c39374bcf18a02a8f3116b762529a2146e.jpg?t=1796861983",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4990940/c4778897a79aeb7db268d63ea5e7c9bfae1d7293/ss_c4778897a79aeb7db268d63ea5e7c9bfae1d7293.jpg?t=1796861983"
+   ]
   },
   {
    "id": "potato-please",
@@ -103,13 +155,39 @@
    "exe": "PotatoPlease.exe",
    "process": "PotatoPlease",
    "launch": "steam",
-   "description": "100% tarjima (1588 satr): menyular, vazifalar, o'g'ilning xatlari, Varenka qishlog'i va Qarshilik maktublari, buyruqlar, yakunlar, subtitrlar. 32 ta karnay e'loni o'zbekcha ovozda (Navoiy TTS).",
-   "note": "O'yin ichida: Settings -> Language -> O'zbekcha (turkcha o'rnida). Karnay ovozi har qanday tilda o'zbekcha eshitiladi. O'yin yangilansa, paketni ham yangilash kerak.",
+   "description": "Butun o'yin o'zbekcha, karnay e'lonlari esa o'zbekcha ovozda!",
+   "note": "O'yinda: Settings → Language → O'zbekcha.",
    "size": 14210751,
    "sha256": "8f6e8d2a5796dfb1918cc3defd4ba8bab5a3c4c17f3d18a5ee26104940fde8f7",
    "updated": "2026-12-19",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/potato-please-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797677024"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797677024",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/612d69b23adfba309b22e13531525430bb6f302e/library_capsule_2x.jpg?t=1797677024",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/afed59b301d35797d60504b76f796e6bb5f97d1e/library_hero.jpg?t=1797677024",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797677024",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/e570cff7a205de985b4cf4be1227a844daeba913/ss_e570cff7a205de985b4cf4be1227a844daeba913.jpg?t=1797677024",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/ba165529f1e1e51617e4f7d77e4002848dd16cb0/ss_ba165529f1e1e51617e4f7d77e4002848dd16cb0.jpg?t=1797677024",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/8092eb01f00c8904619d69b36b410e62a99a464d/ss_8092eb01f00c8904619d69b36b410e62a99a464d.jpg?t=1797677024",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/417c17c016cfdf5d4485657ace9710e4cff7a0b7/ss_417c17c016cfdf5d4485657ace9710e4cff7a0b7.jpg?t=1797677024"
+   ],
+   "detect": [
+    {
+     "path": "PotatoPlease_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-turkish_assets_all.bundle",
+     "src_size": 45271,
+     "dst_size": 46327
+    },
+    {
+     "path": "PotatoPlease_Data/StreamingAssets/aa/StandaloneWindows64/localization-locales_assets_all.bundle",
+     "src_size": 3779,
+     "dst_size": 3788
+    },
+    {
+     "path": "PotatoPlease_Data/sharedassets0.assets",
+     "src_size": 17758176,
+     "dst_size": 17756216
+    }
+   ]
   },
   {
    "id": "put-out-the-sun",
@@ -120,13 +198,22 @@
    "steam_dir": "Put Out The Sun",
    "exe": "PutOutTheSun.exe",
    "launch": "direct",
-   "description": "100% tarjima (830 satr). Tillar ro'yxatida Türkçe o'rniga O'zbekcha chiqadi. O'yin yangilansa ham o'rnatiladi.",
-   "note": "O'yin ichida: Sozlamalar -> Til -> O'zbekcha.",
+   "description": "Butun o'yin o'zbek tilida.",
+   "note": "O'yinda: Sozlamalar → Til → O'zbekcha.",
    "size": 17412,
    "sha256": "2a7971575f96d14ef15b5a5ebce4f1c20ff8cdfc8f92deeb514f5acea736de8a",
    "updated": "2026-12-11",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/put-out-the-sun-1.1.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6/header.jpg?t=1796827157"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6/header.jpg?t=1796827157",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/6c8c00b5621983fb0858f4e20d431e561cfe213e/library_capsule_2x.jpg?t=1796827157",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c188521abbd1cdf155a5f587fa0b86a024ea47bc/library_hero.jpg?t=1796827157",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6/header.jpg?t=1796827157",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/0d8d7c88bfa01093199f0400225b8ac9eb8c2e9e/ss_0d8d7c88bfa01093199f0400225b8ac9eb8c2e9e.jpg?t=1796827157",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/fb2990c0abf111e4f636e87458bc5b35975ff38a/ss_fb2990c0abf111e4f636e87458bc5b35975ff38a.jpg?t=1796827157",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/7cbd695117fb1995eb650a25855b897f827b330a/ss_7cbd695117fb1995eb650a25855b897f827b330a.jpg?t=1796827157",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/404c54e091316dd30bab551e813e4723d82e6659/ss_404c54e091316dd30bab551e813e4723d82e6659.jpg?t=1796827157"
+   ]
   },
   {
    "id": "shift-at-midnight",
@@ -138,13 +225,39 @@
    "exe": "ShiftAtMidnight.exe",
    "process": "ShiftAtMidnight",
    "launch": "steam",
-   "description": "100% tarjima (4634 satr): menyular, barcha xaridorlar bilan dialoglar, ID va mashina bazasi, gazeta, hujjatlar, Norbert iqtiboslari. Til menyusida Braziliya bayrog'i o'rnida O'zbekiston bayrog'i chiqadi.",
-   "note": "O'yin ichida: bosh menyu, o'ng yuqoridagi bayroqlardan O'zbekiston bayrog'ini tanlang. DIQQAT: o'yinning v1.2.0.1213.2231 versiyasi uchun; o'yin yangilansa, paketni ham yangilash kerak.",
+   "description": "Barcha dialoglar, hujjatlar va gazetalar o'zbekcha.",
+   "note": "Bosh menyuda O'zbekiston bayrog'ini tanlang.",
    "size": 1036073,
    "sha256": "176b66b137f4d12eeb8af01b6b17d225ecb6b3cc28e36931f89f94555e466835",
    "updated": "2026-12-15",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/shift-at-midnight-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/49ecbe3893d5369ffedb17dc3d14a47d702f883a/header_alt_assets_2.jpg?t=1797350071"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/49ecbe3893d5369ffedb17dc3d14a47d702f883a/header_alt_assets_2.jpg?t=1797350071",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/9fdceef732cd423e09d526ae9950dfd2ad7fd880/library_capsule_2x.jpg?t=1797350071",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/148883858f7f3f286248bb7964e8129a368268cb/library_hero.jpg?t=1797350071",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/49ecbe3893d5369ffedb17dc3d14a47d702f883a/header_alt_assets_2.jpg?t=1797350071",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/a7b10d3b321f42e8b8c0c75a1c6202802ecd6f21/ss_a7b10d3b321f42e8b8c0c75a1c6202802ecd6f21.jpg?t=1797350071",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/1c62449628755efbfd72771d8864b3d94975ddb2/ss_1c62449628755efbfd72771d8864b3d94975ddb2.jpg?t=1797350071",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/96c8fbdfc9efd6fa203febc03ab1c3f77957c544/ss_96c8fbdfc9efd6fa203febc03ab1c3f77957c544.jpg?t=1797350071",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3722330/4aec47aa49aa7225a2f84ec4d02f514b7efb0f08/ss_4aec47aa49aa7225a2f84ec4d02f514b7efb0f08.jpg?t=1797350071"
+   ],
+   "detect": [
+    {
+     "path": "ShiftAtMidnight_Data/StreamingAssets/Car Database BR PORTUGESE.json",
+     "src_size": 18264,
+     "dst_size": 18732
+    },
+    {
+     "path": "ShiftAtMidnight_Data/StreamingAssets/Dialogue BR PORTUGESE.json",
+     "src_size": 800876,
+     "dst_size": 866628
+    },
+    {
+     "path": "ShiftAtMidnight_Data/StreamingAssets/ID Database BR PORTUGESE.json",
+     "src_size": 147480,
+     "dst_size": 162860
+    }
+   ]
   },
   {
    "id": "shred-a-billion",
@@ -155,14 +268,78 @@
    "steam_dir": "SHRED A BILLION",
    "exe": "ShredABillion.exe",
    "launch": "direct",
-   "description": "100% tarjima (2929 satr). Tillar ro'yxatida Türkçe o'rniga O'zbekcha chiqadi. O'yin yangilansa ham o'rnatiladi.",
-   "note": "O'yin ichida tillar ro'yxatidan O'zbekcha ni tanlang.",
+   "description": "Butun o'yin o'zbek tilida.",
+   "note": "O'yinda tillar ro'yxatidan O'zbekcha ni tanlang.",
    "size": 44055,
    "sha256": "a2a1ce5209c3ecd78f2b7ad0feffe3274f6d561b3b37ae17f898ee821983aa86",
    "updated": "2026-12-11",
    "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/shred-a-billion-1.1.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/4584864fda356b4d391b69cc2c0ea73bc286db3d/header.jpg?t=1796396945"
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/4584864fda356b4d391b69cc2c0ea73bc286db3d/header.jpg?t=1796396945",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/536098b8f31bf6d560dfedd7127b5c9374eb0a45/library_capsule_2x.jpg?t=1797741525",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/6d1390813ec600cf449d65dd01998c3102837634/library_hero.jpg?t=1797741525",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/4584864fda356b4d391b69cc2c0ea73bc286db3d/header.jpg?t=1797741525",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/ac0de7cdf6a9aa064000536aba49f7ea014cd44b/ss_ac0de7cdf6a9aa064000536aba49f7ea014cd44b.jpg?t=1797741525",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/66703eecc8a0f6cc927218e0cf6aeb08582c0b15/ss_66703eecc8a0f6cc927218e0cf6aeb08582c0b15.jpg?t=1797741525",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/6ad9bd8ad124ac4b627d82f71ebfc6a7519c53b4/ss_6ad9bd8ad124ac4b627d82f71ebfc6a7519c53b4.jpg?t=1797741525",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/fdd88dbeb9e7c00f90dea08445f82ea8e51a2e7d/ss_fdd88dbeb9e7c00f90dea08445f82ea8e51a2e7d.jpg?t=1797741525"
+   ]
   }
  ],
- "site": "https://satr-uz.github.io/"
+ "site": "https://satr-uz.github.io/",
+ "news": [
+  {
+   "date": "2026-12-20",
+   "title": "Yangi SATR launcher",
+   "text": "Bitta fayl, yangi dizayn. Kompyuteringizdagi o'yinlarni o'zi topadi, tarjimani bitta tugma bilan yoqadi va o'yin yangilansa o'zi tuzatadi."
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Potato Please endi o'zbekcha — ovozi bilan!",
+   "text": "Butun o'yin o'zbek tilida, karnay e'lonlari esa o'zbekcha ovozda.",
+   "game": "potato-please"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Shift At Midnight o'zbek tilida",
+   "text": "Qo'rqinchli tungi smena endi to'liq o'zbekcha.",
+   "game": "shift-at-midnight"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Meltdown Crew va Put Out The Sun qo'shildi",
+   "text": "Ikki yangi o'yin katalogda.",
+   "game": "meltdown-crew"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "SATR ishga tushdi",
+   "text": "O'zbekcha o'yinlar endi bitta joyda."
+  }
+ ],
+ "soon": [
+  {
+   "name": "Black Myth: Wukong",
+   "appid": "2358720",
+   "kind": "Ovoz + matn",
+   "text": "To'liq o'zbekcha ovoz va matn",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900_2x.jpg?t=1760601605",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg?t=1760601605",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605"
+  },
+  {
+   "name": "Marvel's Spider-Man 2",
+   "appid": "2651280",
+   "kind": "Ovoz + matn",
+   "text": "To'liq o'zbekcha ovoz va matn",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/6fa28738ef8cde05390d3f0a9b942185b5763cbd/library_600x900_2x.jpg?t=1763569811",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/064f792bf6582163f276aa5a648107830f858d5e/library_hero.jpg?t=1763569811",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811"
+  }
+ ],
+ "launcher": {
+  "build": 5,
+  "url": "https://satr-uz.github.io/SatrOnline.exe",
+  "sha256": "685068c4abdecebcd526c739c66481d007e59a097d64f52964f6e102364a22dc"
+ }
 }
