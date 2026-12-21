@@ -338,8 +338,9 @@
   }
  ],
  "launcher": {
-  "build": 5,
+  "build": 6,
   "url": "https://satr-uz.github.io/SatrOnline.exe",
-  "sha256": "9e59bb766e205f65c98dedb56f63ded1be3e5456f96a6d6da23269268e2d3bd1"
- }
+  "sha256": "ff3458e88c4868ee0694aeba5a5edad52fb38da281ee80f4a17afc3eda2e8572"
+ },
+ "stats": "https://satr-uz.goatcounter.com/count"
 }
