@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SATR — Boshqaruv</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#0a0b10;--deep:#06070b;--card:#14161f;--card2:#1f222e;--line:#282c3a;--txt:#f4f6fa;--txt2:#c8ceda;--mut:#828ca0;--red:#e8142e;--red2:#ff3c54;--gold:#fbbf24;--ok:#2ecc8a;--body:"Inter","Segoe UI",system-ui,sans-serif;--disp:"Oswald","Bahnschrift SemiBold Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 22px}
+h1{font-family:var(--disp);font-size:38px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;font:600 14px var(--body);color:#fff;background:rgba(255,255,255,.08);text-decoration:none}
+.btn:hover{background:rgba(255,255,255,.16)}.btn.red{background:var(--red)}.btn.gold{background:rgba(251,191,36,.18);color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card b{display:block;font:700 34px var(--disp)}.card span{color:var(--mut);font-size:13px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input.q{width:100%;max-width:360px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:#fff;padding:0 14px;font:inherit;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}
+th{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--card2)}
+td img{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.gold{color:var(--gold)}
+.msg{padding:40px;text-align:center;color:var(--txt2)}
+@media(max-width:800px){.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>SATR boshqaruv paneli</h1><div id="who"></div></div>
+  <div id="main"><div class="msg">Yuklanmoqda...</div></div>
+</div>
+<script type="module">
+import { auth, db } from "./auth.js";
+import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { collection, getDocs, query, orderBy, limit, doc, updateDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+const ts = v => v && v.toDate ? v.toDate() : null;
+const fmt = d => d ? d.toLocaleDateString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + d.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }) : '—';
+let users = [];
+
+function card(n, t) { const c = el('div', 'card'); c.appendChild(el('b', null, String(n))); c.appendChild(el('span', null, t)); return c; }
+
+function render() {
+  const m = $('main'); m.textContent = '';
+  const now = Date.now(), day = 864e5;
+  const cards = el('div', 'cards');
+  cards.appendChild(card(users.length, 'Jami foydalanuvchilar'));
+  cards.appendChild(card(users.filter(u => ts(u.created) && now - ts(u.created) < day).length, "Oxirgi 24 soatda ro'yxatdan o'tgan"));
+  cards.appendChild(card(users.filter(u => ts(u.created) && now - ts(u.created) < 7 * day).length, "7 kunda ro'yxatdan o'tgan"));
+  cards.appendChild(card(users.filter(u => ts(u.lastSeen) && now - ts(u.lastSeen) < 7 * day).length, '7 kunda saytga kirgan'));
+  cards.appendChild(card(users.filter(u => u.donor).length, "Qo'llab-quvvatlovchilar"));
+  m.appendChild(cards);
+  const ln = el('div', 'links');
+  const a1 = el('a', 'btn', 'Sayt va launcher statistikasi (GoatCounter)'); a1.href = 'https://satr-uz.goatcounter.com'; a1.target = '_blank'; ln.appendChild(a1);
+  const a2 = el('a', 'btn', 'Firebase konsoli'); a2.href = 'https://console.firebase.google.com/project/satr-uz/overview'; a2.target = '_blank'; ln.appendChild(a2);
+  m.appendChild(ln);
+  const q = el('input', 'q'); q.placeholder = 'Ism, nik yoki email bo\'yicha qidirish...'; m.appendChild(q);
+  const tb = el('table'); const hd = el('tr');
+  ['', 'Ism', 'Nik', 'Email', "Ro'yxatdan o'tgan", 'Oxirgi kirish', 'Ro\'yxatda?', 'Xayriyachi'].forEach((h, i) => { const t = el('th', i === 3 || i === 5 ? 'hide' : null, h); hd.appendChild(t); });
+  tb.appendChild(hd); const body = el('tbody'); tb.appendChild(body); m.appendChild(tb);
+  function rows() {
+    body.textContent = ''; const s = q.value.trim().toLowerCase();
+    users.filter(u => !s || [u.name, u.nick, u.email].some(v => (v || '').toLowerCase().includes(s))).forEach(u => {
+      const tr = el('tr');
+      const td0 = el('td'); if (u.photo) { const i = el('img'); i.src = u.photo; i.referrerPolicy = 'no-referrer'; td0.appendChild(i); } tr.appendChild(td0);
+      tr.appendChild(el('td', null, u.name || '—'));
+      tr.appendChild(el('td', u.donor ? 'gold' : null, (u.donor ? '★ ' : '') + (u.nick || '—')));
+      tr.appendChild(el('td', 'hide mut', u.email || ''));
+      tr.appendChild(el('td', 'mut', fmt(ts(u.created))));
+      tr.appendChild(el('td', 'hide mut', fmt(ts(u.lastSeen))));
+      tr.appendChild(el('td', u.showDonor ? 'ok' : 'mut', u.showDonor ? 'ha' : "yo'q"));
+      const td = el('td'); const b = el('button', 'btn ' + (u.donor ? 'gold' : ''), u.donor ? '★ Ha (olib tashlash)' : 'Belgilash');
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          const nd = !u.donor;
+          await updateDoc(doc(db, 'users', u.id), { donor: nd });
+          if (nd && u.showDonor) await setDoc(doc(db, 'donors', u.id), { nick: (u.nick || u.name || '').slice(0, 24), since: serverTimestamp() });
+          else await deleteDoc(doc(db, 'donors', u.id));
+          u.donor = nd; render();
+        } catch (e) { alert('Xato: ' + (e.code || e.message)); b.disabled = false; }
+      };
+      td.appendChild(b); tr.appendChild(td); body.appendChild(tr);
+    });
+  }
+  q.oninput = rows; rows();
+}
+
+async function load() {
+  $('main').innerHTML = '<div class="msg">Yuklanmoqda...</div>';
+  try {
+    const s = await getDocs(query(collection(db, 'users'), orderBy('created', 'desc'), limit(5000)));
+    users = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    render();
+  } catch (e) {
+    $('main').innerHTML = '';
+    $('main').appendChild(el('div', 'msg', e.code === 'permission-denied' ? "Bu sahifa faqat administrator uchun." : "Yuklab bo'lmadi: " + (e.code || e.message)));
+  }
+}
+
+onAuthStateChanged(auth, u => {
+  const w = $('who'); w.textContent = '';
+  if (!u) {
+    const b = el('button', 'btn red', 'Google bilan kirish'); b.onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => {}); w.appendChild(b);
+    $('main').innerHTML = '<div class="msg">Kirish uchun Google hisobingizdan foydalaning.</div>';
+    return;
+  }
+  w.appendChild(el('span', 'mut', (u.email || '') + '  '));
+  const o = el('button', 'btn', 'Chiqish'); o.onclick = () => signOut(auth); w.appendChild(o);
+  load();
+});
+</script>
+</body>
+</html>

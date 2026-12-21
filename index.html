@@ -202,7 +202,12 @@ document.addEventListener('click',function(e){
   <div><a class="btn red" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows · bepul</small></div>
 </div></div></div>
 
-<footer><div class="wrap"><span>© SATR — o'zbekcha o'yinlar</span><span>O'yinlar o'z egalariga tegishli. Biz faqat tarjima qilamiz.</span><span>Sayt va launcher faqat anonim statistika yig'adi (tashriflar soni). Cookie va shaxsiy ma'lumot yo'q.</span></div></footer>
+<section id="qollab" style="display:none"><div class="wrap">
+<div class="head"><h2 class="disp">Qo'llab-quvvatlovchilar</h2></div>
+<div class="donors" id="donors"></div>
+</div></section>
+
+<footer><div class="wrap"><span>© SATR — o'zbekcha o'yinlar</span><span>O'yinlar o'z egalariga tegishli. Biz faqat tarjima qilamiz.</span><span>Sayt va launcher faqat anonim statistika yig'adi (tashriflar soni). Kirish ixtiyoriy.</span><span><a href="maxfiylik.html" style="color:inherit">Maxfiylik siyosati</a></span></div></footer>
 
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="lb" id="lb"><img id="lbimg" alt=""></div>
@@ -342,5 +347,6 @@ document.addEventListener('click',function(e){
   }).catch(function(){$('grid').textContent='';$('grid').appendChild(el('div','empty',"Ro'yxatni yuklab bo'lmadi. Sahifani yangilang."))});
 })();
 </script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
