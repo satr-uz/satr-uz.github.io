@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "games": [
   {
    "id": "grb",
@@ -91,6 +91,46 @@
      "dst_size": 234376160
     }
    ]
+  },
+  {
+   "id": "spiderman2-ovoz",
+   "name": "Marvel's Spider-Man 2",
+   "kind": "Ovoz + matn",
+   "version": "1.0.0",
+   "appid": "2651280",
+   "steam_dir": "Marvel's Spider-Man 2",
+   "exe": "Spider-Man2.exe",
+   "process": "Spider-Man2",
+   "launch": "direct",
+   "description": "To'liq subtitrlar va qahramonlarning o'zbekcha ovozi. Ko'chadagi piyodalar hozircha inglizcha, ular keyingi yangilanishda qo'shiladi.",
+   "size": 1249155582,
+   "sha256": "d51d6ca565508d6851f92cce3fca196c75e5dd1db780c519b81cd16eb62ab337",
+   "updated": "2026-12-22",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman2-ovoz-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/6fa28738ef8cde05390d3f0a9b942185b5763cbd/library_600x900_2x.jpg?t=1763569811",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/064f792bf6582163f276aa5a648107830f858d5e/library_hero.jpg?t=1763569811",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/ss_e4b67059ddedaeebd91fce113745f3eb99736f56.jpg?t=1763569811",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/ss_b4be948946130b7e140be82f24f1f9ccefae9117.jpg?t=1763569811",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/ss_f4140ba12158b812d9c1adc86c484d8e84b92e92.jpg?t=1763569811",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/ss_7ef8bc176702470fdc73f62f8e537c3912e70444.jpg?t=1763569811"
+   ],
+   "disk": 1871500327,
+   "detect": [
+    {
+     "path": "toc",
+     "src_size": 51320140,
+     "dst_size": 51320268
+    },
+    {
+     "path": "d/localization",
+     "src_size": 103772795,
+     "dst_size": 103632187
+    }
+   ],
+   "note": "O'yinda ovoz va matn tili inglizcha tursin: o'zbekchasi shuning o'rnida chiqadi. Hajmi 1,2 GB."
   },
   {
    "id": "meltdown-crew",
@@ -287,7 +327,14 @@
   }
  ],
  "site": "https://satr-uz.github.io/",
+ "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2026-12-22",
+   "title": "Marvel's Spider-Man 2 endi o'zbekcha!",
+   "text": "O'zbekcha dublyaj va subtitrlar tayyor. Ko'chadagi odamlarning gaplari keyingi yangilanishda qo'shiladi.",
+   "game": "spiderman2-ovoz"
+  },
   {
    "date": "2026-12-20",
    "title": "Yangi SATR launcher",
@@ -326,21 +373,11 @@
    "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900_2x.jpg?t=1760601605",
    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg?t=1760601605",
    "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605"
-  },
-  {
-   "name": "Marvel's Spider-Man 2",
-   "appid": "2651280",
-   "kind": "Ovoz + matn",
-   "text": "To'liq o'zbekcha ovoz va matn",
-   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/6fa28738ef8cde05390d3f0a9b942185b5763cbd/library_600x900_2x.jpg?t=1763569811",
-   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/064f792bf6582163f276aa5a648107830f858d5e/library_hero.jpg?t=1763569811",
-   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811"
   }
  ],
  "launcher": {
-  "build": 6,
+  "build": 7,
   "url": "https://satr-uz.github.io/SatrOnline.exe",
-  "sha256": "ff3458e88c4868ee0694aeba5a5edad52fb38da281ee80f4a17afc3eda2e8572"
- },
- "stats": "https://satr-uz.goatcounter.com/count"
+  "sha256": "45d4922af64fd3cd2c233c00c682ca32f786039ad490209cf98d4c93580df4bb"
+ }
 }
