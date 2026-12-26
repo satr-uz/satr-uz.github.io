@@ -351,11 +351,52 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/6ad9bd8ad124ac4b627d82f71ebfc6a7519c53b4/ss_6ad9bd8ad124ac4b627d82f71ebfc6a7519c53b4.jpg?t=1797741525",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/fdd88dbeb9e7c00f90dea08445f82ea8e51a2e7d/ss_fdd88dbeb9e7c00f90dea08445f82ea8e51a2e7d.jpg?t=1797741525"
    ]
+  },
+  {
+   "id": "summits-wrong",
+   "name": "Summit's Wrong",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "5672650",
+   "steam_dir": "Summit's Wrong",
+   "exe": "SummitsWrong\\Binaries\\Win64\\SummitsWrong-Win64-Shipping.exe",
+   "process": "SummitsWrong-Win64-Shipping",
+   "launch": "steam",
+   "description": "Butun o'yin o'zbek tilida: menyular, sayyoh gaplari, ratsiya va rasmli qo'llanma.",
+   "note": "O'yinda: Settings → Game → Language → O'zbekcha.",
+   "size": 9353970,
+   "sha256": "e416d1d5a4410f2633036e5054584f60d1e988ebb2512d6d44c8213dcdaeffa5",
+   "updated": "2026-12-26",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/summits-wrong-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/97899ce4c9d5200c12d0c11be6bbb9c00a12374e/header.jpg?t=1798302026",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/ea7215d1cceda07f9a28963f3ed08caa55d0dc84/library_capsule_2x.jpg?t=1798302026",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/ef80bc5b36ce274060f80586e936fd5f7cb9d6a0/library_hero.jpg?t=1798302026",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/97899ce4c9d5200c12d0c11be6bbb9c00a12374e/header.jpg?t=1798302026",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/4688d0c8fee37124aecbd8c649b626787aff2f2d/ss_4688d0c8fee37124aecbd8c649b626787aff2f2d.jpg?t=1798302026",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/d86d05c77904be28d7f2a4cd959b315486831678/ss_d86d05c77904be28d7f2a4cd959b315486831678.jpg?t=1798302026",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/cce14f6658fac86ded46c2992b63c7de7a209936/ss_cce14f6658fac86ded46c2992b63c7de7a209936.jpg?t=1798302026",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5672650/98fcdc1427e592987bba678ea6a8965b1b78b89b/ss_98fcdc1427e592987bba678ea6a8965b1b78b89b.jpg?t=1798302026"
+   ],
+   "disk": 203779997,
+   "detect": [
+    {
+     "path": "SummitsWrong/Binaries/Win64/SummitsWrong-Win64-Shipping.exe",
+     "src_size": 194338816,
+     "dst_size": 194525696
+    }
+   ]
   }
  ],
  "site": "https://satr-uz.github.io/",
  "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2026-12-26",
+   "title": "Summit's Wrong endi o'zbekcha!",
+   "text": "Qorli tog'dan sayyohni qutqaring: butun o'yin va rasmli qo'llanma o'zbek tilida.",
+   "game": "summits-wrong"
+  },
   {
    "date": "2026-12-26",
    "title": "Lost Bitcoin endi o'zbekcha!",
