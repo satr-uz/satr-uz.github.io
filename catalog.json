@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-22",
+ "updated": "2026-12-26",
  "games": [
   {
    "id": "grb",
@@ -90,6 +90,33 @@
      "src_size": 233895448,
      "dst_size": 234376160
     }
+   ]
+  },
+  {
+   "id": "lost-bitcoin",
+   "name": "Lost Bitcoin",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "5427110",
+   "steam_dir": "Lost Bitcoin",
+   "exe": "Lost Bitcoin.exe",
+   "process": "Lost Bitcoin",
+   "launch": "steam",
+   "description": "Butun o'yin o'zbek tilida: menyular, do'kon, zavod va yo'riqnomalar.",
+   "note": "O'yinda: Settings → Language → O'zbekcha.",
+   "size": 55250,
+   "sha256": "aababf7debfc8310f2b1664a29dd7e97400e19f1cb4d1cd66aa31acb4317b393",
+   "updated": "2026-12-26",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/lost-bitcoin-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/6ae17d67a62ca84579558904b4feda3d26ae5c49/header.jpg?t=1798298839",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/63b968be0558414cd1816d52467fe74957b57c13/library_capsule_2x.jpg?t=1798298839",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/08c6b14821e47c47409a9fdca4527fa02898dd76/library_hero.jpg?t=1798298839",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/6ae17d67a62ca84579558904b4feda3d26ae5c49/header.jpg?t=1798298839",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/b6a4086ef8b493c3571207e47b5e8cedc4dcdf8d/ss_b6a4086ef8b493c3571207e47b5e8cedc4dcdf8d.jpg?t=1798298839",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/a72061a05f42e964e158978e6460e73e1e52b007/ss_a72061a05f42e964e158978e6460e73e1e52b007.jpg?t=1798298839",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/2407203b0564e243ef01519d95a4d337c6399dc7/ss_2407203b0564e243ef01519d95a4d337c6399dc7.jpg?t=1798298839",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/42369efae110468a401b2743c9acd5504912ec43/ss_42369efae110468a401b2743c9acd5504912ec43.jpg?t=1798298839"
    ]
   },
   {
@@ -329,6 +356,12 @@
  "site": "https://satr-uz.github.io/",
  "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2026-12-26",
+   "title": "Lost Bitcoin endi o'zbekcha!",
+   "text": "Chiqindixonadan Bitcoin fleshkasini qidiring: butun o'yin o'zbek tilida.",
+   "game": "lost-bitcoin"
+  },
   {
    "date": "2026-12-22",
    "title": "Marvel's Spider-Man 2 endi o'zbekcha!",
