@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "games": [
   {
    "id": "grb",
@@ -56,6 +56,33 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_d9391ab31a4d15dddf7ba4949bfa44f5d9170580.jpg?t=1760601605",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_524a39da392ee83dde091033562bc719d46b5838.jpg?t=1760601605",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/ss_968bbc9caceb7d798bd0c393e1e9b4c44ed6d835.jpg?t=1760601605"
+   ]
+  },
+  {
+   "id": "clear-the-snow",
+   "name": "Clear the Snow",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "3601810",
+   "steam_dir": "Clear the Snow",
+   "exe": "ClearTheSnow.exe",
+   "process": "ClearTheSnow-Win64-Shipping",
+   "launch": "steam",
+   "description": "Butun o'yin o'zbek tilida: menyular, o'quv qismi, do'kon, vazifalar va texnika.",
+   "note": "O'yinda: Settings → Language → o'zbek.",
+   "size": 197684,
+   "sha256": "1191c6c40efe6f13dba41c149584eebb9922209f4ae5459c527d407764c9bcb7",
+   "updated": "2026-12-27",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/clear-the-snow-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/9bee721922715b6925fdbb01a7faf1dbb6b5ec9b/header.jpg?t=1797782985",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/aef61b2c2726264b1cd499be94b5f016239656db/library_capsule_2x.jpg?t=1797782985",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/102b0c21100a158eae136d5e50fd4e329c13eaf1/library_hero.jpg?t=1797782985",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/9bee721922715b6925fdbb01a7faf1dbb6b5ec9b/header.jpg?t=1797782985",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/ac96aa2a65e1e711716d515879b9fd3d4a8cd9a5/ss_ac96aa2a65e1e711716d515879b9fd3d4a8cd9a5.jpg?t=1797782985",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/5b4df41251e325d1f8ee1115856ccba8d3d9cdfe/ss_5b4df41251e325d1f8ee1115856ccba8d3d9cdfe.jpg?t=1797782985",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/8d3724be96c85a6c9fd0f7dc283bba10668e7f64/ss_8d3724be96c85a6c9fd0f7dc283bba10668e7f64.jpg?t=1797782985",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3601810/0f4d11057f663d3aa6cb58591098afc0f6e2bb37/ss_0f4d11057f663d3aa6cb58591098afc0f6e2bb37.jpg?t=1797782985"
    ]
   },
   {
@@ -391,6 +418,12 @@
  "site": "https://satr-uz.github.io/",
  "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2026-12-27",
+   "title": "Clear the Snow endi o'zbekcha!",
+   "text": "Do'stlaringiz bilan shaharni qordan tozalang: butun o'yin o'zbek tilida.",
+   "game": "clear-the-snow"
+  },
   {
    "date": "2026-12-26",
    "title": "Summit's Wrong endi o'zbekcha!",
