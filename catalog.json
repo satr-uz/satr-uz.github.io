@@ -4,6 +4,33 @@
  "updated": "2026-12-27",
  "games": [
   {
+   "id": "50-trillion-grains",
+   "name": "50 Trillion Grains Of Sand",
+   "kind": "Matn",
+   "version": "1.0.0",
+   "appid": "5589520",
+   "steam_dir": "50 Trillion Grains Of Sand",
+   "exe": "50 Trillion Grains of Sand.exe",
+   "process": "50 Trillion Grains of Sand",
+   "launch": "direct",
+   "description": "Butun o'yin o'zbek tilida: menyular, asboblar, mashinalar, xudolar daraxti va kiyimlar.",
+   "note": "O'yinda: Settings → Language → O'zbekcha (yoki Dansk).",
+   "size": 70161,
+   "sha256": "6c0e2174ca23910984480147d27e288b66767693435af22ac4b83f0e9bd8deb1",
+   "updated": "2026-12-27",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/50-trillion-grains-1.0.0.zip",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/1ccbf518d8d5b1df15b5103c9ddb54ea6f134756/header.jpg?t=1797777138",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/3c0ebf611a3ed97e4aa47846bcc84baeade11bf1/library_capsule_2x.jpg?t=1797777138",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/a76b20a7295190db56d97b0950596273addb30cc/library_hero.jpg?t=1797777138",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/1ccbf518d8d5b1df15b5103c9ddb54ea6f134756/header.jpg?t=1797777138",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/22746eff90d8dec22aca6f0092923dbb2542efcf/ss_22746eff90d8dec22aca6f0092923dbb2542efcf.jpg?t=1797777138",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/920eaedc3b796d4065ea1ce9d77ef604456bdb3d/ss_920eaedc3b796d4065ea1ce9d77ef604456bdb3d.jpg?t=1797777138",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/2ddca60bf3684ac7ebbb5d98fd7bc0a2a99c9379/ss_2ddca60bf3684ac7ebbb5d98fd7bc0a2a99c9379.jpg?t=1797777138",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589520/c5b717799c4f33ee8b09b6082401bb1e123722ae/ss_c5b717799c4f33ee8b09b6082401bb1e123722ae.jpg?t=1797777138"
+   ]
+  },
+  {
    "id": "grb",
    "name": "A Game About Digging A Hole... Together",
    "kind": "Matn",
@@ -418,6 +445,12 @@
  "site": "https://satr-uz.github.io/",
  "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2026-12-27",
+   "title": "50 Trillion Grains Of Sand endi o'zbekcha!",
+   "text": "Ko'milgan piramidagacha qumni qazing: butun o'yin o'zbek tilida.",
+   "game": "50-trillion-grains"
+  },
   {
    "date": "2026-12-27",
    "title": "Clear the Snow endi o'zbekcha!",
