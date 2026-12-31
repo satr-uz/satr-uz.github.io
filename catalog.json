@@ -124,7 +124,7 @@
    "launch": "steam",
    "description": "To'liq o'zbekcha tarjima: 32 282 ta ovozli replika, matn, menyu, subtitrlar, logotiplar va o'zbekcha intro videosi. Launcher barcha qismlarni avtomatik yuklab, bitta karta qilib o'rnatadi.",
    "note": "O'yin sozlamalarida matn tili ruscha, ovoz tili inglizcha va subtitrlar yoqilgan bo'lsin. Launcher matn + intro va ovoz qismlarini avtomatik yuklab oladi. Yuklab olish ~2,1 GB, joy ~2,1 GB.",
-   "size": 2173832054,
+   "size": 2173832112,
    "disk": 2173830990,
    "updated": "2026-12-31",
    "parts": [
@@ -132,19 +132,21 @@
      "id": "hogwarts-matn",
      "kind": "Matn + menyu + intro",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-matn-1.0.0.zip",
-     "size": 477772717,
-     "sha256": "1397a71cb298d07cbbf3d8aef030d94771d411ebf6d1627210e649d99ac23cbc",
-     "disk": 477772241
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-matn-1.0.0.satr",
+     "size": 477772744,
+     "sha256": "825b9a87800b2d6e9f6ddbc8b3894421a20c020370cb8d30b5f9de5292a87d27",
+     "disk": 477772241,
+     "enc": 1
     },
     {
      "id": "hogwarts-ovoz",
      "kind": "Ovoz",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-ovoz-1.0.0.zip",
-     "size": 1696059337,
-     "sha256": "56b4a93d6c3dc8c3e34653064bf15056815747da1f896ef12e58169bf43fedcb",
-     "disk": 1696058749
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-ovoz-1.0.0.satr",
+     "size": 1696059368,
+     "sha256": "b1596762ff2370c2769f8d8da4583fb07cc02bab14a186d4f36f161ddf5dc8fa",
+     "disk": 1696058749,
+     "enc": 1
     }
    ],
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992",
@@ -156,7 +158,8 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_df93b5e8a183f7232d68be94ae78920a90de1443.jpg?t=1790708992",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_94058497bf0f8fabdde17ee8d59bece609a60663.jpg?t=1790708992",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_8e08976236d29b1897769257ac3c64e9264792a5.jpg?t=1790708992"
-   ]
+   ],
+   "paid": true
   },
   {
    "id": "how-they-built-the-pyramids",
@@ -230,10 +233,10 @@
    "process": "Spider-Man2",
    "launch": "direct",
    "description": "To'liq subtitrlar va qahramonlarning o'zbekcha ovozi. Ko'chadagi piyodalar hozircha inglizcha, ular keyingi yangilanishda qo'shiladi.",
-   "size": 1249155582,
-   "sha256": "d51d6ca565508d6851f92cce3fca196c75e5dd1db780c519b81cd16eb62ab337",
+   "size": 1249155608,
+   "sha256": "44f41a0c9dcbb2ccae4529ebc5923e1a8ab586eff8df71a73cb81b6a82459b99",
    "updated": "2026-12-22",
-   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman2-ovoz-1.0.0.zip",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman2-ovoz-1.0.0.satr",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811",
    "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/6fa28738ef8cde05390d3f0a9b942185b5763cbd/library_600x900_2x.jpg?t=1763569811",
    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/064f792bf6582163f276aa5a648107830f858d5e/library_hero.jpg?t=1763569811",
@@ -257,7 +260,88 @@
      "dst_size": 103632187
     }
    ],
-   "note": "O'yinda ovoz va matn tili inglizcha tursin: o'zbekchasi shuning o'rnida chiqadi. Hajmi 1,2 GB."
+   "note": "O'yinda ovoz va matn tili inglizcha tursin: o'zbekchasi shuning o'rnida chiqadi. Hajmi 1,2 GB.",
+   "paid": true,
+   "enc": 1
+  },
+  {
+   "id": "spiderman",
+   "name": "Marvel's Spider-Man Remastered",
+   "kind": "Ovoz + matn",
+   "version": "1.0.0",
+   "appid": "1817070",
+   "steam_dir": "Marvel's Spider-Man Remastered",
+   "exe": "Spider-Man.exe",
+   "process": "Spider-Man",
+   "launch": "steam",
+   "description": "To'liq o'zbekcha dublyaj va matn: barcha dialoglar, interfeys va hikoya o'zbek tilida. Tarjima muallifi: SATR.",
+   "note": "Launcher 5 qismni avtomatik yuklab, bitta karta qilib o'rnatadi. Yuklab olish ~8 GB, o'rnatilganda ~10 GB joy egallaydi. O'rnatishdan oldin o'yinni yoping.",
+   "size": 8198289768,
+   "disk": 8766160641,
+   "updated": "2026-12-31",
+   "parts": [
+    {
+     "id": "spiderman-01",
+     "kind": "Ovoz + matn 1/5",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman-01-1.0.0.satr",
+     "size": 1572869960,
+     "sha256": "2dd14679dcde05e86c44daac8630260e97aa651d240cfffc0b9df2ed5cd8772e",
+     "disk": 1987640189,
+     "enc": 1
+    },
+    {
+     "id": "spiderman-02",
+     "kind": "Ovoz + matn 2/5",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman-02-1.0.0.satr",
+     "size": 1932860952,
+     "sha256": "f44144a07f67c12fc08e269f604c38449a620737992d656fbc6f9102b09968e8",
+     "disk": 1949352854,
+     "enc": 1
+    },
+    {
+     "id": "spiderman-03",
+     "kind": "Ovoz + matn 3/5",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman-03-1.0.0.satr",
+     "size": 1743029928,
+     "sha256": "7c19c4166a926ce37dcbb2bdf95fdb5b2ae43b35ad4da9a5897621167740fd39",
+     "disk": 1850423534,
+     "enc": 1
+    },
+    {
+     "id": "spiderman-04",
+     "kind": "Ovoz + matn 4/5",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman-04-1.0.0.satr",
+     "size": 1919825272,
+     "sha256": "54222b27cdb3c50c7e9f4717d3d6de6250eb883c36e8f50ce08175d3b31bb34d",
+     "disk": 1949040944,
+     "enc": 1
+    },
+    {
+     "id": "spiderman-05",
+     "kind": "Ovoz + matn 5/5",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/spiderman-05-1.0.0.satr",
+     "size": 1029703656,
+     "sha256": "80e9cef9e0ce57e870a8b0d36200884a544039b6259438c4bc8123f0305be509",
+     "disk": 1029703120,
+     "enc": 1
+    }
+   ],
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg?t=1787838689",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_600x900_2x.jpg?t=1787838689",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_hero.jpg?t=1787838689",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg?t=1787838689",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_dfe778bf6d66e952e4acd4e1f926f7615b609ddf.jpg?t=1787838689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_427677cf78195df94702f0a963cd9eaeb9d8935a.jpg?t=1787838689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_dfba6f2477bfa42be69ddfdffbd421d3943d20bf.jpg?t=1787838689",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_5b5448df07bc74ba236f2c007fd0ec19cc1d22b6.jpg?t=1787838689"
+   ],
+   "paid": true
   },
   {
    "id": "meltdown-crew",
@@ -271,10 +355,10 @@
    "launch": "steam",
    "description": "Matn, plakat va belgilar o'zbekcha. Boss qo'ng'iroqlari, interkom e'lonlari va 2 ta video o'zbekcha ovozda.",
    "note": "Videolarda inglizcha ovoz fonda past eshitiladi. Ayrim mayda yozuvlar inglizcha qolgan.",
-   "size": 13809957,
-   "sha256": "12ba836a5aec55cf78281f19061021319209bfafd3dffae5267fec60a0d95c5e",
+   "size": 13809992,
+   "sha256": "07985441177792e573f9a098747e882e0be4ffd8aff83bed272a9a1b6862c3e8",
    "updated": "2026-12-31",
-   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/meltdown-crew-1.2.0.zip",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/meltdown-crew-1.2.0.satr",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/be20def0e7a94da0b6b512ed76841153554de996/header.jpg?t=1796918418",
    "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/337565c49ba314a1d007a587e89cf317d03e56f3/library_capsule_2x.jpg?t=1797351055",
    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/7f54b1229881fc2182537ac658c8892060396638/library_hero.jpg?t=1797351055",
@@ -284,7 +368,9 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/9afcec7ae332bd0745a94da4a0b21d754a951c88/ss_9afcec7ae332bd0745a94da4a0b21d754a951c88.jpg?t=1797351055",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/e1dc69ea58d5df9dc5754f058cacdcd5034610d3/ss_e1dc69ea58d5df9dc5754f058cacdcd5034610d3.jpg?t=1797351055",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824220/d8a2bc05c9a866584698dae021a0fe94bdf2bb93/ss_d8a2bc05c9a866584698dae021a0fe94bdf2bb93.jpg?t=1797351055"
-   ]
+   ],
+   "paid": true,
+   "enc": 1
   },
   {
    "id": "pc-store-simulator",
@@ -324,10 +410,10 @@
    "launch": "steam",
    "description": "Butun o'yin o'zbekcha, karnay e'lonlari esa o'zbekcha ovozda!",
    "note": "O'yinda: Settings → Language → O'zbekcha.",
-   "size": 14210751,
-   "sha256": "8f6e8d2a5796dfb1918cc3defd4ba8bab5a3c4c17f3d18a5ee26104940fde8f7",
+   "size": 14210776,
+   "sha256": "3ca3aae538014c0f3af56dcef732f0ba435ddd1ce8ef359cf87f1803f0de1747",
    "updated": "2026-12-19",
-   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/potato-please-1.0.0.zip",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/potato-please-1.0.0.satr",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797677024",
    "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/612d69b23adfba309b22e13531525430bb6f302e/library_capsule_2x.jpg?t=1797677024",
    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/afed59b301d35797d60504b76f796e6bb5f97d1e/library_hero.jpg?t=1797677024",
@@ -354,7 +440,9 @@
      "src_size": 17758176,
      "dst_size": 17756216
     }
-   ]
+   ],
+   "paid": true,
+   "enc": 1
   },
   {
    "id": "put-out-the-sun",
@@ -394,7 +482,7 @@
    "launch": "steam",
    "description": "To'liq o'zbekcha ovoz (dialoglar va syujetli sahnalar) hamda o'zbekcha matn va interfeys (uzbek.gxt2). Lenny's Mod Loader yuklovchisi paket ichida, alohida o'rnatilmaydi.",
    "note": "O'yin tili ruscha bo'lsin. Red Dead Online'ga tarjima yoqilgan holda kirmang. Birinchi ishga tushirishda o'yin admin sifatida ochilishi mumkin. Launcher barcha qismlarni (matn + ovoz) avtomatik yuklab, bitta karta qilib o'rnatadi. Yuklab olish ~9,7 GB, joy ~13 GB.",
-   "size": 9774084863,
+   "size": 9774085120,
    "disk": 13098869363,
    "updated": "2026-12-31",
    "parts": [
@@ -402,73 +490,81 @@
      "id": "rdr2-matn",
      "kind": "Matn + LML yuklovchi",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-matn-1.0.0.zip",
-     "size": 7379681,
-     "sha256": "7eb3cc8f15a8ed17c169508d692cd1cd02360a7aaa8b13ca9a5b08680ae02181",
-     "disk": 16695062
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-matn-1.0.0.satr",
+     "size": 7379720,
+     "sha256": "d4eec19f7e3743934b51da101de906ec6611718758abb5f9ea3a0e307178404e",
+     "disk": 16695062,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-01",
      "kind": "Ovoz 1/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-01-1.0.0.zip",
-     "size": 1430538707,
-     "sha256": "62d1357429f2917baf65d1cd84d3d1434f65cec5322465bcb685864c3c43a482",
-     "disk": 1868879928
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-01-1.0.0.satr",
+     "size": 1430538744,
+     "sha256": "76400c3a7b353b449d92fe872fde0fbabae73729c8c5f9b739192d7c0e69d079",
+     "disk": 1868879928,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-02",
      "kind": "Ovoz 2/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-02-1.0.0.zip",
-     "size": 1405558111,
-     "sha256": "78541469121e60a5dc65a97556febf6bc5635155e1344af354c9350e62e2dd66",
-     "disk": 1868888594
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-02-1.0.0.satr",
+     "size": 1405558136,
+     "sha256": "c24d4c618db5af5a739f6c71ef860f467c4e470b1e054744deda35748dad9317",
+     "disk": 1868888594,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-03",
      "kind": "Ovoz 3/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-03-1.0.0.zip",
-     "size": 1389942897,
-     "sha256": "1a19aa9e7db50424919b04adc32ddb03282a315674bcf6541799d15c96f8b02c",
-     "disk": 1868879997
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-03-1.0.0.satr",
+     "size": 1389942936,
+     "sha256": "1441870353a2b93843217e4dcb558da4a257b4a7a90dddae62050bf99b811aeb",
+     "disk": 1868879997,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-04",
      "kind": "Ovoz 4/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-04-1.0.0.zip",
-     "size": 1387143853,
-     "sha256": "492ad5a8c6049665e658c2fbbc41d68e88b3d6765c148731114f45931c48f490",
-     "disk": 1868878253
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-04-1.0.0.satr",
+     "size": 1387143880,
+     "sha256": "b8fcec6cb47c84f46663e2686564e8f9f4b73625c86102996da686f8eaa6622a",
+     "disk": 1868878253,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-05",
      "kind": "Ovoz 5/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-05-1.0.0.zip",
-     "size": 1378542717,
-     "sha256": "8d2dddc6b97fa003f4c7135bde7d8f691fa9860c69d450866c40f3f2fe6e7a0e",
-     "disk": 1868889128
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-05-1.0.0.satr",
+     "size": 1378542744,
+     "sha256": "c770fe229e0fd1a280abe47b5e95929e2a0008facacff52b671ff9dc31f6ddc3",
+     "disk": 1868889128,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-06",
      "kind": "Ovoz 6/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-06-1.0.0.zip",
-     "size": 1382514623,
-     "sha256": "720437ab80769b8433460f59de7cb7689d45e4cb639e60fc927965aa80967c4f",
-     "disk": 1868879820
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-06-1.0.0.satr",
+     "size": 1382514648,
+     "sha256": "41f53563710374147c78d9ba60898c16949b81807ec63252c19249d978c01248",
+     "disk": 1868879820,
+     "enc": 1
     },
     {
      "id": "rdr2-ovoz-07",
      "kind": "Ovoz 7/7",
      "version": "1.0.0",
-     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-07-1.0.0.zip",
-     "size": 1392464274,
-     "sha256": "6b481767419880dae5fad165e60f63fbd6620ac891a39818144d106703f5f204",
-     "disk": 1868878581
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-07-1.0.0.satr",
+     "size": 1392464312,
+     "sha256": "d9e22b2db4101a552a7fcfe85e32b3a904b939bed451aa013ca9961f3ee66198",
+     "disk": 1868878581,
+     "enc": 1
     }
    ],
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
@@ -480,7 +576,8 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.jpg?t=1759502961",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.jpg?t=1759502961",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_d1a8f5a69155c3186c65d1da90491fcfd43663d9.jpg?t=1759502961"
-   ]
+   ],
+   "paid": true
   },
   {
    "id": "shift-at-midnight",
@@ -599,10 +696,10 @@
    "launch": "steam",
    "description": "To'liq o'zbekcha matn va ovoz: subtitrlar, menyu, interfeys, 24 ta rasm, titul kartasi va 21 192 ta ovozli replika (1-13 boblar va jangovar qichqiriqlar).",
    "note": "O'yin tili rus tilida bo'lishi kerak (Steam -> Xususiyatlar -> Til -> Rus tili): o'zbekcha matn va ovoz rus tili o'rnida chiqadi. Paket hajmi ~800 MB, o'rnatilganda ~6.7 GB joy egallaydi.",
-   "size": 833263441,
-   "sha256": "a128a7e41e4e79d54eaaabb52a52d81de755e6ca9ca89e56dbaa56408b67f2f2",
+   "size": 833263480,
+   "sha256": "0690bc8cd8d05dc729430c6e53700905ed7df966e0c36c9b5c2213911f055a1e",
    "updated": "2026-12-30",
-   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/tlou1-1.0.0.zip",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/tlou1-1.0.0.satr",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg?t=1750959031",
    "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/library_600x900_2x.jpg?t=1750959031",
    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/library_hero.jpg?t=1750959031",
@@ -625,7 +722,9 @@
      "src_size": 840667267,
      "dst_size": 853074871
     }
-   ]
+   ],
+   "paid": true,
+   "enc": 1
   }
  ],
  "site": "https://satr-uz.github.io/",
@@ -633,7 +732,13 @@
  "news": [
   {
    "date": "2026-12-31",
-   "title": "Red Dead Redemption 2 endi to'liq o'zbekcha — ovoz va matn bitta kartada!",
+   "title": "Marvel's Spider-Man Remastered endi to'liq o'zbekcha!",
+   "text": "To'liq o'zbekcha dublyaj va matn: 5 qismli bitta karta. Launcher hammasini avtomatik yuklab, o'zi o'rnatadi.",
+   "game": "spiderman"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Red Dead Redemption 2 endi to'liq o'zbekcha - ovoz va matn bitta kartada!",
    "text": "7 ta ovoz bo'lagi va matn bitta karta ostida birlashtirildi. Launcher hammasini avtomatik yuklab, o'zi o'rnatadi.",
    "game": "rdr2"
   },
@@ -714,8 +819,8 @@
   }
  ],
  "launcher": {
-  "build": 8,
+  "build": 9,
   "url": "https://satr-uz.github.io/SatrOnline.exe",
-  "sha256": "5eb17674a45461afc64e1557e5e5c7bb388f07a0ebfcb1b67d170b7ef1b52b5d"
+  "sha256": "cfb9c96c016754fbe7cebcac7f98b6ab57c972b28eeba6a314355f6f9c670fdb"
  }
 }
