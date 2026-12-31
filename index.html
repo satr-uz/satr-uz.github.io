@@ -567,7 +567,7 @@ document.addEventListener('click',function(e){
     </div>
   </div>
   <div class="grid" id="grid"><div class="empty"><div class="spinner"></div><span>Yuklanmoqda...</span></div></div>
-  <div class="ask"><p><b>Kerakli o'yin yo'qmi?</b> Nomini yozib qoldiring, keyingi tarjimalarni shu so'rovlardan tanlaymiz.</p><a class="btn ghost sm" id="askLink" href="https://github.com/satr-uz/satr-uz.github.io/issues/new" target="_blank" rel="noopener">O'yin so'rash</a></div>
+  <div class="ask"><p><b>Kerakli o'yin yo'qmi?</b> Nomini yozib qoldiring, keyingi tarjimalarni shu so'rovlardan tanlaymiz.</p><a class="btn ghost sm" id="askLink" href="https://t.me/nagi_seshiro" target="_blank" rel="noopener">O'yin so'rash</a></div>
 </div></section>
 
 <section id="narxlar" class="sec"><div class="wrap">
@@ -715,7 +715,7 @@ document.addEventListener('click',function(e){
     </details>
     <details>
       <summary>Xatolik yuz berdimi yoki taklifim bor — qayerga yozaman?</summary>
-      <div class="a">Loyihaning GitHub sahifasida masala (issue) oching: <a href="https://github.com/satr-uz" target="_blank" rel="noopener">github.com/satr-uz</a>. Qaysi o'yin, launcherdagi xato matni va qaysi qadamda yuz berganini yozsangiz, tezroq hal qilamiz.</div>
+      <div class="a">Telegram orqali yozing: <a href="https://t.me/nagi_seshiro" target="_blank" rel="noopener">@nagi_seshiro</a>. Qaysi o'yin, launcherdagi xato matni va qaysi qadamda yuz berganini yozsangiz, tezroq hal qilamiz.</div>
     </details>
   </div>
 </div></section>
@@ -736,7 +736,7 @@ document.addEventListener('click',function(e){
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="logo-256.png" alt="" width="26" height="26"><span>SATR — o'yinlaringiz o'zbek tilida</span></div>
-    <div class="flinks"><a href="#oyinlar">O'yinlar</a><a href="#narxlar">Narxlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#savollar">Savollar</a><a href="shartlar.html">Shartlar</a><a href="maxfiylik.html">Maxfiylik</a><a href="https://github.com/satr-uz" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="flinks"><a href="#oyinlar">O'yinlar</a><a href="#narxlar">Narxlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#savollar">Savollar</a><a href="shartlar.html">Shartlar</a><a href="maxfiylik.html">Maxfiylik</a><a href="https://t.me/nagi_seshiro" target="_blank" rel="noopener">Telegram</a></div>
   </div>
   <div class="wrap fbot">
     <span>© <span id="year">2026</span> SATR. O'zbekcha matn va ovozni ruxsatsiz tarqatish taqiqlanadi. O'yinlar o'z egalariga tegishli.</span>
@@ -1010,7 +1010,7 @@ $('cG').addEventListener('input',calc); $('cM').addEventListener('input',calc);
 $('buySub').addEventListener('click',function(){buy(document.querySelector('input[name=muddat]:checked').value)});
 $('buyLife').addEventListener('click',function(){var g=C&&C.games.filter(function(x){return x.id===pickId})[0];if(g)buy('umrbod',g)});
 $('freeBtn').addEventListener('click',function(){document.querySelector('#filters [data-f=text]').click();$('oyinlar').scrollIntoView()});
-$('askLink').href+='?title='+encodeURIComponent("O'yin so'rovi: ")+'&body='+encodeURIComponent("O'yin nomi:\nSteam havolasi:\nOvoz kerakmi yoki faqat matn:\n");
+$('askLink').href+='?text='+encodeURIComponent("Salom! O'yin so'rovi.\nO'yin nomi:\nSteam havolasi:\nOvoz kerakmi yoki faqat matn:");
 window.addEventListener('satr:access',function(){if(C&&currentGame){var g=C.games.filter(function(x){return x.id===currentGame})[0];if(g)openGame(g,true)}});
 
 /* ---------- MOBIL MENYU ---------- */
