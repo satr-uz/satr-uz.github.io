@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "games": [
   {
    "id": "50-trillion-grains",
@@ -113,21 +113,40 @@
    ]
   },
   {
-   "id": "hogwarts-matn",
+   "id": "hogwarts",
    "name": "Hogwarts Legacy",
-   "kind": "Matn + menyu + intro",
+   "kind": "Ovoz + matn",
    "version": "1.0.0",
    "appid": "990080",
    "steam_dir": "Hogwarts Legacy",
    "exe": "Phoenix\\Binaries\\Win64\\HogwartsLegacy.exe",
    "process": "HogwartsLegacy",
    "launch": "steam",
-   "description": "O'zbekcha matn, menyu, subtitrlar, logotiplar va o'zbekcha intro videosi.",
-   "note": "O'yin sozlamalarida matn tili ruscha, ovoz tili inglizcha va subtitrlar yoqilgan bo'lsin. To'liq tarjima uchun 'Hogwarts Legacy' (Ovoz) paketini ham o'rnating. Paket hajmi ~478 MB.",
-   "size": 477772717,
-   "sha256": "1397a71cb298d07cbbf3d8aef030d94771d411ebf6d1627210e649d99ac23cbc",
-   "updated": "2026-12-30",
-   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-matn-1.0.0.zip",
+   "description": "To'liq o'zbekcha tarjima: 32 282 ta ovozli replika, matn, menyu, subtitrlar, logotiplar va o'zbekcha intro videosi. Launcher barcha qismlarni avtomatik yuklab, bitta karta qilib o'rnatadi.",
+   "note": "O'yin sozlamalarida matn tili ruscha, ovoz tili inglizcha va subtitrlar yoqilgan bo'lsin. Launcher matn + intro va ovoz qismlarini avtomatik yuklab oladi. Yuklab olish ~2,1 GB, joy ~2,1 GB.",
+   "size": 2173832054,
+   "disk": 2173830990,
+   "updated": "2026-12-31",
+   "parts": [
+    {
+     "id": "hogwarts-matn",
+     "kind": "Matn + menyu + intro",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-matn-1.0.0.zip",
+     "size": 477772717,
+     "sha256": "1397a71cb298d07cbbf3d8aef030d94771d411ebf6d1627210e649d99ac23cbc",
+     "disk": 477772241
+    },
+    {
+     "id": "hogwarts-ovoz",
+     "kind": "Ovoz",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-ovoz-1.0.0.zip",
+     "size": 1696059337,
+     "sha256": "56b4a93d6c3dc8c3e34653064bf15056815747da1f896ef12e58169bf43fedcb",
+     "disk": 1696058749
+    }
+   ],
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992",
    "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/dca9bb926befe37ff9754e3336cd9fe4c969c1e9/library_capsule_2x.jpg?t=1790708992",
    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/471c718aa6d4e2111ae24d7a7427a7485c076f38/library_hero.jpg?t=1790708992",
@@ -137,36 +156,7 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_df93b5e8a183f7232d68be94ae78920a90de1443.jpg?t=1790708992",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_94058497bf0f8fabdde17ee8d59bece609a60663.jpg?t=1790708992",
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_8e08976236d29b1897769257ac3c64e9264792a5.jpg?t=1790708992"
-   ],
-   "disk": 477772241
-  },
-  {
-   "id": "hogwarts-ovoz",
-   "name": "Hogwarts Legacy",
-   "kind": "Ovoz",
-   "version": "1.0.0",
-   "appid": "990080",
-   "steam_dir": "Hogwarts Legacy",
-   "exe": "Phoenix\\Binaries\\Win64\\HogwartsLegacy.exe",
-   "process": "HogwartsLegacy",
-   "launch": "steam",
-   "description": "32 282 ta o'zbekcha ovozli replika: dialoglar, sehrlar, jonivorlar va boshqa ovozlar.",
-   "note": "O'yin sozlamalarida matn tili ruscha, ovoz tili inglizcha va subtitrlar yoqilgan bo'lsin. Matn, menyu va intro uchun 'Hogwarts Legacy' (Matn + menyu + intro) paketini ham o'rnating. Paket hajmi ~1.58 GB.",
-   "size": 1696059337,
-   "sha256": "56b4a93d6c3dc8c3e34653064bf15056815747da1f896ef12e58169bf43fedcb",
-   "updated": "2026-12-30",
-   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/hogwarts-ovoz-1.0.0.zip",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992",
-   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/dca9bb926befe37ff9754e3336cd9fe4c969c1e9/library_capsule_2x.jpg?t=1790708992",
-   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/471c718aa6d4e2111ae24d7a7427a7485c076f38/library_hero.jpg?t=1790708992",
-   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992",
-   "shots": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_725bf58485beb4aa37a3a69c1e2baa69bf3e4653.jpg?t=1790708992",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_df93b5e8a183f7232d68be94ae78920a90de1443.jpg?t=1790708992",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_94058497bf0f8fabdde17ee8d59bece609a60663.jpg?t=1790708992",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_8e08976236d29b1897769257ac3c64e9264792a5.jpg?t=1790708992"
-   ],
-   "disk": 1696058749
+   ]
   },
   {
    "id": "how-they-built-the-pyramids",
@@ -393,6 +383,106 @@
    ]
   },
   {
+   "id": "rdr2",
+   "name": "Red Dead Redemption 2",
+   "kind": "Ovoz + matn",
+   "version": "1.0.0",
+   "appid": "1174180",
+   "steam_dir": "Red Dead Redemption 2",
+   "exe": "RDR2.exe",
+   "process": "RDR2",
+   "launch": "steam",
+   "description": "To'liq o'zbekcha ovoz (dialoglar va syujetli sahnalar) hamda o'zbekcha matn va interfeys (uzbek.gxt2). Lenny's Mod Loader yuklovchisi paket ichida, alohida o'rnatilmaydi.",
+   "note": "O'yin tili ruscha bo'lsin. Red Dead Online'ga tarjima yoqilgan holda kirmang. Birinchi ishga tushirishda o'yin admin sifatida ochilishi mumkin. Launcher barcha qismlarni (matn + ovoz) avtomatik yuklab, bitta karta qilib o'rnatadi. Yuklab olish ~9,7 GB, joy ~13 GB.",
+   "size": 9774084863,
+   "disk": 13098869363,
+   "updated": "2026-12-31",
+   "parts": [
+    {
+     "id": "rdr2-matn",
+     "kind": "Matn + LML yuklovchi",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-matn-1.0.0.zip",
+     "size": 7379681,
+     "sha256": "7eb3cc8f15a8ed17c169508d692cd1cd02360a7aaa8b13ca9a5b08680ae02181",
+     "disk": 16695062
+    },
+    {
+     "id": "rdr2-ovoz-01",
+     "kind": "Ovoz 1/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-01-1.0.0.zip",
+     "size": 1430538707,
+     "sha256": "62d1357429f2917baf65d1cd84d3d1434f65cec5322465bcb685864c3c43a482",
+     "disk": 1868879928
+    },
+    {
+     "id": "rdr2-ovoz-02",
+     "kind": "Ovoz 2/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-02-1.0.0.zip",
+     "size": 1405558111,
+     "sha256": "78541469121e60a5dc65a97556febf6bc5635155e1344af354c9350e62e2dd66",
+     "disk": 1868888594
+    },
+    {
+     "id": "rdr2-ovoz-03",
+     "kind": "Ovoz 3/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-03-1.0.0.zip",
+     "size": 1389942897,
+     "sha256": "1a19aa9e7db50424919b04adc32ddb03282a315674bcf6541799d15c96f8b02c",
+     "disk": 1868879997
+    },
+    {
+     "id": "rdr2-ovoz-04",
+     "kind": "Ovoz 4/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-04-1.0.0.zip",
+     "size": 1387143853,
+     "sha256": "492ad5a8c6049665e658c2fbbc41d68e88b3d6765c148731114f45931c48f490",
+     "disk": 1868878253
+    },
+    {
+     "id": "rdr2-ovoz-05",
+     "kind": "Ovoz 5/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-05-1.0.0.zip",
+     "size": 1378542717,
+     "sha256": "8d2dddc6b97fa003f4c7135bde7d8f691fa9860c69d450866c40f3f2fe6e7a0e",
+     "disk": 1868889128
+    },
+    {
+     "id": "rdr2-ovoz-06",
+     "kind": "Ovoz 6/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-06-1.0.0.zip",
+     "size": 1382514623,
+     "sha256": "720437ab80769b8433460f59de7cb7689d45e4cb639e60fc927965aa80967c4f",
+     "disk": 1868879820
+    },
+    {
+     "id": "rdr2-ovoz-07",
+     "kind": "Ovoz 7/7",
+     "version": "1.0.0",
+     "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/rdr2-ovoz-07-1.0.0.zip",
+     "size": 1392464274,
+     "sha256": "6b481767419880dae5fad165e60f63fbd6620ac891a39818144d106703f5f204",
+     "disk": 1868878581
+    }
+   ],
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900_2x.jpg?t=1759502961",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/library_hero.jpg?t=1759502961",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_66b553f4c209476d3e4ce25fa4714002cc914c4f.jpg?t=1759502961",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.jpg?t=1759502961",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.jpg?t=1759502961",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_d1a8f5a69155c3186c65d1da90491fcfd43663d9.jpg?t=1759502961"
+   ]
+  },
+  {
    "id": "shift-at-midnight",
    "name": "Shift At Midnight",
    "kind": "Matn",
@@ -612,8 +702,8 @@
   }
  ],
  "launcher": {
-  "build": 7,
+  "build": 8,
   "url": "https://satr-uz.github.io/SatrOnline.exe",
-  "sha256": "45d4922af64fd3cd2c233c00c682ca32f786039ad490209cf98d4c93580df4bb"
+  "sha256": "5eb17674a45461afc64e1557e5e5c7bb388f07a0ebfcb1b67d170b7ef1b52b5d"
  }
 }
