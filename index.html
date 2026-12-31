@@ -4,155 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SATR — O'yinlaringiz o'zbek tilida</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32">
-<meta property="og:image" content="logo-512.png"><meta name="theme-color" content="#0a0b10">
-<meta name="description" content="Sevimli o'yinlaringiz o'zbek tilida. SATR launcher bilan bir bosishda o'zbekcha qiling.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="canonical" href="https://satr-uz.github.io/">
+<meta name="theme-color" content="#090a0f">
+<meta name="description" content="Sevimli o'yinlaringiz o'zbek tilida: ovoz va matn. SATR launcher bilan bir bosishda o'zbekcha qiling — bepul.">
+<meta name="keywords" content="o'zbekcha o'yinlar, o'yin tarjimasi, o'zbekcha dublyaj, SATR, launcher, Hogwarts Legacy, Red Dead Redemption 2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SATR">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="SATR — O'yinlaringiz o'zbek tilida">
+<meta property="og:description" content="O'zbekcha ovoz va matn — bitta tugma bilan. SATR launcher orqali sevimli o'yinlaringizni o'zbekcha o'ynang.">
+<meta property="og:url" content="https://satr-uz.github.io/">
+<meta property="og:image" content="https://satr-uz.github.io/logo-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SATR — O'yinlaringiz o'zbek tilida">
+<meta name="twitter:description" content="O'zbekcha ovoz va matn — bitta tugma bilan.">
+<meta name="twitter:image" content="https://satr-uz.github.io/logo-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"SATR","alternateName":"SATR — O'zbekcha o'yinlar","url":"https://satr-uz.github.io/","inLanguage":"uz","description":"Sevimli o'yinlaringiz o'zbek tilida: ovoz va matn. SATR launcher bilan bir bosishda o'zbekcha qiling.","publisher":{"@type":"Organization","name":"SATR","url":"https://satr-uz.github.io/","logo":"https://satr-uz.github.io/logo-512.png"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0b10;--deep:#06070b;--card:#14161f;--card2:#1f222e;--line:#282c3a;--txt:#f4f6fa;--txt2:#c8ceda;--mut:#828ca0;
-  --red:#e8142e;--red2:#ff3c54;--gold:#fbbf24;--ok:#2ecc8a;--disp:"Oswald","Bahnschrift SemiBold Condensed","Arial Narrow",sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
+:root{--bg:#090a0f;--deep:#05060a;--card:#12141d;--card2:#1b1e2b;--line:#252938;--line2:#303549;--txt:#f4f6fa;--txt2:#c3cad8;--mut:#7f8aa0;
+  --red:#e8142e;--red2:#ff3d55;--red3:#b80b22;--gold:#fbbf24;--ok:#2ecc8a;
+  --disp:"Oswald","Bahnschrift SemiBold Condensed","Arial Narrow",sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.locked,body.locked{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+::selection{background:rgba(232,20,46,.55);color:#fff}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 .disp{font-family:var(--disp);font-style:italic;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--red);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{left:12px}
+section[id],header[id]{scroll-margin-top:78px}
 
+/* NAV */
 nav{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(6,7,11,.86);backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;gap:36px;width:100%}
-.brand{display:flex;align-items:center;gap:10px}
+nav.solid{background:rgba(6,7,11,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:30px;width:100%}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand img{width:40px;height:40px}
 .brand span{font-family:var(--disp);font-style:italic;font-weight:700;font-size:28px;letter-spacing:.02em}
 .links{display:flex;gap:26px;font-family:var(--disp);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
 .links a{color:var(--txt2);padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
-.links a:hover{color:#fff;border-color:var(--red)}
-nav .cta{margin-left:auto}
+.links a:hover,.links a.on{color:#fff;border-color:var(--red)}
+nav .cta{flex:none}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 28px;border-radius:12px;font-family:var(--disp);font-size:17px;letter-spacing:.05em;text-transform:uppercase;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
-.btn.red{background:linear-gradient(180deg,var(--red2),#c00c24);box-shadow:0 10px 30px -10px rgba(232,20,46,.8)}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 28px;border-radius:12px;font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;white-space:nowrap;cursor:pointer}
+.btn.red{background:linear-gradient(180deg,var(--red2),#c00c24);box-shadow:0 10px 30px -10px rgba(232,20,46,.8);color:#fff}
 .btn.red:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(232,20,46,.95)}
-.btn.ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
-.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.red:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--txt)}
+.btn.ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
 .btn.sm{height:42px;padding:0 20px;font-size:15px}
-.btn svg{width:18px;height:18px}
+.btn svg{width:18px;height:18px;flex:none}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
 
-.hero{position:relative;height:min(88vh,780px);min-height:560px;overflow:hidden;background:var(--deep)}
+/* HERO */
+.hero{position:relative;min-height:600px;height:min(86vh,760px);overflow:hidden;background:var(--deep)}
 .hero .bgs div{position:absolute;inset:0;background-size:cover;background-position:center 25%;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 7s ease}
 .hero .bgs div.on{opacity:1;transform:scale(1)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,16,.96) 0%,rgba(10,11,16,.75) 35%,rgba(10,11,16,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(10,11,16,0) 35%),linear-gradient(180deg,rgba(6,7,11,.7),rgba(6,7,11,0) 25%)}
-.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
-.tag{display:inline-flex;align-items:center;gap:10px;color:var(--red2);font-family:var(--disp);letter-spacing:.2em;font-size:14px;text-transform:uppercase;margin-bottom:18px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,10,15,.97) 0%,rgba(9,10,15,.82) 36%,rgba(9,10,15,.1) 72%),linear-gradient(0deg,var(--bg) 0%,rgba(9,10,15,0) 32%),linear-gradient(180deg,rgba(5,6,10,.75),rgba(5,6,10,0) 24%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:56px}
+#heroText{max-width:760px}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--red2);font-family:var(--disp);font-weight:600;letter-spacing:.2em;font-size:14px;text-transform:uppercase;margin-bottom:16px}
 .tag:before{content:"";width:34px;height:2px;background:var(--red)}
-.chips{display:flex;gap:8px;margin-bottom:14px}
-.chip{font:600 11px/1 var(--body);letter-spacing:.08em;padding:6px 9px;border-radius:5px;text-transform:uppercase;background:rgba(255,255,255,.14)}
-.chip.red{background:var(--red)}.chip.white{background:#fff;color:#000}.chip.gold{background:rgba(251,191,36,.16);color:var(--gold)}
-.hero h1{font-size:clamp(46px,7vw,96px);margin:0 0 18px;max-width:780px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
-.hero p{max-width:520px;color:var(--txt2);font-size:17px;margin:0 0 30px}
-.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
-.swap{animation:rise .7s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.dots{position:absolute;z-index:3;right:32px;bottom:64px;display:flex;gap:10px}
-.dots button{width:44px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
-.dots button i{position:absolute;inset:0;width:0;background:var(--red)}
+.chips{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.chip{font:700 11px/1 var(--body);letter-spacing:.09em;padding:6px 9px;border-radius:5px;text-transform:uppercase;background:rgba(255,255,255,.14);color:#fff}
+.chip.red{background:var(--red)}.chip.white{background:#fff;color:#000}
+.chip.gold{background:rgba(251,191,36,.16);color:var(--gold)}
+.hero h1{font-size:clamp(38px,6.2vw,88px);margin:0 0 16px;line-height:.96;text-shadow:0 6px 40px rgba(0,0,0,.55);overflow-wrap:anywhere}
+.hero p{max-width:560px;color:var(--txt2);font-size:17px;margin:0 0 26px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hmeta{margin-top:16px;color:var(--mut);font-size:13px;letter-spacing:.02em}
+.swap{animation:rise .65s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dots{position:absolute;z-index:3;right:32px;bottom:74px;display:flex;gap:10px}
+.dots button{width:44px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative;padding:0}
+.dots button i{position:absolute;inset:0;width:0;background:var(--red2)}
 .dots button.on i{animation:fill 7s linear forwards}
+.hero:hover .dots button.on i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
 
-section{padding:56px 0}
+/* STATS */
+.statsbar{position:relative;z-index:5;margin-top:-46px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:linear-gradient(180deg,rgba(27,30,43,.96),rgba(18,20,29,.96));border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8);backdrop-filter:blur(10px)}
+.stat b{display:block;font:700 italic 34px/1 var(--disp);color:#fff;letter-spacing:.01em}
+.stat b em{font-style:normal;color:var(--red2)}
+.stat span{display:block;margin-top:5px;color:var(--mut);font-size:13px;font-weight:500}
+
+/* SECTIONS */
+.sec{padding:76px 0 24px}
+.sec.alt{padding:64px 0;background:linear-gradient(180deg,rgba(18,20,29,0),rgba(18,20,29,.55) 18%,rgba(18,20,29,.55) 82%,rgba(18,20,29,0));margin-top:44px}
+.eyebrow{color:var(--red2);font:700 12px var(--body);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
-.head h2{font-size:clamp(30px,4vw,44px);margin:0;display:flex;align-items:center;gap:14px}
-.head h2:before{content:"";width:5px;height:.9em;background:var(--red);transform:skewX(-12deg)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.filters button{height:38px;padding:0 18px;border-radius:19px;background:var(--card);color:var(--txt2);font-weight:600;font-size:14px;transition:.2s}
-.filters button:hover{background:var(--card2)}
-.filters button.on{background:var(--red);color:#fff}
-.search{height:38px;width:220px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:0 16px;font:inherit;outline:none}
-.search:focus{border-color:var(--red)}
+.head h2{font-size:clamp(30px,4vw,44px);margin:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.head h2:before{content:"";width:5px;height:.86em;background:var(--red);transform:skewX(-12deg);border-radius:1px}
+.head h2 .cnt{font:600 13px var(--body);font-style:normal;letter-spacing:.02em;text-transform:none;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters button{height:38px;padding:0 15px;border-radius:19px;background:var(--card);border:1px solid var(--line);color:var(--txt2);font-weight:600;font-size:13.5px;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.filters button .n{font:700 11px var(--body);background:rgba(255,255,255,.08);padding:2px 7px;border-radius:999px;color:var(--mut)}
+.filters button:hover{background:var(--card2);color:#fff}
+.filters button.on{background:var(--red);border-color:var(--red);color:#fff}
+.filters button.on .n{background:rgba(0,0,0,.22);color:#fff}
+.searchbox{position:relative;display:flex;align-items:center}
+.searchbox svg{position:absolute;left:14px;width:16px;height:16px;color:var(--mut);pointer-events:none}
+.search{height:38px;width:230px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:0 16px 0 38px;font:inherit;font-size:14px;outline:none;transition:border-color .2s,width .2s}
+.search:focus{border-color:var(--red);width:270px}
+.search::placeholder{color:var(--mut)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 22px}
-.card{cursor:pointer}
-.poster{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--card2);transition:transform .25s,box-shadow .25s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px 22px}
+.card{cursor:pointer;animation:cardIn .4s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.poster{position:relative;aspect-ratio:2/3;border-radius:13px;overflow:hidden;background:var(--card2);transition:transform .25s,box-shadow .25s}
 .poster img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.poster .chips{position:absolute;top:10px;left:10px;margin:0}
-.poster:after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:.25s}
-.card:hover .poster{transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(232,20,46,.7)}
-.card:hover .poster:after{box-shadow:inset 0 0 0 2px var(--red)}
+.poster .chips{position:absolute;top:10px;left:10px;right:10px;margin:0;z-index:2}
+.poster:after{content:"";position:absolute;inset:0;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:.25s;pointer-events:none}
+.poster .more{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;text-align:center;padding:8px 10px;border-radius:9px;background:rgba(9,10,15,.78);backdrop-filter:blur(6px);font:700 12px var(--body);letter-spacing:.04em;opacity:0;transform:translateY(6px);transition:.22s}
+.card:hover .poster,.card:focus-visible .poster{transform:translateY(-6px);box-shadow:0 22px 42px -18px rgba(232,20,46,.75)}
+.card:hover .poster:after,.card:focus-visible .poster:after{box-shadow:inset 0 0 0 2px var(--red)}
 .card:hover .poster img{transform:scale(1.05)}
+.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}
 .card h3{font:600 15px/1.3 var(--body);margin:12px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .sub{font-size:12.5px;color:var(--mut);margin:3px 2px 0}
-.ph{position:absolute;inset:0;display:grid;place-items:center;font:700 italic 48px var(--disp);color:rgba(255,255,255,.2);background:linear-gradient(150deg,#3a1020,#14161f)}
-.empty{color:var(--mut);padding:30px 0}
+.card .sub{font-size:12.5px;color:var(--mut);margin:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font:700 italic 48px var(--disp);color:rgba(255,255,255,.22);background:linear-gradient(150deg,#3a1020,#14161f)}
+.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--mut);padding:56px 16px;background:var(--card);border:1px dashed var(--line2);border-radius:16px}
+.empty b{color:var(--txt);font-size:17px}
+.empty .btn{margin-top:10px}
+.spinner{width:26px;height:26px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--red2);animation:spin .8s linear infinite;margin-bottom:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-.cols{display:grid;grid-template-columns:2fr 1fr;gap:34px}
-.news{display:flex;flex-direction:column;gap:14px}
-.ncard{display:flex;gap:18px;background:var(--card);border-radius:14px;padding:14px;transition:.2s;border:1px solid transparent}
+/* HOW IT WORKS */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:28px 26px 26px;overflow:hidden;transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-4px);border-color:#3d2a35}
+.step:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--red),transparent)}
+.step .no{position:absolute;right:18px;top:10px;font:700 italic 72px/1 var(--disp);color:rgba(255,255,255,.055)}
+.step .ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(232,20,46,.14);color:var(--red2);margin-bottom:18px}
+.step .ico svg{width:24px;height:24px}
+.step h3{margin:0 0 8px;font:700 19px/1.25 var(--body)}
+.step p{margin:0;color:var(--txt2);font-size:14.5px}
+.how-note{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;color:var(--mut);font-size:13.5px}
+.how-note span{display:inline-flex;align-items:center;gap:8px}
+.how-note span:before{content:"✓";color:var(--ok);font-weight:700}
+
+/* NEWS + SOON */
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
+.cols .head{margin-bottom:20px}
+.cols .head h2{font-size:clamp(25px,2.8vw,34px)}
+.news{display:flex;flex-direction:column;gap:12px}
+.ncard{display:flex;gap:16px;background:var(--card);border-radius:14px;padding:13px;transition:.2s;border:1px solid var(--line)}
 .ncard.link{cursor:pointer}
-.ncard.link:hover{background:var(--card2);border-color:var(--red)}
-.ncard .th{flex:none;width:200px;aspect-ratio:460/215;border-radius:9px;overflow:hidden;background:var(--card2)}
+.ncard.link:hover{background:var(--card2);border-color:rgba(232,20,46,.6);transform:translateX(3px)}
+.ncard .th{flex:none;width:176px;aspect-ratio:460/215;border-radius:9px;overflow:hidden;background:var(--card2)}
 .ncard .th img{width:100%;height:100%;object-fit:cover}
+.nb{min-width:0}
+.nmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ncard .d{font:700 11px var(--body);letter-spacing:.1em;color:var(--red2);text-transform:uppercase}
-.ncard h4{margin:4px 0 4px;font-size:17px}
-.ncard p{margin:0;color:var(--txt2);font-size:14px}
-.soon{display:flex;flex-direction:column;gap:14px}
-.scard{display:flex;gap:16px;background:var(--card);border-radius:14px;padding:12px;align-items:center}
-.scard .pp{flex:none;width:76px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--card2)}
+.ncard .go{font:600 12px var(--body);color:var(--mut);margin-left:auto}
+.ncard.link:hover .go{color:#fff}
+.ncard h4{margin:5px 0 4px;font-size:16.5px;line-height:1.3}
+.ncard p{margin:0;color:var(--txt2);font-size:13.5px}
+.soon{display:flex;flex-direction:column;gap:12px}
+.scard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:center}
+.scard .pp{flex:none;width:70px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--card2);position:relative}
 .scard .pp img{width:100%;height:100%;object-fit:cover}
-.scard h4{margin:8px 0 2px;font-size:16px}
+.scard h4{margin:8px 0 2px;font-size:15.5px}
 .scard p{margin:0;color:var(--mut);font-size:13px}
-.bar{height:6px;border-radius:3px;background:var(--card2);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.scard .chips{margin:0}
+.bar{height:6px;border-radius:3px;background:var(--card2);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f59e0b);border-radius:3px}
 
-.final{position:relative;margin:30px 0 70px;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#2a0710,#140a12 55%,#0e1018);border:1px solid #3a1420}
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:10px;max-width:920px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.faq details[open]{border-color:var(--line2);background:var(--card2)}
+.faq summary{cursor:pointer;list-style:none;padding:17px 22px;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--red2);font:500 19px/1 var(--body);transition:transform .2s}
+.faq details[open] summary:after{content:"–";transform:rotate(180deg)}
+.faq .a{padding:0 22px 19px;color:var(--txt2);font-size:14.5px;max-width:760px}
+.faq .a a{color:var(--red2);text-decoration:underline;text-underline-offset:3px}
+
+/* FINAL CTA */
+.final{position:relative;margin:40px 0 70px;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#2a0710,#140a12 55%,#0e1018);border:1px solid #3a1420}
 .final:before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;background:url(logo-256.png) center/contain no-repeat;opacity:.07}
 .final .in{position:relative;padding:56px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.final h2{font-size:clamp(34px,4.6vw,58px);margin:0 0 16px}
-.steps{display:flex;gap:26px;flex-wrap:wrap;color:var(--txt2);font-weight:600}
+.final h2{font-size:clamp(32px,4.6vw,56px);margin:0 0 18px;max-width:640px}
+.steps{display:flex;gap:14px 26px;flex-wrap:wrap;color:var(--txt2);font-weight:600}
 .steps span{display:flex;align-items:center;gap:10px}
-.steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+.steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;flex:none}
 .final .btn{height:62px;font-size:20px;padding:0 38px}
 .final small{display:block;color:var(--mut);margin-top:10px;text-align:center}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:40px 20px}
-.modal.on{display:block;animation:fade .25s}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:30px 0 28px;color:var(--mut);font-size:13px;background:var(--deep)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px 26px;flex-wrap:wrap;align-items:center}
+.fbrand{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:600}
+.fbrand img{width:26px;height:26px}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.flinks a{color:var(--txt2);transition:color .2s}
+.flinks a:hover{color:#fff}
+.fbot{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.05);font-size:12.5px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.76);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;overflow-y:auto;padding:40px 20px;overscroll-behavior:contain}
+.modal.on{display:block;animation:fade .22s}
 @keyframes fade{from{opacity:0}}
-.mbox{position:relative;max-width:980px;margin:0 auto;background:var(--card);border-radius:20px;overflow:hidden;animation:rise .35s ease}
-.mban{position:relative;height:380px;background:var(--deep) center 25%/cover}
-.mban:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--card) 4%,rgba(20,22,31,0) 60%)}
-.mclose{position:absolute;z-index:3;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);font-size:24px;line-height:44px}
+.mbox{position:relative;max-width:1000px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:rise .32s ease;box-shadow:0 40px 90px -30px #000}
+.mban{position:relative;height:360px;background:var(--card2) center 25%/cover}
+.mban:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--card) 3%,rgba(18,20,29,.25) 55%,rgba(5,6,10,.35) 100%)}
+.mclose{position:absolute;z-index:5;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.62);font-size:25px;line-height:1;display:grid;place-items:center;transition:.2s}
 .mclose:hover{background:var(--red)}
-.mtop{position:relative;z-index:2;display:flex;gap:26px;padding:0 36px;margin-top:-170px;align-items:flex-end}
-.mtop .pp{flex:none;width:170px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.6);background:var(--card2)}
+.mtop{position:relative;z-index:2;display:flex;gap:24px;padding:0 34px;margin-top:-150px;align-items:flex-end}
+.mtop .pp{flex:none;width:156px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.6);background:var(--card2);position:relative}
 .mtop .pp img{width:100%;height:100%;object-fit:cover}
-.mtop h2{font-size:clamp(32px,4vw,52px);margin:0 0 16px}
-.mbody{padding:28px 36px 36px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
-.mbody h5{margin:0 0 8px;font:700 12px var(--body);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
-.mbody p{margin:0 0 22px;color:var(--txt2)}
-.feat{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.feat span{display:flex;align-items:center;gap:10px;font-weight:600}
-.feat span:before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(46,204,138,.15);color:var(--ok);font-size:13px}
+.mtop .tt{min-width:0;padding-bottom:6px}
+.mtop .chips{margin-bottom:10px}
+.mtop h2{font-size:clamp(30px,4vw,50px);margin:0 0 12px;text-shadow:0 4px 24px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.kmeta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--txt2);font-size:13px;font-weight:500}
+.kmeta span{display:inline-flex;align-items:center;gap:8px}
+.mbody{padding:26px 34px 36px;display:grid;grid-template-columns:1.45fr 1fr;gap:34px}
+.mbody h5{margin:24px 0 9px;font:700 11.5px var(--body);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.mbody h5:first-child{margin-top:0}
+.mbody p{margin:0 0 16px;color:var(--txt2);font-size:15px;line-height:1.65}
+.partsbox{display:flex;flex-direction:column;gap:4px;background:rgba(232,20,46,.08);border:1px solid rgba(232,20,46,.3);border-radius:12px;padding:13px 16px;margin:2px 0 18px}
+.partsbox b{color:#fff;font-size:13.5px}
+.partsbox span{color:var(--txt2);font-size:13.5px}
+.feat{display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
+.feat span{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+.feat span:before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(46,204,138,.15);color:var(--ok);font-size:13px}
+.notebox{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.24);border-radius:12px;padding:13px 16px;color:#e9d9a8;font-size:14px;line-height:1.6;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:6px}
+.fact{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+.fact span{display:block;color:var(--mut);font-size:11.5px;margin-bottom:3px}
+.fact b{font-size:14px;font-weight:600}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;cursor:zoom-in;transition:.2s}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;cursor:zoom-in;transition:.2s;background:var(--card2)}
 .shots img:hover{transform:scale(1.02);box-shadow:0 0 0 2px var(--red)}
-.side{display:flex;flex-direction:column;gap:12px}
+.side{display:flex;flex-direction:column;gap:11px;align-self:start;position:sticky;top:20px}
 .side .btn{width:100%}
-.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);display:none;place-items:center;cursor:zoom-out}
-.lb.on{display:grid}
-.lb img{max-width:94vw;max-height:90vh;border-radius:8px}
+.sidehint{margin:0;color:var(--mut);font-size:13px;line-height:1.55;text-align:center}
+.ministeps{display:flex;flex-direction:column;gap:9px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:6px}
+.ministeps b{font-size:13px;margin-bottom:2px}
+.ministeps span{display:flex;align-items:center;gap:10px;color:var(--txt2);font-size:13px}
+.ministeps i{flex:none;font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 11px var(--body)}
 
-@media (max-width:900px){
-  .links{display:none}.cols{grid-template-columns:1fr}.mbody{grid-template-columns:1fr}
-  .wrap{padding:0 18px}.hero{min-height:520px}.dots{right:18px;bottom:40px}
-  .ncard .th{width:120px}.final .in{padding:34px}.mtop{flex-direction:column;align-items:flex-start;margin-top:-120px;padding:0 22px}.mtop .pp{width:120px}.mbody{padding:22px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 14px}.search{width:100%}
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.95);display:none;place-items:center}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:86vh;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.lbbtn{position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;transition:.2s}
+.lbbtn:hover{background:var(--red)}
+.lprev{left:22px;top:50%;transform:translateY(-50%)}
+.lnext{right:22px;top:50%;transform:translateY(-50%)}
+.lclose{right:22px;top:22px;font-size:26px}
+.lbcount{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--txt2);font-size:13px;background:rgba(0,0,0,.55);padding:5px 13px;border-radius:999px}
+
+/* MISC */
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;box-shadow:0 12px 30px -12px #000}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--red);border-color:var(--red)}
+.totop svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:300;transform:translate(-50%,14px);background:#fff;color:#0b0c12;font-weight:600;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 16px 40px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* REVEAL (faqat JS yoqilganda) */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:1020px){
+  .links{display:none}
+  nav .wrap{gap:12px}
+  .cta .lbl{display:none}
+  .cta{padding:0 14px!important}
+  .cols{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr}
+  .step{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}
+  .step .ico{margin-bottom:0;grid-row:span 2}
+  .step .no{font-size:56px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  nav{height:64px}
+  .hero{min-height:540px;height:min(84vh,660px)}
+  .hero .wrap{padding-bottom:48px}
+  .hero p{font-size:15.5px}
+  .dots{right:18px;bottom:66px}
+  .dots button{width:30px}
+  .statsbar{grid-template-columns:1fr 1fr;gap:10px;margin-top:-36px}
+  .stat{padding:14px 16px;border-radius:13px}
+  .stat b{font-size:26px}
+  .stat span{font-size:12px}
+  .sec{padding:56px 0 12px}
+  .sec.alt{padding:48px 0;margin-top:28px}
+  .head{align-items:flex-start;margin-bottom:20px}
+  .tools{width:100%}
+  .filters{width:100%;flex-wrap:wrap}
+  .searchbox{width:100%}
+  .search,.search:focus{width:100%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 13px}
+  .card h3{font-size:14px}
+  .ncard .th{width:112px}
+  .ncard{padding:11px;gap:12px}
+  .ncard h4{font-size:15px}
+  .final{margin:28px 0 54px;border-radius:18px}
+  .final .in{padding:32px 22px}
+  .final .btn{height:56px;font-size:17px;padding:0 26px;width:100%}
+  .final .in>div:last-child{width:100%}
+  .modal{padding:14px 10px 26px}
+  .mban{height:210px}
+  .mtop{flex-direction:column;align-items:flex-start;gap:14px;margin-top:-92px;padding:0 20px}
+  .mtop .pp{width:106px}
+  .mtop h2{font-size:30px}
+  .mbody{grid-template-columns:1fr;padding:20px 20px 28px;gap:24px}
+  .side{position:static}
+  .shots{gap:8px}
+  .lprev{left:8px}.lnext{right:8px}
+  .lbbtn{width:42px;height:42px;font-size:25px}
+  .totop{right:14px;bottom:14px;width:42px;height:42px}
+  .ubtn{max-width:118px}
+  .ubtn .nm{max-width:62px}
+}
+@media (max-width:400px){
+  .brand span{font-size:24px}
+  .brand img{width:34px;height:34px}
+  .cta{height:38px!important;width:38px;padding:0!important}
+  .cta svg{width:17px;height:17px}
+  .ubtn{height:38px!important;padding:0 8px 0 4px!important;gap:6px!important}
+  .ubtn img,.ubtn .gl{width:28px!important;height:28px!important}
+  .statsbar{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1!important;transform:none!important}
 }
 </style>
 <!-- Anonim statistika (GoatCounter): cookie yo'q, shaxsiy ma'lumot yig'ilmaydi -->
 <script data-goatcounter="https://satr-uz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
+document.documentElement.classList.add('js');
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href$="SATR-Setup.exe"]');
   if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'yuklash/SATR-Setup',title:'SATR yuklab olindi',event:true});
@@ -160,38 +362,156 @@ document.addEventListener('click',function(e){
 </script>
 </head>
 <body>
+<a class="skip" href="#oyinlar">Asosiy kontentga o'tish</a>
 
 <nav id="nav"><div class="wrap">
-  <a class="brand" href="#"><img src="logo-256.png" alt=""><span>SATR</span></a>
-  <div class="links"><a href="#oyinlar">O'yinlar</a><a href="#yangiliklar">Yangiliklar</a><a href="#tezorada">Tez orada</a></div>
-  <a class="btn red sm cta" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Yuklab olish</a>
+  <a class="brand" href="#top" aria-label="SATR bosh sahifa"><img src="logo-256.png" alt="" width="40" height="40"><span>SATR</span></a>
+  <div class="links" id="navlinks">
+    <a href="#oyinlar" data-sec="oyinlar">O'yinlar</a>
+    <a href="#qanday" data-sec="qanday">Qanday ishlaydi</a>
+    <a href="#yangiliklar" data-sec="yangiliklar">Yangiliklar</a>
+    <a href="#savollar" data-sec="savollar">Savollar</a>
+  </div>
+  <a class="btn red sm cta" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span class="lbl">Yuklab olish</span></a>
 </div></nav>
 
-<header class="hero" id="hero">
-  <div class="bgs" id="bgs"></div>
-  <div class="wrap"><div id="heroText">
+<header class="hero" id="top">
+  <div class="bgs" id="bgs" aria-hidden="true"></div>
+  <div class="wrap"><div id="heroText" class="swap">
     <div class="tag">O'yinlaringiz o'zbek tilida</div>
     <h1 class="disp">SATR</h1>
     <p>Tarjima va dublyajlar — bitta tugma bilan.</p>
     <div class="acts"><a class="btn red" href="SATR-Setup.exe" download>SATR'ni yuklab olish</a></div>
   </div></div>
-  <div class="dots" id="dots"></div>
+  <div class="dots" id="dots" aria-label="Tavsiya etilgan o'yinlar"></div>
 </header>
 
-<section id="oyinlar"><div class="wrap">
-  <div class="head">
-    <h2 class="disp">O'yinlar</h2>
-    <div class="filters" id="filters">
-      <button class="on" data-f="all">Hammasi</button><button data-f="voice">Ovozli</button><button data-f="new">Yangi</button>
-      <input class="search" id="q" placeholder="Qidirish..." autocomplete="off">
+<div class="wrap statsbar" id="statsbar">
+  <div class="stat"><b id="stGames">—</b><span>o'yin o'zbek tilida</span></div>
+  <div class="stat"><b id="stVoice">—</b><span>ovozli tarjima</span></div>
+  <div class="stat"><b>100%</b><span>bepul — obunasiz</span></div>
+  <div class="stat"><b>1</b><span>tugma bilan o'rnatish</span></div>
+</div>
+
+<section id="oyinlar" class="sec"><div class="wrap">
+  <div class="head reveal">
+    <div>
+      <div class="eyebrow">Katalog</div>
+      <h2 class="disp">O'yinlar <span class="cnt" id="totalCnt"></span></h2>
+    </div>
+    <div class="tools">
+      <div class="filters" id="filters" role="group" aria-label="O'yinlarni filtrlash">
+        <button type="button" class="on" data-f="all" aria-pressed="true">Hammasi <span class="n">0</span></button>
+        <button type="button" data-f="voice" aria-pressed="false">Ovozli <span class="n">0</span></button>
+        <button type="button" data-f="text" aria-pressed="false">Matnli <span class="n">0</span></button>
+        <button type="button" data-f="new" aria-pressed="false">Yangi <span class="n">0</span></button>
+      </div>
+      <label class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input class="search" id="q" type="search" placeholder="O'yin qidirish..." autocomplete="off" aria-label="O'yin qidirish">
+      </label>
     </div>
   </div>
-  <div class="grid" id="grid"><div class="empty">Yuklanmoqda...</div></div>
+  <div class="grid" id="grid"><div class="empty"><div class="spinner"></div><span>Yuklanmoqda...</span></div></div>
 </div></section>
 
-<section id="yangiliklar"><div class="wrap cols">
-  <div><div class="head"><h2 class="disp">Yangiliklar</h2></div><div class="news" id="news"></div></div>
-  <div id="tezorada"><div class="head"><h2 class="disp">Tez orada</h2></div><div class="soon" id="soon"></div></div>
+<section id="qanday" class="sec alt"><div class="wrap">
+  <div class="head reveal">
+    <div>
+      <div class="eyebrow">3 ta oddiy qadam</div>
+      <h2 class="disp">Qanday ishlaydi?</h2>
+    </div>
+  </div>
+  <div class="how">
+    <div class="step reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg></div>
+      <div class="no">01</div>
+      <h3>SATR'ni yuklab oling</h3>
+      <p>Saytdan bepul o'rnatuvchini yuklab oling va ishga tushiring. Windows 10/11 uchun, ortiqcha sozlamalarsiz.</p>
+    </div>
+    <div class="step reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3M7 9h4"/></svg></div>
+      <div class="no">02</div>
+      <h3>O'yinni tanlang</h3>
+      <p>Launcher kompyuteringizdagi Steam o'yinlarini o'zi topadi. Sizga faqat kerakli o'yinni tanlash qoladi.</p>
+    </div>
+    <div class="step reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg></div>
+      <div class="no">03</div>
+      <h3>O'ZBEKCHA qiling</h3>
+      <p>Bitta tugmani bosing — ovoz va matn avtomatik o'rnatiladi. Kerak bo'lsa, xuddi shunday o'chirib, asl holatiga qaytarish mumkin.</p>
+    </div>
+  </div>
+  <div class="how-note reveal">
+    <span>Asl fayllar zaxiralanadi</span>
+    <span>O'yin yangilansa — qayta qo'llanadi</span>
+    <span>Istalgan vaqtda o'chiriladi</span>
+    <span>To'liq bepul</span>
+  </div>
+</div></section>
+
+<section id="yangiliklar" class="sec"><div class="wrap cols">
+  <div class="reveal">
+    <div class="eyebrow">Yangiliklar</div>
+    <div class="head"><h2 class="disp">So'nggi yangiliklar</h2></div>
+    <div class="news" id="news"></div>
+  </div>
+  <div id="tezorada" class="reveal">
+    <div class="eyebrow">Tez orada</div>
+    <div class="head"><h2 class="disp">Kutilayotganlar</h2></div>
+    <div class="soon" id="soon"></div>
+  </div>
+</div></section>
+
+<section id="savollar" class="sec alt"><div class="wrap">
+  <div class="head reveal">
+    <div>
+      <div class="eyebrow">Savol-javob</div>
+      <h2 class="disp">Ko'p so'raladigan savollar</h2>
+    </div>
+  </div>
+  <div class="faq reveal" id="faq">
+    <details open>
+      <summary>SATR nima?</summary>
+      <div class="a">SATR — o'yinlarni o'zbek tiliga o'giruvchi bepul loyiha. Saytdan launcherni o'rnatasiz, u kompyuteringizdagi o'yinlarni topadi va tanlagan o'yiningizga o'zbekcha ovoz va matnni bitta tugma bilan o'rnatadi.</div>
+    </details>
+    <details>
+      <summary>Tarjimalar pullikmi? Ro'yxatdan o'tish kerakmi?</summary>
+      <div class="a">Yo'q, barcha tarjimalar va launcher mutlaqo bepul. Ro'yxatdan o'tish yoki saytga kirish shart emas. Saytga Google hisobi bilan kirish faqat o'z profilingizni saqlash uchun ixtiyoriy imkoniyat.</div>
+    </details>
+    <details>
+      <summary>Qanday o'rnataman?</summary>
+      <div class="a">Yuqoridagi «Yuklab olish» tugmasi orqali SATR o'rnatuvchisini yuklab oling, ishga tushiring va launcherda kerakli o'yinni toping. So'ng «O'ZBEKCHA» tugmasini bosing — launcher kerakli fayllarni o'zi yuklab oladi va o'rnatadi.</div>
+    </details>
+    <details>
+      <summary>O'yinim buzilib qolmaydimi?</summary>
+      <div class="a">Yo'q. Launcher o'zgartiradigan asl fayllarni zaxiraga oladi. «O'chirish» tugmasi bosilganda hammasi asl holatiga qaytariladi. O'yin yangilangandan keyin launcher buni o'zi sezadi va tarjimani qaytadan qo'llaydi.</div>
+    </details>
+    <details>
+      <summary>O'yin Steam'da bo'lishi kerakmi?</summary>
+      <div class="a">Ha, hozircha barcha tarjimalar Steam orqali o'rnatilgan o'yinlar uchun. Launcher o'yinni Steam papkasidan o'zi topadi, shuning uchun qo'lda yo'l ko'rsatish shart emas.</div>
+    </details>
+    <details>
+      <summary>Ovoz va matn alohida yuklanadimi?</summary>
+      <div class="a">Yo'q. Har bir o'yin saytda bitta karta bo'lib turadi. «Ovoz + matn» kartalarida ikkalasi ham bitta tugma bilan o'rnatiladi: launcher ichki qismlarni (masalan, RDR2'da matn va 7 ta ovoz bo'lagini) ketma-ket yuklab, bitta qilib joylashtiradi. Internet uzilsa, yuklab olish qolgan joydan davom etadi.</div>
+    </details>
+    <details>
+      <summary>Qancha joy kerak bo'ladi?</summary>
+      <div class="a">Har bir o'yin oynasida yuklab olish hajmi va diskda kerak bo'ladigan joy aniq ko'rsatilgan. Masalan, Red Dead Redemption 2 uchun taxminan 9,8 GB yuklab olinadi va 13 GB joy egallaydi; Hogwarts Legacy uchun esa taxminan 2,2 GB.</div>
+    </details>
+    <details>
+      <summary>Tarjimani qanday o'chiraman?</summary>
+      <div class="a">Launcherni ochib, o'sha o'yindagi «O'zbekcha» tugmasini o'chiring (yoki «O'chirish»ni bosing) — launcher o'zi qo'shgan fayllarni olib tashlaydi va asl fayllarni joyiga qaytaradi.</div>
+    </details>
+    <details>
+      <summary>Telefon yoki boshqa platformalar uchun bormi?</summary>
+      <div class="a">Hozircha SATR faqat Windows 10/11 kompyuterlari uchun mo'ljallangan. Boshqa platformalar rejalashtirilmagan.</div>
+    </details>
+    <details>
+      <summary>Xatolik yuz berdimi yoki taklifim bor — qayerga yozaman?</summary>
+      <div class="a">Loyihaning GitHub sahifasida masala (issue) oching: <a href="https://github.com/satr-uz" target="_blank" rel="noopener">github.com/satr-uz</a>. Qaysi o'yin, launcherdagi xato matni va qaysi qadamda yuz berganini yozsangiz, tezroq hal qilamiz.</div>
+    </details>
+  </div>
 </div></section>
 
 <div class="wrap"><div class="final"><div class="in">
@@ -199,7 +519,7 @@ document.addEventListener('click',function(e){
     <h2 class="disp">O'zbekcha o'ynashga tayyormisiz?</h2>
     <div class="steps"><span><b>1</b>Yuklab oling</span><span><b>2</b>O'yinni tanlang</span><span><b>3</b>O'zbekcha qiling</span></div>
   </div>
-  <div><a class="btn red" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows · bepul</small></div>
+  <div><a class="btn red" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows 10/11 · bepul</small></div>
 </div></div></div>
 
 <section id="qollab" style="display:none"><div class="wrap">
@@ -207,144 +527,453 @@ document.addEventListener('click',function(e){
 <div class="donors" id="donors"></div>
 </div></section>
 
-<footer><div class="wrap"><span>© SATR — o'zbekcha o'yinlar</span><span>O'yinlar o'z egalariga tegishli. Biz faqat tarjima qilamiz.</span><span>Sayt va launcher faqat anonim statistika yig'adi (tashriflar soni). Kirish ixtiyoriy.</span><span><a href="maxfiylik.html" style="color:inherit">Maxfiylik siyosati</a></span></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="fbrand"><img src="logo-256.png" alt="" width="26" height="26"><span>SATR — o'yinlaringiz o'zbek tilida</span></div>
+    <div class="flinks"><a href="#oyinlar">O'yinlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#savollar">Savollar</a><a href="maxfiylik.html">Maxfiylik</a><a href="https://github.com/satr-uz" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+  <div class="wrap fbot">
+    <span>© <span id="year">2026</span> SATR. O'yinlar o'z egalariga tegishli — biz faqat tarjima qilamiz.</span>
+    <span>Sayt va launcher faqat anonim tashrif statistikasini yig'adi. Kirish ixtiyoriy.</span>
+  </div>
+</footer>
 
-<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
-<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="O'yin haqida"><div class="mbox" id="mbox"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Skrinshot">
+  <button class="lbbtn lprev" id="lbprev" type="button" aria-label="Oldingi rasm">‹</button>
+  <img id="lbimg" alt="">
+  <button class="lbbtn lnext" id="lbnext" type="button" aria-label="Keyingi rasm">›</button>
+  <button class="lbbtn lclose" id="lbclose" type="button" aria-label="Yopish">×</button>
+  <div class="lbcount" id="lbn"></div>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Yuqoriga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var C=null, featured=[], hi=0, timer=null, filter='all';
-  function $(id){return document.getElementById(id)}
-  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-  function img(src,alt){var i=document.createElement('img');i.loading='lazy';i.alt=alt||'';if(src)i.src=src;return i}
-  function isNew(g){var d=Date.parse(g.updated||'');return d&&(Date.now()-d)<5*864e5}
-  function chips(g,full){
-    var c=el('div','chips');
-    if(isNew(g))c.appendChild(el('span','chip red','Yangi'));
-    if(/ovoz/i.test(g.kind||''))c.appendChild(el('span','chip white','Ovoz'));
-    if(full)c.appendChild(el('span','chip','Matn'));
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var C=null, featured=[], hi=0, timer=null, filter='all', lastFocus=null, shotList=[], shotIdx=0, toastTimer=null, currentGame=null;
+var MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function img(src,alt){var i=document.createElement('img');i.loading='lazy';i.alt=alt||'';i.decoding='async';if(src)i.src=src;return i}
+function norm(s){return (s||'').toLowerCase().replace(/[\u02bb\u02bc\u2018\u2019'`]/g,"'")}
+function isNew(g){var d=Date.parse((g.updated||'')+'T12:00:00');return d&&(Date.now()-d)<5*864e5}
+function fmtSize(n){
+  if(!n||n<0)return '';
+  if(n>=1e9){var g=n/1e9;return g.toFixed(g>=10?1:2).replace('.',',')+' GB'}
+  if(n>=1e6){var m=n/1e6;return (m>=100?Math.round(m):m.toFixed(1).replace('.',','))+' MB'}
+  if(n>=1e3)return Math.round(n/1e3)+' KB';
+  return n+' B';
+}
+function fmtDate(s){
+  if(!s)return '';
+  var d=new Date(s.length===10?s+'T12:00:00':s);if(isNaN(d))return s;
+  var n=new Date(), a=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12).getTime(), b=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime();
+  var days=Math.round((a-b)/864e5);
+  if(days===0)return 'Bugun';if(days===1)return 'Kecha';
+  return d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():'');
+}
+function kindText(g){
+  var k=g.kind||'', v=/ovoz/i.test(k), t=/matn|subtitr|menyu/i.test(k);
+  if(v&&t)return 'Ovoz + matn'; if(v)return 'Ovoz'; return 'Matn';
+}
+function initials(name){
+  return (name||'?').replace(/[^A-Za-z0-9' ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()||'?';
+}
+function addPoster(box,src,g){
+  var ph=el('div','ph',initials(g.name));
+  if(src){var i=img(src,g.name+' — poster');i.onerror=function(){i.remove();box.appendChild(ph)};box.appendChild(i)}
+  else box.appendChild(ph);
+}
+function chips(g,compact){
+  var c=el('div','chips'), k=g.kind||'', v=/ovoz/i.test(k), t=/matn|subtitr|menyu/i.test(k)||!v;
+  if(isNew(g))c.appendChild(el('span','chip red','Yangi'));
+  if(compact){
+    c.appendChild(el('span','chip'+(v?' white':''),kindText(g)));
     return c;
   }
-  var MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-  function pdate(s){var d=new Date(s);if(isNaN(d))return s||'';var days=Math.floor((new Date().setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);if(days===0)return 'Bugun';if(days===1)return 'Kecha';return d.getDate()+' '+MON[d.getMonth()]}
-  function features(g){
-    var f=[], k=(g.kind||'').toLowerCase();
-    if(k.indexOf('ovoz')>=0)f.push("O'zbekcha ovoz");
-    if(k.indexOf('subtitr')>=0)f.push('Subtitrlar');
-    if(k.indexOf('menyu')>=0||k==='matn'||k.indexOf('ovoz + matn')>=0)f.push('Menyu va matnlar');
-    if(f.length===0)f.push("O'zbekcha matn");
-    return f;
-  }
+  if(v)c.appendChild(el('span','chip white','Ovoz'));
+  if(t)c.appendChild(el('span','chip','Matn'));
+  return c;
+}
+function features(g){
+  var f=[], k=g.kind||'', v=/ovoz/i.test(k), t=/matn|subtitr|menyu/i.test(k)||!v;
+  if(v)f.push("O'zbekcha ovoz");
+  if(t)f.push(/menyu/i.test(k)||k==='Matn'?'O\'zbekcha matn va menyu':'O\'zbekcha matn');
+  if(/subtitr/i.test(k))f.push('Subtitrlar');
+  f.push('Asl fayllar zaxiralanadi');
+  f.push('Bepul — bir marta yuklab oling');
+  return f;
+}
+function partsSummary(g){
+  var ks=g.parts.map(function(p){return p.kind||''}), v=0, t=false;
+  ks.forEach(function(k){if(/ovoz/i.test(k))v++;else t=true});
+  var a=[]; if(t)a.push('matn'); if(v===1)a.push('ovoz'); else if(v>1)a.push(v+" ta ovoz bo'lagi");
+  return 'Tarkib: '+a.join(' + ')+'. Launcher hammasini avtomatik yuklab, bitta qilib o\'rnatadi.';
+}
 
-  window.addEventListener('scroll',function(){$('nav').classList.toggle('solid',scrollY>40)},{passive:true});
+/* ---------- NAV / SCROLL ---------- */
+function onScroll(){
+  var y=window.scrollY||window.pageYOffset||0;
+  $('nav').classList.toggle('solid',y>30);
+  $('totop').classList.toggle('on',y>650);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
 
-  function buildHero(){
-    var bgs=$('bgs'),dots=$('dots');bgs.textContent='';dots.textContent='';
-    featured.forEach(function(g,i){
-      var d=el('div');d.style.backgroundImage='url("'+(g.hero||g.header||g.image||'')+'")';bgs.appendChild(d);
-      var b=el('button');b.setAttribute('aria-label',g.name);b.appendChild(el('i'));b.onclick=function(){show(i)};dots.appendChild(b);
-    });
-    show(0);
-  }
-  function show(i){
-    if(!featured.length)return;
-    hi=(i+featured.length)%featured.length;
-    var g=featured[hi];
-    [].forEach.call($('bgs').children,function(d,j){d.classList.toggle('on',j===hi)});
-    [].forEach.call($('dots').children,function(d,j){d.classList.remove('on');if(j===hi){void d.offsetWidth;d.classList.add('on')}});
-    var t=$('heroText');t.textContent='';t.className='';void t.offsetWidth;t.className='swap';
-    t.appendChild(el('div','tag',"O'yinlaringiz o'zbek tilida"));
-    t.appendChild(chips(g,true));
-    t.appendChild(el('h1','disp',g.name));
-    t.appendChild(el('p',null,g.description||"To'liq o'zbekcha tarjima."));
-    var a=el('div','acts');
-    var b1=el('a','btn red',"O'zbekcha qilish");b1.href='SATR-Setup.exe';b1.setAttribute('download','');
-    var b2=el('button','btn ghost','Batafsil');b2.onclick=function(){openGame(g)};
-    a.appendChild(b1);a.appendChild(b2);t.appendChild(a);
-    clearTimeout(timer);timer=setTimeout(function(){show(hi+1)},7000);
-  }
-
-  function renderGrid(){
-    var q=$('q').value.trim().toLowerCase(), grid=$('grid');grid.textContent='';
-    var list=C.games.filter(function(g){
-      if(q&&g.name.toLowerCase().indexOf(q)<0)return false;
-      if(filter==='voice'&&!/ovoz/i.test(g.kind||''))return false;
-      if(filter==='new'&&!isNew(g))return false;
-      return true;
-    });
-    if(!list.length){grid.appendChild(el('div','empty','Hech narsa topilmadi.'));return}
-    list.forEach(function(g){
-      var c=el('div','card'),p=el('div','poster');
-      if(g.poster)p.appendChild(img(g.poster,g.name));else p.appendChild(el('div','ph',g.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2)));
-      p.appendChild(chips(g));
-      c.appendChild(p);c.appendChild(el('h3',null,g.name));
-      c.appendChild(el('div','sub',/ovoz/i.test(g.kind||'')?'Ovoz + matn':'Matn'));
-      c.onclick=function(){openGame(g)};
-      grid.appendChild(c);
-    });
-  }
-  $('filters').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
-    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderGrid();
+/* ---------- HERO ---------- */
+function featuredGames(){
+  var list=[];
+  (C.news||[]).forEach(function(n){
+    if(!n.game)return;
+    var g=C.games.filter(function(x){return x.id===n.game})[0];
+    if(g&&list.indexOf(g)<0)list.push(g);
   });
-  $('q').addEventListener('input',renderGrid);
+  C.games.forEach(function(g){if(list.length<6&&list.indexOf(g)<0)list.push(g)});
+  return list.slice(0,6);
+}
+function schedule(){clearTimeout(timer);if(featured.length>1)timer=setTimeout(function(){show(hi+1)},7000)}
+function buildHero(){
+  var bgs=$('bgs'), dots=$('dots'); bgs.textContent=''; dots.textContent='';
+  featured.forEach(function(g,i){
+    var d=el('div'); d.style.backgroundImage='url("'+(g.hero||g.header||g.image||'')+'")'; bgs.appendChild(d);
+    var b=el('button'); b.type='button'; b.setAttribute('aria-label',g.name+' — batafsil'); b.appendChild(el('i'));
+    b.onclick=function(){show(i)}; dots.appendChild(b);
+  });
+  show(0);
+  if(featured.length<2)dots.style.display='none';
+}
+function show(i){
+  if(!featured.length)return;
+  hi=(i+featured.length)%featured.length;
+  var g=featured[hi];
+  [].forEach.call($('bgs').children,function(d,j){d.classList.toggle('on',j===hi)});
+  [].forEach.call($('dots').children,function(d,j){d.classList.remove('on');if(j===hi){void d.offsetWidth;d.classList.add('on')}});
+  var t=$('heroText'); t.textContent=''; t.className=''; void t.offsetWidth; t.className='swap';
+  t.appendChild(el('div','tag',"O'yinlaringiz o'zbek tilida"));
+  t.appendChild(chips(g));
+  t.appendChild(el('h1','disp',g.name));
+  t.appendChild(el('p',null,g.description||"To'liq o'zbekcha tarjima."));
+  var a=el('div','acts');
+  var b1=el('a','btn red',"O'zbekcha qilish"); b1.href='SATR-Setup.exe'; b1.setAttribute('download','');
+  var b2=el('button','btn ghost','Batafsil'); b2.type='button'; b2.onclick=function(){openGame(g)};
+  a.appendChild(b1); a.appendChild(b2); t.appendChild(a);
+  t.appendChild(el('div','hmeta','Windows 10/11 · Bepul · SATR launcher'));
+  schedule();
+}
 
-  function renderNews(){
-    var n=$('news');n.textContent='';
-    (C.news||[]).forEach(function(it){
-      var g=it.game?C.games.find(function(x){return x.id===it.game}):null;
-      var c=el('div','ncard'+(g?' link':''));
-      if(g){var th=el('div','th');th.appendChild(img(g.header||g.image,g.name));c.appendChild(th);c.onclick=function(){openGame(g)}}
-      var b=el('div');b.appendChild(el('div','d',pdate(it.date)));b.appendChild(el('h4',null,it.title));if(it.text)b.appendChild(el('p',null,it.text));
-      c.appendChild(b);n.appendChild(c);
-    });
-    if(!(C.news||[]).length)n.appendChild(el('div','empty',"Hozircha yangilik yo'q."));
-    var s=$('soon');s.textContent='';
-    (C.soon||[]).forEach(function(it){
-      var c=el('div','scard'),pp=el('div','pp');pp.appendChild(img(it.poster||it.header,it.name));c.appendChild(pp);
-      var b=el('div');var ch=el('div','chips');ch.style.margin='0';ch.appendChild(el('span','chip gold','Ishlanmoqda'));b.appendChild(ch);
-      b.appendChild(el('h4',null,it.name));b.appendChild(el('p',null,it.text||it.kind||''));
-      if(it.progress>0){var bar=el('div','bar'),i=el('i');i.style.width=Math.min(100,it.progress)+'%';bar.appendChild(i);b.appendChild(bar)}
-      c.appendChild(b);s.appendChild(c);
-    });
-    if(!(C.soon||[]).length)$('tezorada').style.display='none';
-  }
-
-  function openGame(g){
-    var m=$('mbox');m.textContent='';
-    var x=el('button','mclose','×');x.onclick=closeModal;m.appendChild(x);
-    var ban=el('div','mban');ban.style.backgroundImage='url("'+(g.hero||g.header||g.image||'')+'")';m.appendChild(ban);
-    var top=el('div','mtop'),pp=el('div','pp');if(g.poster)pp.appendChild(img(g.poster,g.name));top.appendChild(pp);
-    var tt=el('div');tt.appendChild(chips(g,true));tt.appendChild(el('h2','disp',g.name));top.appendChild(tt);m.appendChild(top);
-    var body=el('div','mbody'),L=el('div'),R=el('div','side');
-    L.appendChild(el('h5',null,'Tarjima'));L.appendChild(el('p',null,g.description||"To'liq o'zbekcha tarjima."));
-    var f=el('div','feat');features(g).forEach(function(t){f.appendChild(el('span',null,t))});L.appendChild(f);
-    if(g.note){L.appendChild(el('h5',null,'Maslahat'));L.appendChild(el('p',null,g.note))}
-    if(g.shots&&g.shots.length){
-      L.appendChild(el('h5',null,'Skrinshotlar'));var sh=el('div','shots');
-      g.shots.forEach(function(u){var i=img(u.replace(/\.jpg(\?|$)/,'.600x338.jpg$1'),g.name);i.onclick=function(){$('lbimg').src=u;$('lb').classList.add('on')};sh.appendChild(i)});
-      L.appendChild(sh);
+/* ---------- GRID ---------- */
+function counts(){
+  var c={all:0,voice:0,text:0,new:0};
+  C.games.forEach(function(g){
+    c.all++; var v=/ovoz/i.test(g.kind||'');
+    if(v)c.voice++; else c.text++;
+    if(isNew(g))c.new++;
+  });
+  return c;
+}
+function passFilter(g){
+  if(filter==='voice')return /ovoz/i.test(g.kind||'');
+  if(filter==='text')return !/ovoz/i.test(g.kind||'');
+  if(filter==='new')return isNew(g);
+  return true;
+}
+function renderGrid(){
+  var q=norm($('q').value.trim()), grid=$('grid'); grid.textContent='';
+  var list=C.games.filter(function(g){
+    if(!passFilter(g))return false;
+    if(q){
+      var hay=norm(g.name+' '+(g.kind||'')+' '+(g.description||'')+' '+(g.note||''));
+      if(hay.indexOf(q)<0)return false;
     }
-    var b1=el('a','btn red',"O'zbekcha qilish");b1.href='SATR-Setup.exe';b1.setAttribute('download','');R.appendChild(b1);
-    R.appendChild(el('p',null,"SATR launcherni yuklab oling, o'yinni toping va O'ZBEKCHA tugmasini yoqing."));
-    if(g.appid){var b2=el('a','btn ghost','Steam sahifasi');b2.href='https://store.steampowered.com/app/'+g.appid+'/';b2.target='_blank';b2.rel='noopener';R.appendChild(b2)}
-    body.appendChild(L);body.appendChild(R);m.appendChild(body);
-    $('modal').classList.add('on');document.body.style.overflow='hidden';
-    history.replaceState(null,'','#'+g.id);
+    return true;
+  });
+  $('totalCnt').textContent=C.games.length+" ta o'yin";
+  if(!list.length){
+    var e=el('div','empty');
+    e.appendChild(el('b',null,'Hech narsa topilmadi'));
+    e.appendChild(el('span',null,q?'«'+$('q').value.trim()+'» bo\'yicha o\'yin topilmadi. Boshqa so\'z bilan qidirib ko\'ring.':"Bu bo'limda hozircha o'yin yo'q."));
+    if(q||filter!=='all'){
+      var rb=el('button','btn ghost sm','Filtrlarni tozalash'); rb.type='button'; rb.onclick=resetFilters; e.appendChild(rb);
+    }
+    grid.appendChild(e); return;
   }
-  function closeModal(){$('modal').classList.remove('on');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
-  $('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
-  $('lb').onclick=function(){this.classList.remove('on')};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lb').classList.contains('on'))$('lb').classList.remove('on');else closeModal()}});
+  list.forEach(function(g,idx){
+    var c=el('article','card'); c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label',g.name+' — batafsil');
+    if(!REDUCE)c.style.animationDelay=Math.min(idx,12)*30+'ms';
+    var p=el('div','poster'); addPoster(p,g.poster,g); p.appendChild(chips(g,true)); p.appendChild(el('span','more','Batafsil →')); c.appendChild(p);
+    c.appendChild(el('h3',null,g.name));
+    var sub=kindText(g); if(g.size)sub+=' · '+fmtSize(g.size);
+    c.appendChild(el('div','sub',sub));
+    c.onclick=function(){openGame(g)};
+    c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGame(g)}};
+    grid.appendChild(c);
+  });
+}
+function resetFilters(){
+  filter='all'; $('q').value='';
+  [].forEach.call(document.querySelectorAll('#filters button'),function(x){var on=x.getAttribute('data-f')==='all';x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+  renderGrid();
+}
+$('filters').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button'):null; if(!b||!b.getAttribute('data-f'))return;
+  filter=b.getAttribute('data-f');
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+  renderGrid();
+});
+$('q').addEventListener('input',renderGrid);
 
-  fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
-    C=c;C.games.sort(function(a,b){return (b.updated||'').localeCompare(a.updated||'')||a.name.localeCompare(b.name)});
-    (C.news||[]).forEach(function(n){var g=n.game&&C.games.find(function(x){return x.id===n.game});if(g&&featured.indexOf(g)<0)featured.push(g)});
-    C.games.forEach(function(g){if(featured.length<6&&featured.indexOf(g)<0)featured.push(g)});
-    buildHero();renderGrid();renderNews();
-    var h=location.hash.slice(1),g=h&&C.games.find(function(x){return x.id===h});if(g)openGame(g);
-  }).catch(function(){$('grid').textContent='';$('grid').appendChild(el('div','empty',"Ro'yxatni yuklab bo'lmadi. Sahifani yangilang."))});
+/* ---------- NEWS + SOON ---------- */
+function renderNews(){
+  var n=$('news'); n.textContent='';
+  (C.news||[]).forEach(function(it){
+    var g=it.game?C.games.filter(function(x){return x.id===it.game})[0]:null;
+    var c=el('article','ncard'+(g?' link':''));
+    if(g){
+      c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label',it.title+' — batafsil');
+      c.onclick=function(){openGame(g)};
+      c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGame(g)}};
+      var th=el('div','th'), im=img(g.header||g.image||g.poster,g.name); im.onerror=function(){im.remove()}; th.appendChild(im); c.appendChild(th);
+    }
+    var b=el('div','nb'), meta=el('div','nmeta');
+    meta.appendChild(el('span','d',fmtDate(it.date)));
+    if(g)meta.appendChild(el('span','go','Batafsil →'));
+    b.appendChild(meta); b.appendChild(el('h4',null,it.title)); if(it.text)b.appendChild(el('p',null,it.text));
+    c.appendChild(b); n.appendChild(c);
+  });
+  if(!(C.news||[]).length)n.appendChild(el('div','empty','Hozircha yangilik yo\'q.'));
+  var s=$('soon'); s.textContent='';
+  (C.soon||[]).forEach(function(it){
+    var c=el('div','scard'), pp=el('div','pp'), im=img(it.poster||it.header,it.name); im.onerror=function(){im.remove()}; pp.appendChild(im); c.appendChild(pp);
+    var b=el('div'); var ch=el('div','chips'); ch.appendChild(el('span','chip gold','Ishlanmoqda')); b.appendChild(ch);
+    b.appendChild(el('h4',null,it.name)); b.appendChild(el('p',null,it.text||it.kind||''));
+    if(it.progress>0){var bar=el('div','bar'),i=el('i');i.style.width=Math.max(0,Math.min(100,it.progress))+'%';bar.appendChild(i);b.appendChild(bar)}
+    c.appendChild(b); s.appendChild(c);
+  });
+  if(!(C.soon||[]).length)$('tezorada').style.display='none';
+}
+
+/* ---------- GAME MODAL ---------- */
+function openGame(g,fromHistory){
+  if(!g)return;
+  if(!currentGame)lastFocus=document.activeElement;
+  currentGame=g.id;
+  var m=$('mbox'); m.textContent='';
+  var x=el('button','mclose','×'); x.type='button'; x.setAttribute('aria-label','Yopish'); x.onclick=closeModal; m.appendChild(x);
+  var ban=el('div','mban'); ban.style.backgroundImage='url("'+(g.hero||g.header||g.image||'')+'")'; m.appendChild(ban);
+  var top=el('div','mtop');
+  var pp=el('div','pp'); addPoster(pp,g.poster,g); top.appendChild(pp);
+  var tt=el('div','tt'); tt.appendChild(chips(g));
+  tt.appendChild(el('h2','disp',g.name));
+  var km=el('div','kmeta');
+  km.appendChild(el('span',null,kindText(g)));
+  if(g.size)km.appendChild(el('span',null,fmtSize(g.size)+' yuklab olish'));
+  km.appendChild(el('span',null,'Windows 10/11'));
+  km.appendChild(el('span',null,'Bepul'));
+  tt.appendChild(km); top.appendChild(tt); m.appendChild(top);
+
+  var body=el('div','mbody'), L=el('div','ml'), R=el('div','side');
+  L.appendChild(el('h5',null,'Tarjima haqida'));
+  L.appendChild(el('p',null,g.description||"To'liq o'zbekcha tarjima."));
+  if(g.parts&&g.parts.length){
+    var pb=el('div','partsbox');
+    pb.appendChild(el('b',null,g.parts.length+' qismli bitta karta'));
+    pb.appendChild(el('span',null,partsSummary(g)));
+    L.appendChild(pb);
+  }
+  var f=el('div','feat'); features(g).forEach(function(t){f.appendChild(el('span',null,t))}); L.appendChild(f);
+  if(g.note){L.appendChild(el('h5',null,'Muhim eslatma')); L.appendChild(el('div','notebox',g.note))}
+  L.appendChild(el('h5',null,"Ma'lumot"));
+  var facts=el('div','facts');
+  function fact(k,v){var d=el('div','fact'); d.appendChild(el('span',null,k)); d.appendChild(el('b',null,v)); facts.appendChild(d)}
+  fact('Yuklab olish', g.size?fmtSize(g.size):'—');
+  if(g.disk)fact('Kerakli joy',fmtSize(g.disk));
+  fact('Turi',kindText(g));
+  fact('Platforma','Windows 10/11');
+  fact('Narxi','Bepul');
+  fact('Til',"O'zbekcha");
+  L.appendChild(facts);
+  if(g.shots&&g.shots.length){
+    L.appendChild(el('h5',null,'Skrinshotlar'));
+    var sh=el('div','shots');
+    g.shots.forEach(function(u,idx){
+      var i=img(u.replace(/\.jpg(\?|$)/,'.600x338.jpg$1'),g.name+' — skrinshot '+(idx+1));
+      i.tabIndex=0; i.setAttribute('role','button');
+      i.onclick=function(){openLB(g.shots,idx)};
+      i.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(g.shots,idx)}};
+      i.onerror=function(){i.style.display='none'};
+      sh.appendChild(i);
+    });
+    L.appendChild(sh);
+  }
+  var b1=el('a','btn red',"O'zbekcha qilish"); b1.href='SATR-Setup.exe'; b1.setAttribute('download',''); R.appendChild(b1);
+  R.appendChild(el('p','sidehint',"SATR launcher yuklab olinadi. Uni ochib, o'yinni toping va O'ZBEKCHA tugmasini yoqing."));
+  if(g.appid){var b2=el('a','btn ghost','Steam sahifasi'); b2.href='https://store.steampowered.com/app/'+g.appid+'/'; b2.target='_blank'; b2.rel='noopener'; R.appendChild(b2)}
+  var b3=el('button','btn ghost','Havolani nusxalash'); b3.type='button'; b3.onclick=function(){shareGame(g)}; R.appendChild(b3);
+  var hs=el('div','ministeps'); hs.appendChild(el('b',null,"Qanday o'rnatiladi?"));
+  ["SATR launcher o'rnatiladi",'Launcher o\'yinni o\'zi topadi',"«O'ZBEKCHA» tugmasi bosiladi"].forEach(function(t,i){
+    var r=el('span'); r.appendChild(el('i',null,String(i+1))); r.appendChild(el('em',null,t)); hs.appendChild(r);
+  });
+  R.appendChild(hs);
+  body.appendChild(L); body.appendChild(R); m.appendChild(body);
+
+  $('modal').classList.add('on'); document.body.classList.add('locked'); document.documentElement.classList.add('locked');
+  if(!fromHistory){
+    var want='#'+g.id;
+    if(location.hash!==want){try{history.pushState({satr:g.id},'','#'+g.id)}catch(e){}}
+  }
+  try{x.focus({preventScroll:true})}catch(e){}
+  $('modal').scrollTop=0;
+}
+function gameFromHash(){
+  var h=''; try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!h||!C)return null;
+  return C.games.filter(function(x){return x.id===h})[0]||null;
+}
+function hideModal(){
+  $('modal').classList.remove('on'); document.body.classList.remove('locked'); document.documentElement.classList.remove('locked');
+}
+function closeModal(fromHistory){
+  if(!currentGame&&!$('modal').classList.contains('on'))return;
+  var id=currentGame; currentGame=null; hideModal();
+  var st=null; try{st=history.state}catch(e){}
+  if(!fromHistory){
+    if(st&&st.satr===id){ history.back(); }
+    else { try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} }
+  }
+  if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}
+  lastFocus=null;
+}
+function syncFromLocation(){
+  if(!C)return;
+  var g=gameFromHash();
+  if(g){ if(currentGame!==g.id)openGame(g,true); }
+  else if(currentGame)closeModal(true);
+}
+window.addEventListener('popstate',syncFromLocation);
+window.addEventListener('hashchange',syncFromLocation);
+$('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+/* ---------- SHARE / TOAST ---------- */
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show')},2200);
+}
+function fallbackCopy(txt,done){
+  var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok=false; try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+  if(ok)done(); else window.prompt('Havolani nusxalang:',txt);
+}
+function shareGame(g){
+  var url=location.origin+location.pathname+(location.search||'')+'#'+g.id;
+  function done(){toast('Havola nusxalandi')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done,function(){fallbackCopy(url,done)});
+  } else fallbackCopy(url,done);
+}
+
+/* ---------- LIGHTBOX ---------- */
+function openLB(list,idx){
+  shotList=list||[]; if(!shotList.length)return;
+  shotIdx=(idx+shotList.length)%shotList.length;
+  $('lbimg').src=shotList[shotIdx]; $('lbimg').alt='Skrinshot '+(shotIdx+1);
+  $('lbn').textContent=(shotIdx+1)+' / '+shotList.length;
+  $('lb').classList.add('on');
+}
+function closeLB(){$('lb').classList.remove('on')}
+function stepLB(d){if(shotList.length)openLB(shotList,(shotIdx+d+shotList.length)%shotList.length)}
+$('lb').addEventListener('click',function(e){if(e.target===this)closeLB()});
+$('lbprev').addEventListener('click',function(e){e.stopPropagation();stepLB(-1)});
+$('lbnext').addEventListener('click',function(e){e.stopPropagation();stepLB(1)});
+$('lbclose').addEventListener('click',closeLB);
+
+/* ---------- KEYBOARD ---------- */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'||e.key==='Esc'){
+    if($('lb').classList.contains('on'))closeLB();
+    else if($('modal').classList.contains('on'))closeModal();
+    return;
+  }
+  if($('lb').classList.contains('on')){
+    if(e.key==='ArrowLeft')stepLB(-1);
+    else if(e.key==='ArrowRight')stepLB(1);
+    return;
+  }
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    var tg=e.target, tn=(tg.tagName||'').toLowerCase();
+    if(tn!=='input'&&tn!=='textarea'&&!$('modal').classList.contains('on')&&!e.target.isContentEditable){
+      e.preventDefault(); var q=$('q'); q.focus(); q.select&&q.select();
+    }
+  }
+});
+
+/* ---------- REVEAL + SCROLL SPY ---------- */
+function reveal(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||REDUCE){[].forEach.call(els,function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(ent){
+    ent.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+  },{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(els,function(e){io.observe(e)});
+}
+function scrollSpy(){
+  if(!('IntersectionObserver' in window))return;
+  var links=document.querySelectorAll('#navlinks a'), map={};
+  [].forEach.call(links,function(a){map[a.getAttribute('data-sec')]=a});
+  var spy=new IntersectionObserver(function(ent){
+    ent.forEach(function(x){
+      if(!x.isIntersecting)return;
+      [].forEach.call(links,function(a){a.classList.toggle('on',a.getAttribute('data-sec')===x.target.id)});
+    });
+  },{rootMargin:'-42% 0px -52% 0px',threshold:0});
+  ['oyinlar','qanday','yangiliklar','savollar'].forEach(function(id){var s=$(id);if(s)spy.observe(s)});
+}
+
+/* ---------- INIT ---------- */
+function animateNum(elm,to){
+  if(REDUCE||to<=0){elm.textContent=String(to);return}
+  var t0=null, dur=650;
+  function tick(ts){
+    if(!t0)t0=ts;
+    var p=Math.min(1,(ts-t0)/dur);
+    elm.textContent=String(Math.round(to*(1-Math.pow(1-p,3))));
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+$('totop').addEventListener('click',function(){try{window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})}catch(e){window.scrollTo(0,0)}});
+var hero=$('hero');
+if(hero&&window.matchMedia&&window.matchMedia('(hover:hover)').matches){
+  hero.addEventListener('mouseenter',function(){clearTimeout(timer)});
+  hero.addEventListener('mouseleave',schedule);
+}
+$('year').textContent=String(new Date().getFullYear());
+onScroll(); scrollSpy();
+
+fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
+  C=c; C.games=C.games||[]; C.news=C.news||[]; C.soon=C.soon||[];
+  C.games.forEach(function(g){if(!Array.isArray(g.shots))g.shots=[]});
+  C.games.sort(function(a,b){return (b.updated||'').localeCompare(a.updated||'')||a.name.localeCompare(b.name)});
+  var cnt=counts();
+  [].forEach.call(document.querySelectorAll('#filters button'),function(b){
+    var f=b.getAttribute('data-f'), s=b.querySelector('.n'); if(s)s.textContent=String(cnt[f]||0);
+  });
+  animateNum($('stGames'),cnt.all); animateNum($('stVoice'),cnt.voice);
+  featured=featuredGames();
+  buildHero(); renderGrid(); renderNews(); reveal();
+  var g=gameFromHash(); if(g)openGame(g,true);
+}).catch(function(){
+  var grid=$('grid'); grid.textContent='';
+  var e=el('div','empty'); e.appendChild(el('b',null,"Ro'yxatni yuklab bo'lmadi"));
+  e.appendChild(el('span',null,"Internet aloqasini tekshirib, sahifani qayta yangilang."));
+  var rb=el('button','btn red sm','Qayta urinish'); rb.type='button'; rb.onclick=function(){location.reload()}; e.appendChild(rb);
+  grid.appendChild(e);
+});
 })();
 </script>
 <script type="module" src="auth.js"></script>
