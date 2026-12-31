@@ -26,6 +26,12 @@ td img{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:
 .mut{color:var(--mut)}.ok{color:var(--ok)}.gold{color:var(--gold)}
 .msg{padding:40px;text-align:center;color:var(--txt2)}
 @media(max-width:800px){.hide{display:none}}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;margin-top:6px}.btn:disabled{opacity:.5;cursor:default}
+dialog.gift{width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:26px}
+dialog.gift::backdrop{background:rgba(0,0,0,.7)}
+.gift h2{margin:0;font-size:24px}.gift p{margin:2px 0 0;overflow-wrap:anywhere}.gift h3{margin:22px 0 10px;font-size:14px;color:var(--mut);font-weight:600}.gift .links{margin:0}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:8px 8px 8px 14px;border-radius:10px;background:var(--card2)}
+.gift select{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:#fff;padding:0 12px;font:inherit}.gift .gerr{color:var(--red2);margin-top:14px}
 </style>
 </head>
 <body>
@@ -36,13 +42,133 @@ td img{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:
 <script type="module">
 import { auth, db } from "./auth.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-import { collection, getDocs, query, orderBy, limit, doc, updateDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { collection, getDoc, getDocs, query, orderBy, limit, doc, updateDoc, setDoc, deleteDoc, serverTimestamp, where, runTransaction, Timestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
 function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
 const ts = v => v && v.toDate ? v.toDate() : null;
 const fmt = d => d ? d.toLocaleDateString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + d.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' }) : '—';
-let users = [];
+let users = [], orders = [], ordersError = null, access = {}, filter = 'all';
+const PLAN = { oylik: '1 oylik obuna', yillik: '1 yillik obuna', umrbod: 'Umrbod' };
+const som = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + " so'm";
+
+// Oy qo'shish: 31-yanvar + 1 oy = 28/29-fevral
+function addMonths(d, n) { const r = new Date(d), day = r.getDate(); r.setMonth(r.getMonth() + n); if (r.getDate() !== day) r.setDate(0); return r; }
+
+async function approve(o) {
+  await runTransaction(db, async t => {
+    const oref = doc(db, 'orders', o.id), aref = doc(db, 'access', o.uid);
+    const os = await t.get(oref), as = await t.get(aref);
+    if (!os.exists() || os.data().status !== 'new') throw new Error("Buyurtma allaqachon ko'rib chiqilgan");
+    const cur = os.data(), a = as.exists() ? as.data() : {};
+    const next = { games: a.games || {}, subUntil: a.subUntil || null, updated: serverTimestamp() };
+    if (cur.plan === 'umrbod') next.games = Object.assign({}, next.games, { [cur.game]: cur.gameName });
+    else {
+      const now = new Date(), end = ts(a.subUntil), from = end && end > now ? end : now;
+      next.subUntil = Timestamp.fromDate(addMonths(from, cur.plan === 'yillik' ? 12 : 1));
+    }
+    t.set(aref, next); t.update(oref, { status: 'paid', decided: serverTimestamp() });
+  });
+}
+async function reject(o) {
+  await runTransaction(db, async t => {
+    const oref = doc(db, 'orders', o.id), os = await t.get(oref);
+    if (!os.exists() || os.data().status !== 'new') throw new Error("Buyurtma allaqachon ko'rib chiqilgan");
+    t.update(oref, { status: 'rejected', decided: serverTimestamp() });
+  });
+}
+// Shifrlangan paket kalitlari: maxfiy/kalitlar.json -> keys/{id}
+let keyIds = null;
+function renderKeys(m) {
+  const d = el('div'); d.style.cssText = 'margin:0 0 28px';
+  const h = el('h2', null, 'Paket kalitlari'); h.style.cssText = 'font-size:20px;margin:0 0 6px'; d.appendChild(h);
+  d.appendChild(el('p', 'mut', keyIds === null ? "Kalitlarni o'qib bo'lmadi. Firestore qoidalari yangilanganini tekshiring." : keyIds.length ? "Joylangan: " + keyIds.join(', ') : "Hali kalit joylanmagan. maxfiy\\kalitlar.json faylini tanlang."));
+  const f = el('input'); f.type = 'file'; f.accept = '.json'; f.setAttribute('aria-label', 'kalitlar.json');
+  f.onchange = async () => {
+    try {
+      const o = JSON.parse(await f.files[0].text()), e = Object.entries(o);
+      if (!e.length || e.some(([id, k]) => !/^[a-z0-9-]+$/.test(id) || !/^[0-9a-f]{64}$/.test(k))) throw new Error("bu kalitlar.json emas");
+      if (!confirm(e.length + " ta kalit joylansinmi?\n" + e.map(x => x[0]).join(', '))) { f.value = ''; return; }
+      for (const [id, k] of e) await setDoc(doc(db, 'keys', id), { k });
+      await loadKeys(); render();
+    } catch (x) { alert('Xato: ' + (x.code || x.message)); f.value = ''; }
+  };
+  d.appendChild(f); m.appendChild(d);
+}
+async function loadKeys() { try { keyIds = (await getDocs(collection(db, 'keys'))).docs.map(d => d.id); } catch (e) { keyIds = null; } }
+function renderOrders(m) {
+  const h = el('h2', null, 'Kutilayotgan buyurtmalar (' + orders.length + ')'); h.style.cssText = 'font-size:20px;margin:0 0 12px'; m.appendChild(h);
+  if (ordersError || !orders.length) {
+    const p = el('p', 'mut', ordersError ? "Buyurtmalarni yuklab bo'lmadi: " + (ordersError.code || ordersError.message) + ". Firestore qoidalariga orders va access qo'shilganini tekshiring." : "Yangi buyurtma yo'q.");
+    p.style.margin = '0 0 28px'; m.appendChild(p); return;
+  }
+  const wrap = el('div'); wrap.style.cssText = 'overflow-x:auto;margin-bottom:28px'; const tb = el('table'), hd = el('tr');
+  ['Kod', 'Kim', 'Nima', 'Summa', 'Vaqti', ''].forEach(x => hd.appendChild(el('th', null, x))); tb.appendChild(hd);
+  orders.forEach(o => {
+    const tr = el('tr');
+    tr.appendChild(el('td', 'gold', o.id)); tr.appendChild(el('td', null, (o.name || '—') + ' · ' + (o.email || '')));
+    tr.appendChild(el('td', null, o.plan === 'umrbod' ? 'Umrbod: ' + o.gameName : PLAN[o.plan] || o.plan));
+    tr.appendChild(el('td', null, som(o.amount))); tr.appendChild(el('td', 'mut', fmt(ts(o.created))));
+    const td = el('td'); td.style.whiteSpace = 'nowrap';
+    const ok = el('button', 'btn red', "To'lov keldi"), no = el('button', 'btn', 'Rad etish'); no.style.marginLeft = '8px';
+    const run = (fn, q) => async () => {
+      if (!confirm(q)) return; ok.disabled = no.disabled = true;
+      try { await fn(o); orders = orders.filter(x => x !== o); const s = await getDoc(doc(db, 'access', o.uid)); if (s.exists()) access[o.uid] = s.data(); render(); } catch (e) { alert('Xato: ' + (e.code || e.message)); ok.disabled = no.disabled = false; }
+    };
+    ok.onclick = run(approve, o.id + ': ' + som(o.amount) + " kelganini tekshirdingizmi? Tasdiqlansa, xarid ochiladi."); no.onclick = run(reject, o.id + ' rad etilsinmi?');
+    td.appendChild(ok); td.appendChild(no); tr.appendChild(td); tb.appendChild(tr);
+  });
+  wrap.appendChild(tb); m.appendChild(wrap);
+}
+
+// Xarid holati: { txt, on }
+function bought(u) {
+  const a = access[u.id]; if (!a) return { txt: "yo'q", on: false };
+  const end = ts(a.subUntil), own = Object.values(a.games || {}), p = [];
+  if (end && end.getFullYear() >= 2090) p.push("Hammasi butun umrga");
+  else if (end && end > new Date()) p.push('Obuna ' + fmt(end).split(' ')[0] + ' gacha');
+  if (own.length) p.push('Umrbod: ' + own.join(', '));
+  return { txt: p.join(' · ') || (end ? 'obuna tugagan' : "yo'q"), on: p.length > 0 };
+}
+// ---- Sovg'a qilish va olib qo'yish
+const FOREVER = new Date(2099, 11, 31);
+let paidGames = [];
+async function loadGames() { try { paidGames = (await (await fetch('catalog.json', { cache: 'no-store' })).json()).games.filter(g => /ovoz/i.test(g.kind || '')).map(g => ({ id: g.id, name: g.name })); } catch (e) { console.warn('katalog:', e); } }
+// change(a): a = { games, subUntil } ni o'zgartiradi
+async function setAccess(u, change) {
+  await runTransaction(db, async t => {
+    const ref = doc(db, 'access', u.id), s = await t.get(ref), d = s.exists() ? s.data() : {};
+    const a = { games: Object.assign({}, d.games || {}), subUntil: d.subUntil || null };
+    change(a); a.updated = serverTimestamp(); t.set(ref, a);
+  });
+  const s = await getDoc(doc(db, 'access', u.id)); if (s.exists()) access[u.id] = s.data();
+}
+function manage(u) {
+  const dl = el('dialog', 'gift'); document.body.appendChild(dl); dl.onclose = () => { dl.remove(); render(); };
+  const draw = err => {
+    dl.textContent = ''; const a = access[u.id] || {}, end = ts(a.subUntil), own = a.games || {}, act = end && end > new Date();
+    const run = (q, ch) => async () => { if (q && !confirm(q)) return; dl.querySelectorAll('button').forEach(b => { b.disabled = true; }); try { await setAccess(u, ch); draw(); } catch (e) { draw('Xato: ' + (e.code || e.message)); } };
+    const btn = (p, c, t, fn) => { const b = el('button', 'btn ' + c, t); b.type = 'button'; b.onclick = fn; p.appendChild(b); };
+    const sec = t => { dl.appendChild(el('h3', null, t)); const d = el('div', 'links'); dl.appendChild(d); return d; };
+    dl.appendChild(el('h2', null, u.name || u.nick || 'Foydalanuvchi')); dl.appendChild(el('p', 'mut', u.email || ''));
+    const now = sec('Hozir ochiq'), row = (t, q, ch) => { const r = el('div', 'grow'); r.appendChild(el('span', null, t)); btn(r, '', "Olib qo'yish", run(q, ch)); now.appendChild(r); };
+    const who = u.name || u.email;
+    if (act) row(end.getFullYear() >= 2090 ? "Hamma ovozli o'yinlar, butun umrga" : "Hamma ovozli o'yinlar, " + fmt(end).split(' ')[0] + ' gacha', who + ": hamma o'yinlarga ruxsat olib qo'yilsinmi?", x => { x.subUntil = null; });
+    Object.entries(own).forEach(([id, n]) => row(n + ', umrbod', who + ': ' + n + " olib qo'yilsinmi?", x => { delete x.games[id]; }));
+    if (!act && !Object.keys(own).length) now.appendChild(el('span', 'mut', "Hech narsa ochiq emas"));
+    const g = sec("Sovg'a: hamma ovozli o'yinlar"), add = n => x => { const e = ts(x.subUntil), f = e && e > new Date() ? e : new Date(); x.subUntil = f.getFullYear() >= 2090 ? x.subUntil : Timestamp.fromDate(addMonths(f, n)); };
+    btn(g, '', '+ 1 oy', run('', add(1))); btn(g, '', '+ 1 yil', run('', add(12))); btn(g, 'gold', 'Butun umrga', run('', x => { x.subUntil = Timestamp.fromDate(FOREVER); }));
+    const left = paidGames.filter(p => !own[p.id]);
+    if (left.length) {
+      const o = sec("Sovg'a: bitta o'yin, umrbod"), sl = el('select'); sl.setAttribute('aria-label', "O'yin"); left.forEach(p => { const op = el('option', null, p.name); op.value = p.id; sl.appendChild(op); });
+      o.appendChild(sl); btn(o, 'gold', 'Ochish', () => { const p = left.find(z => z.id === sl.value); run('', x => { x.games[p.id] = p.name; })(); });
+    }
+    if (err) dl.appendChild(el('p', 'gerr', err));
+    const f = el('div', 'links'); f.style.margin = '22px 0 0'; dl.appendChild(f); btn(f, 'red', 'Tayyor', () => dl.close());
+  };
+  draw(); dl.showModal();
+}
+const FILTERS = [['all', 'Hammasi', () => true], ['app', 'Launcherga kirgan', u => !!ts(u.appSeen)], ['noapp', 'Launcherga kirmagan', u => !ts(u.appSeen)], ['paid', 'Xaridi bor', u => bought(u).on], ['nopaid', "Xaridi yo'q", u => !bought(u).on]];
 
 function card(n, t) { const c = el('div', 'card'); c.appendChild(el('b', null, String(n))); c.appendChild(el('span', null, t)); return c; }
 
@@ -54,19 +180,27 @@ function render() {
   cards.appendChild(card(users.filter(u => ts(u.created) && now - ts(u.created) < day).length, "Oxirgi 24 soatda ro'yxatdan o'tgan"));
   cards.appendChild(card(users.filter(u => ts(u.created) && now - ts(u.created) < 7 * day).length, "7 kunda ro'yxatdan o'tgan"));
   cards.appendChild(card(users.filter(u => ts(u.lastSeen) && now - ts(u.lastSeen) < 7 * day).length, '7 kunda saytga kirgan'));
+  cards.appendChild(card(users.filter(u => ts(u.appSeen) && now - ts(u.appSeen) < day).length, 'Oxirgi 24 soatda launcherga kirgan'));
+  cards.appendChild(card(users.filter(u => ts(u.appSeen)).length, 'Launcherga kirgan (jami)'));
+  cards.appendChild(card(users.filter(u => bought(u).on).length, 'Xaridi borlar'));
   cards.appendChild(card(users.filter(u => u.donor).length, "Qo'llab-quvvatlovchilar"));
   m.appendChild(cards);
   const ln = el('div', 'links');
   const a1 = el('a', 'btn', 'Sayt va launcher statistikasi (GoatCounter)'); a1.href = 'https://satr-uz.goatcounter.com'; a1.target = '_blank'; ln.appendChild(a1);
   const a2 = el('a', 'btn', 'Firebase konsoli'); a2.href = 'https://console.firebase.google.com/project/satr-uz/overview'; a2.target = '_blank'; ln.appendChild(a2);
   m.appendChild(ln);
+  renderOrders(m);
+  renderKeys(m);
   const q = el('input', 'q'); q.placeholder = 'Ism, nik yoki email bo\'yicha qidirish...'; m.appendChild(q);
+  const fl = el('div', 'links'); m.appendChild(fl);
+  FILTERS.forEach(([id, t, f]) => { const b = el('button', 'btn' + (filter === id ? ' red' : ''), t + ' (' + users.filter(f).length + ')'); b.onclick = () => { filter = id; const s = q.value; render(); const n = document.querySelector('input.q'); n.value = s; n.oninput(); }; fl.appendChild(b); });
+  const tw = el('div'); tw.style.overflowX = 'auto'; m.appendChild(tw);
   const tb = el('table'); const hd = el('tr');
-  ['', 'Ism', 'Nik', 'Email', "Ro'yxatdan o'tgan", 'Oxirgi kirish', 'Ro\'yxatda?', 'Xayriyachi'].forEach((h, i) => { const t = el('th', i === 3 || i === 5 ? 'hide' : null, h); hd.appendChild(t); });
-  tb.appendChild(hd); const body = el('tbody'); tb.appendChild(body); m.appendChild(tb);
+  ['', 'Ism', 'Nik', 'Email', "Ro'yxatdan o'tgan", 'Saytga oxirgi kirish', 'Launcherga oxirgi kirish', 'Xarid', 'Ro\'yxatda?', 'Xayriyachi'].forEach((h, i) => { const t = el('th', i === 3 || i === 5 ? 'hide' : null, h); hd.appendChild(t); });
+  tb.appendChild(hd); const body = el('tbody'); tb.appendChild(body); tw.appendChild(tb);
   function rows() {
-    body.textContent = ''; const s = q.value.trim().toLowerCase();
-    users.filter(u => !s || [u.name, u.nick, u.email].some(v => (v || '').toLowerCase().includes(s))).forEach(u => {
+    body.textContent = ''; const s = q.value.trim().toLowerCase(), ff = FILTERS.find(x => x[0] === filter)[2];
+    users.filter(ff).sort((a, b) => Math.max(ts(b.appSeen) || 0, ts(b.lastSeen) || 0) - Math.max(ts(a.appSeen) || 0, ts(a.lastSeen) || 0)).filter(u => !s || [u.name, u.nick, u.email].some(v => (v || '').toLowerCase().includes(s))).forEach(u => {
       const tr = el('tr');
       const td0 = el('td'); if (u.photo) { const i = el('img'); i.src = u.photo; i.referrerPolicy = 'no-referrer'; td0.appendChild(i); } tr.appendChild(td0);
       tr.appendChild(el('td', null, u.name || '—'));
@@ -74,6 +208,8 @@ function render() {
       tr.appendChild(el('td', 'hide mut', u.email || ''));
       tr.appendChild(el('td', 'mut', fmt(ts(u.created))));
       tr.appendChild(el('td', 'hide mut', fmt(ts(u.lastSeen))));
+      tr.appendChild(el('td', ts(u.appSeen) ? 'ok' : 'mut', ts(u.appSeen) ? fmt(ts(u.appSeen)) : 'kirmagan'));
+      const bt = bought(u); const btd = el('td', bt.on ? 'gold' : 'mut', bt.txt); const gb = el('button', 'btn sm', bt.on ? "O'zgartirish" : "Sovg'a qilish"); gb.onclick = () => manage(u); btd.appendChild(el('br')); btd.appendChild(gb); tr.appendChild(btd);
       tr.appendChild(el('td', u.showDonor ? 'ok' : 'mut', u.showDonor ? 'ha' : "yo'q"));
       const td = el('td'); const b = el('button', 'btn ' + (u.donor ? 'gold' : ''), u.donor ? '★ Ha (olib tashlash)' : 'Belgilash');
       b.onclick = async () => {
@@ -97,6 +233,12 @@ async function load() {
   try {
     const s = await getDocs(query(collection(db, 'users'), orderBy('created', 'desc'), limit(5000)));
     users = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    try {
+      const o = await getDocs(query(collection(db, 'orders'), where('status', '==', 'new')));
+      orders = o.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (ts(b.created) || 0) - (ts(a.created) || 0)); ordersError = null;
+    } catch (e) { orders = []; ordersError = e; }
+    try { access = {}; (await getDocs(collection(db, 'access'))).docs.forEach(d => { access[d.id] = d.data(); }); } catch (e) { console.warn('access:', e); }
+    await loadKeys(); await loadGames();
     render();
   } catch (e) {
     $('main').innerHTML = '';

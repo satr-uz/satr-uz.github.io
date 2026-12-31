@@ -60,7 +60,7 @@ function renderBtn(u) {
   ubtn.onclick = openProfile;
 }
 
-async function login() {
+export async function login() {
   try { await signInWithPopup(auth, new GoogleAuthProvider()); }
   catch (e) { if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert("Kirib bo'lmadi: " + (e.code || e.message)); }
 }
@@ -93,6 +93,7 @@ function openProfile() {
   const nick = el('input'); nick.type = 'text'; nick.maxLength = 24; nick.value = (profile && profile.nick) || ''; pb.appendChild(nick);
   const ck = el('label', 'ck'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!(profile && profile.showDonor);
   ck.appendChild(cb); ck.appendChild(document.createTextNode("Xayriya qilsam, nikim qo'llab-quvvatlovchilar ro'yxatida ko'rinsin")); pb.appendChild(ck);
+  if (window.satrProfileInfo) pb.appendChild(window.satrProfileInfo());
   const msg = el('div', 'msg'); const row = el('div', 'row');
   const save = el('button', 'btn red sm', 'Saqlash'); const out = el('button', 'btn ghost sm', 'Chiqish');
   save.onclick = async () => {
@@ -104,8 +105,8 @@ function openProfile() {
   row.appendChild(save); row.appendChild(out); pb.appendChild(row); pb.appendChild(msg);
   const del = el('button', 'del', "Hisobimni va ma'lumotlarimni o'chirish");
   del.onclick = async () => {
-    if (!confirm("Profilingiz va saqlangan ma'lumotlaringiz o'chiriladi. Davom etasizmi?")) return;
-    try { await deleteDoc(doc(db, 'users', u.uid)); await u.delete().catch(() => {}); await signOut(auth); closeP(); alert("O'chirildi."); }
+    if (!confirm("Profilingiz, obunangiz va umrbod olgan o'yinlaringiz o'chiriladi. Ularni qaytarib bo'lmaydi. Davom etasizmi?")) return;
+    try { if (window.satrDeletePurchases) await window.satrDeletePurchases(u.uid); await deleteDoc(doc(db, 'users', u.uid)); await u.delete().catch(() => {}); await signOut(auth); closeP(); alert("O'chirildi."); }
     catch (e) { msg.style.color = 'var(--red2)'; msg.textContent = "O'chirib bo'lmadi: " + (e.code || e.message); }
   };
   pb.appendChild(del);

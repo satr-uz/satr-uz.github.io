@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="canonical" href="https://satr-uz.github.io/">
 <meta name="theme-color" content="#090a0f">
-<meta name="description" content="Sevimli o'yinlaringiz o'zbek tilida: ovoz va matn. SATR launcher bilan bir bosishda o'zbekcha qiling — bepul.">
+<meta name="description" content="Sevimli o'yinlaringiz o'zbek tilida: ovoz va matn. Matnli tarjimalar bepul, ovozlilari obuna bilan yoki umrbod.">
 <meta name="keywords" content="o'zbekcha o'yinlar, o'yin tarjimasi, o'zbekcha dublyaj, SATR, launcher, Hogwarts Legacy, Red Dead Redemption 2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SATR">
@@ -345,6 +345,144 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 26px;flex-wrap:
   .ubtn img,.ubtn .gl{width:28px!important;height:28px!important}
   .statsbar{gap:8px}
 }
+/* MOBIL MENYU */
+.burger{display:none;flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);place-items:center}
+.burger svg{width:20px;height:20px}
+
+/* STATISTIKA: bitta yaxlit tasma */
+.statsbar{gap:0}
+.stat{border-radius:0;border-right-width:0;backdrop-filter:none}
+.stat:first-child{border-radius:16px 0 0 16px}
+.stat:last-child{border-radius:0 16px 16px 0;border-right-width:1px}
+
+/* OVOZLI O'YINLAR VITRINASI */
+.lead2{margin:-14px 0 26px;max-width:62ch;color:var(--txt2);font-size:16px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:216px;gap:14px}
+.tile{position:relative;overflow:hidden;border-radius:16px;background:var(--card2);text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;isolation:isolate}
+.tile:first-child{grid-column:span 2;grid-row:span 2;padding:28px}
+.tile .bg{position:absolute;inset:0;z-index:-2;background:center 30%/cover;transition:transform .6s ease}
+.tile:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(0deg,rgba(5,6,10,.94) 4%,rgba(5,6,10,.5) 46%,rgba(5,6,10,.06) 82%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:box-shadow .2s}
+.tile:hover .bg{transform:scale(1.05)}
+.tile:hover:after{box-shadow:inset 0 0 0 2px var(--red)}
+.tile b{font:italic 700 21px/1.12 var(--disp);text-transform:uppercase;text-wrap:balance}
+.tile:first-child b{font-size:clamp(30px,3.6vw,48px)}
+.tile .pr{margin-top:7px;color:var(--txt2);font-size:13.5px}
+.tile:first-child .pr{font-size:15.5px;margin-top:10px}
+
+/* KARTA QO'SHIMCHALARI */
+.card .price{margin:5px 2px 0;font-size:13px;font-weight:600;color:var(--txt2)}
+.card .price.free{color:var(--ok)}
+.poster .chips{right:52px}
+.fav{position:absolute;z-index:3;top:6px;right:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(9,10,15,.66);transition:background .2s}
+.fav:hover{background:rgba(9,10,15,.92)}
+.fav svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
+.fav[aria-pressed=true] svg{fill:var(--red2);stroke:var(--red2)}
+.sort{height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--txt2);padding:0 14px;font:600 13.5px var(--body);cursor:pointer}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:38px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.ask p{margin:0;color:var(--txt2)}
+.ask b{color:#fff}
+.morenews{align-self:flex-start;margin-top:4px}
+
+/* NARXLAR */
+.plans{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;border-radius:20px;padding:32px;border:1px solid var(--line);background:var(--card)}
+.plan.sub{background:linear-gradient(150deg,#3a0a16,#1c0d15 58%,#14121b);border-color:#5a1726}
+.plan h3{margin:0 0 6px;font:italic 700 30px/1.1 var(--disp);text-transform:uppercase}
+.plan>p{margin:0 0 22px;color:var(--txt2);max-width:52ch}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.24);cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(255,255,255,.32)}
+.opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--red2)}
+.opt:has(input:checked){border-color:var(--red2);background:rgba(232,20,46,.17)}
+.opt .t{flex:1;min-width:0;font-weight:600;font-size:16px}
+.opt small{display:block;margin-top:2px;color:var(--txt2);font-size:13px;font-weight:500}
+.opt .sum,.lifesum{font:700 26px/1 var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt .sum i,.lifesum i{font:500 14px var(--body);color:var(--txt2)}
+.plist{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:9px;color:var(--txt2);font-size:15px}
+.plist li{display:flex;gap:10px}
+.plist li:before{content:"✓";color:var(--ok);font-weight:700}
+.plan .btn{width:100%;margin-top:auto}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}
+.pick button{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--card2);padding:0;opacity:.6;transition:opacity .2s,box-shadow .2s}
+.pick button:hover{opacity:.9}
+.pick button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--red2)}
+.pick img{width:100%;height:100%;object-fit:cover}
+.pick .ph{font-size:22px}
+.lifeline{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:22px}
+.lifeline b{font-size:17px}
+.freebar{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:18px;padding:20px 28px;border-radius:16px;background:rgba(46,204,138,.09);border:1px solid rgba(46,204,138,.28)}
+.freebar p{margin:0;color:var(--txt2)}
+.freebar b{color:#fff}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin-top:18px;padding:28px 32px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.calc h3{grid-column:1/-1;margin:0;font:700 19px/1.3 var(--body)}
+.calc label{display:flex;justify-content:space-between;gap:12px;color:var(--txt2);font-weight:500}
+.calc output{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.calc input{width:100%;height:28px;margin:6px 0 0;accent-color:var(--red2);cursor:pointer}
+.calc .res{grid-column:1/-1;margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--txt2)}
+.calc .res b{color:#fff;font-variant-numeric:tabular-nums}
+
+/* TO'LOV OYNASI */
+.obox{max-width:520px!important;padding:34px}
+.obox h2{margin:0 44px 18px 0;font:italic 700 32px/1.1 var(--disp);text-transform:uppercase}
+.obox p{margin:0 0 16px;color:var(--txt2)}
+.osum{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin-bottom:20px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.osum b{font-size:16px}
+.osum strong{font:700 24px/1 var(--disp);white-space:nowrap}
+.ocode{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding:10px 10px 10px 18px;border-radius:14px;border:1px dashed var(--gold);font:700 22px var(--disp);letter-spacing:.06em;color:var(--gold)}
+.obox .btn{width:100%;margin-bottom:10px}
+.ocode .btn{width:auto;margin:0}
+.oerr{color:var(--red2)!important}
+.owned{padding:13px 16px;border-radius:12px;background:rgba(46,204,138,.12);border:1px solid rgba(46,204,138,.34);font-weight:600;text-align:center}
+.buybox{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.buybox .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:var(--txt2);font-size:14px}
+.buybox .r b{color:#fff;font-size:16px;white-space:nowrap}
+
+@media (max-width:1180px){
+  .burger{display:grid}
+  nav .wrap{gap:12px}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 32px 18px;background:rgba(6,7,11,.98);border-bottom:1px solid var(--line);font-size:18px}
+  .links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .links a:last-child{border-bottom:0}
+  nav.open{background:rgba(6,7,11,.98)}
+  nav.open .links{display:flex}
+}
+@media (max-width:1020px){
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+  .plans{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .links{padding:8px 18px 18px}
+  .statsbar{gap:0;margin-left:18px;margin-right:18px;padding:0}
+  .stat{border-radius:0}
+  .stat:nth-child(1){border-radius:13px 0 0 0;border-bottom-width:0}
+  .stat:nth-child(2){border-radius:0 13px 0 0;border-right-width:1px;border-bottom-width:0}
+  .stat:nth-child(3){border-radius:0 0 0 13px}
+  .stat:nth-child(4){border-radius:0 0 13px 0}
+  .bento{grid-auto-rows:150px;gap:10px}
+  .tile,.tile:first-child{padding:14px}
+  .tile b{font-size:17px}
+  .tile .pr{font-size:12.5px}
+  .plan{padding:24px 18px}
+  .opt{padding:14px;gap:12px}
+  .opt .sum{font-size:21px}
+  .calc{grid-template-columns:1fr;padding:22px 18px}
+  .freebar,.ask{padding:18px}
+  .sort{width:100%;height:42px}
+  .filters button,.search{height:42px}
+  .obox{padding:26px 20px}
+}
+@media (max-width:560px){nav .cta{display:none}.ubtn{margin-right:0!important}}
+.poster .chip:not(.red):not(.white){background:rgba(9,10,15,.74)}
+.calc input,.opt input,.sort{color-scheme:dark}
+.fbot{display:flex}
+@media (max-width:720px){
+  .head h2{display:block;position:relative;padding-left:18px}
+  .head h2:before{position:absolute;left:0;top:.06em}
+  .head h2 .cnt{display:inline-block;vertical-align:middle;margin-left:8px}
+  .lead2{margin-top:-6px}
+  .hero:after{background:linear-gradient(0deg,var(--bg) 4%,rgba(9,10,15,.78) 45%,rgba(9,10,15,.5) 100%)}
+  .hmeta{color:var(--txt2)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
@@ -360,6 +498,7 @@ document.addEventListener('click',function(e){
   if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'yuklash/SATR-Setup',title:'SATR yuklab olindi',event:true});
 },true);
 </script>
+<script src="narxlar.js"></script>
 </head>
 <body>
 <a class="skip" href="#oyinlar">Asosiy kontentga o'tish</a>
@@ -368,11 +507,13 @@ document.addEventListener('click',function(e){
   <a class="brand" href="#top" aria-label="SATR bosh sahifa"><img src="logo-256.png" alt="" width="40" height="40"><span>SATR</span></a>
   <div class="links" id="navlinks">
     <a href="#oyinlar" data-sec="oyinlar">O'yinlar</a>
+    <a href="#narxlar" data-sec="narxlar">Narxlar</a>
     <a href="#qanday" data-sec="qanday">Qanday ishlaydi</a>
     <a href="#yangiliklar" data-sec="yangiliklar">Yangiliklar</a>
     <a href="#savollar" data-sec="savollar">Savollar</a>
   </div>
   <a class="btn red sm cta" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span class="lbl">Yuklab olish</span></a>
+  <button class="burger" id="burger" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 
 <header class="hero" id="top">
@@ -389,9 +530,15 @@ document.addEventListener('click',function(e){
 <div class="wrap statsbar" id="statsbar">
   <div class="stat"><b id="stGames">—</b><span>o'yin o'zbek tilida</span></div>
   <div class="stat"><b id="stVoice">—</b><span>ovozli tarjima</span></div>
-  <div class="stat"><b>100%</b><span>bepul — obunasiz</span></div>
+  <div class="stat"><b id="stFree">—</b><span>bepul matnli tarjima</span></div>
   <div class="stat"><b>1</b><span>tugma bilan o'rnatish</span></div>
 </div>
+
+<section id="ovozli" class="sec"><div class="wrap">
+  <div class="head reveal"><h2 class="disp">O'zbekcha gapiradigan o'yinlar</h2></div>
+  <p class="lead2 reveal">Qahramonlar o'zbek tilida gapiradi, matn ham o'zbekcha. Bittasini umrbod oling yoki obuna bilan hammasini oching.</p>
+  <div class="bento" id="bento"></div>
+</div></section>
 
 <section id="oyinlar" class="sec"><div class="wrap">
   <div class="head reveal">
@@ -405,14 +552,57 @@ document.addEventListener('click',function(e){
         <button type="button" data-f="voice" aria-pressed="false">Ovozli <span class="n">0</span></button>
         <button type="button" data-f="text" aria-pressed="false">Matnli <span class="n">0</span></button>
         <button type="button" data-f="new" aria-pressed="false">Yangi <span class="n">0</span></button>
+        <button type="button" data-f="fav" aria-pressed="false">Sevimlilar <span class="n">0</span></button>
       </div>
       <label class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
         <input class="search" id="q" type="search" placeholder="O'yin qidirish..." autocomplete="off" aria-label="O'yin qidirish">
       </label>
+      <select class="sort" id="sort" aria-label="Saralash">
+        <option value="new">Yangilari avval</option>
+        <option value="name">Nomi bo'yicha</option>
+        <option value="small">Kichik hajm avval</option>
+        <option value="big">Katta hajm avval</option>
+      </select>
     </div>
   </div>
   <div class="grid" id="grid"><div class="empty"><div class="spinner"></div><span>Yuklanmoqda...</span></div></div>
+  <div class="ask"><p><b>Kerakli o'yin yo'qmi?</b> Nomini yozib qoldiring, keyingi tarjimalarni shu so'rovlardan tanlaymiz.</p><a class="btn ghost sm" id="askLink" href="https://github.com/satr-uz/satr-uz.github.io/issues/new" target="_blank" rel="noopener">O'yin so'rash</a></div>
+</div></section>
+
+<section id="narxlar" class="sec"><div class="wrap">
+  <div class="head reveal"><h2 class="disp">Narxlar</h2></div>
+  <p class="lead2 reveal">Matnli tarjimalar bepul. Ovozli o'yinlar uchun o'zingizga qulay yo'lni tanlang.</p>
+  <div class="plans">
+    <div class="plan sub reveal">
+      <h3>Obuna</h3>
+      <p>Barcha «Ovoz + matn» o'yinlari, obuna davomida chiqadigan yangilari ham.</p>
+      <div class="opts" role="radiogroup" aria-label="Obuna muddati">
+        <label class="opt"><input type="radio" name="muddat" value="oylik"><span class="t">1 oy<small>Sinab ko'rish uchun</small></span><span class="sum" id="pOy"></span></label>
+        <label class="opt"><input type="radio" name="muddat" value="yillik" checked><span class="t">1 yil<small id="pYilIzoh"></small></span><span class="sum" id="pYil"></span></label>
+      </div>
+      <ul class="plist">
+        <li id="subCnt">Hamma ovozli o'yinlar ochiq</li>
+        <li>Avtomatik pul yechilmaydi, muddatni o'zingiz uzaytirasiz</li>
+      </ul>
+      <button class="btn red" id="buySub" type="button">Obuna bo'lish</button>
+    </div>
+    <div class="plan reveal">
+      <h3>Bitta o'yin, umrbod</h3>
+      <p>Bir marta to'laysiz, o'yinning ovozi va matni sizda qoladi.</p>
+      <div class="pick" id="pick" role="group" aria-label="O'yinni tanlang"></div>
+      <div class="lifeline"><b id="pickName"></b><span class="lifesum" id="pUmr"></span></div>
+      <ul class="plist"><li>Muddati yo'q, qayta to'lov yo'q</li><li>Obuna tugasa ham ochiq qoladi</li></ul>
+      <button class="btn ghost" id="buyLife" type="button">Umrbod sotib olish</button>
+    </div>
+  </div>
+  <div class="freebar reveal"><p><b id="freeTxt">Matnli tarjimalar bepul.</b> Obuna kerak emas, launcherga Google bilan bir marta kirasiz.</p><button class="btn ghost sm" id="freeBtn" type="button">Bepul o'yinlar</button></div>
+  <div class="calc reveal">
+    <h3>Sizga qaysi biri arzon tushadi?</h3>
+    <div><label for="cG">Nechta ovozli o'yin <output id="cGo"></output></label><input id="cG" type="range" min="1" max="5" value="2"></div>
+    <div><label for="cM">Necha oy o'ynaysiz <output id="cMo"></output></label><input id="cM" type="range" min="1" max="24" value="3"></div>
+    <p class="res" id="cRes" aria-live="polite"></p>
+  </div>
 </div></section>
 
 <section id="qanday" class="sec alt"><div class="wrap">
@@ -446,7 +636,7 @@ document.addEventListener('click',function(e){
     <span>Asl fayllar zaxiralanadi</span>
     <span>O'yin yangilansa — qayta qo'llanadi</span>
     <span>Istalgan vaqtda o'chiriladi</span>
-    <span>To'liq bepul</span>
+    <span>Matnli tarjimalar bepul</span>
   </div>
 </div></section>
 
@@ -473,11 +663,27 @@ document.addEventListener('click',function(e){
   <div class="faq reveal" id="faq">
     <details open>
       <summary>SATR nima?</summary>
-      <div class="a">SATR — o'yinlarni o'zbek tiliga o'giruvchi bepul loyiha. Saytdan launcherni o'rnatasiz, u kompyuteringizdagi o'yinlarni topadi va tanlagan o'yiningizga o'zbekcha ovoz va matnni bitta tugma bilan o'rnatadi.</div>
+      <div class="a">SATR — o'yinlarni o'zbek tiliga o'giruvchi loyiha. Saytdan launcherni o'rnatasiz, u kompyuteringizdagi o'yinlarni topadi va tanlagan o'yiningizga o'zbekcha ovoz va matnni bitta tugma bilan o'rnatadi.</div>
     </details>
     <details>
       <summary>Tarjimalar pullikmi? Ro'yxatdan o'tish kerakmi?</summary>
-      <div class="a">Yo'q, barcha tarjimalar va launcher mutlaqo bepul. Ro'yxatdan o'tish yoki saytga kirish shart emas. Saytga Google hisobi bilan kirish faqat o'z profilingizni saqlash uchun ixtiyoriy imkoniyat.</div>
+      <div class="a">Launcher va barcha matnli tarjimalar bepul. Launcher birinchi ochilganda Google bilan bir marta kirasiz, alohida parol o'ylab topish kerak emas. «Ovoz + matn» o'yinlari pullik: obuna bilan yoki bittasini umrbod sotib olib. Xarid shu Google hisobingizga yoziladi. Narxlar <a href="#narxlar">shu yerda</a>.</div>
+    </details>
+    <details>
+      <summary>Obuna va umrbod xaridning farqi nima?</summary>
+      <div class="a">Obuna muddati davomida barcha ovozli o'yinlarni ochadi, muddat tugasa launcher ularni asl tiliga qaytaradi. Umrbod xarid faqat tanlagan bitta o'yiningizni ochadi va muddati yo'q. Ikkalasini birga ishlatsangiz ham bo'ladi: obuna tugasa, umrbod olgan o'yiningiz sizda qoladi.</div>
+    </details>
+    <details>
+      <summary>Sotib olgan ovozli o'yinni qanday yoqaman?</summary>
+      <div class="a">SATR launcherini oching va saytda xarid qilgan Google hisobingiz bilan kiring. Keyin o'yinni tanlab, «O'ZBEKCHA» tugmasini yoqing. Launcher xaridni o'zi tekshiradi.</div>
+    </details>
+    <details>
+      <summary>Ovozli tarjimani oldin tekin o'rnatganman, endi nima bo'ladi?</summary>
+      <div class="a">Ovozli tarjimalar endi pullik. Launcher yangilanib, hisobingizga kirganingizdan keyin xaridi yo'q ovozli tarjima asl tiliga qaytadi. O'yiningiz va saqlangan joyingiz o'chmaydi. Sotib olsangiz yoki obuna bo'lsangiz, uni qayta yoqasiz. Matnli tarjimalar bepul qoladi.</div>
+    </details>
+    <details>
+      <summary>Obuna o'zi uzayib, pul yechib oladimi?</summary>
+      <div class="a">Yo'q. Har safar o'zingiz to'laysiz. Muddat tugamasdan to'lasangiz, yangi muddat qolgan kunlaringiz ustiga qo'shiladi.</div>
     </details>
     <details>
       <summary>Qanday o'rnataman?</summary>
@@ -519,7 +725,7 @@ document.addEventListener('click',function(e){
     <h2 class="disp">O'zbekcha o'ynashga tayyormisiz?</h2>
     <div class="steps"><span><b>1</b>Yuklab oling</span><span><b>2</b>O'yinni tanlang</span><span><b>3</b>O'zbekcha qiling</span></div>
   </div>
-  <div><a class="btn red" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows 10/11 · bepul</small></div>
+  <div><a class="btn red" href="SATR-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>SATR'ni yuklab olish</a><small>Windows 10/11 · launcher bepul</small></div>
 </div></div></div>
 
 <section id="qollab" style="display:none"><div class="wrap">
@@ -530,11 +736,11 @@ document.addEventListener('click',function(e){
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="logo-256.png" alt="" width="26" height="26"><span>SATR — o'yinlaringiz o'zbek tilida</span></div>
-    <div class="flinks"><a href="#oyinlar">O'yinlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#savollar">Savollar</a><a href="maxfiylik.html">Maxfiylik</a><a href="https://github.com/satr-uz" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="flinks"><a href="#oyinlar">O'yinlar</a><a href="#narxlar">Narxlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#savollar">Savollar</a><a href="shartlar.html">Shartlar</a><a href="maxfiylik.html">Maxfiylik</a><a href="https://github.com/satr-uz" target="_blank" rel="noopener">GitHub</a></div>
   </div>
   <div class="wrap fbot">
-    <span>© <span id="year">2026</span> SATR. O'yinlar o'z egalariga tegishli — biz faqat tarjima qilamiz.</span>
-    <span>Sayt va launcher faqat anonim tashrif statistikasini yig'adi. Kirish ixtiyoriy.</span>
+    <span>© <span id="year">2026</span> SATR. O'zbekcha matn va ovozni ruxsatsiz tarqatish taqiqlanadi. O'yinlar o'z egalariga tegishli.</span>
+    <span>Tashrif statistikasi anonim. Google hisobi launcherga kirish va xarid uchun kerak.</span>
   </div>
 </footer>
 
@@ -553,6 +759,7 @@ document.addEventListener('click',function(e){
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
+var N=window.SATR_NARX||{oylik:40000,yillik:400000,umrbod:125000}, favs=loadFavs(), sortBy='new', pickId=null, newsAll=false;
 var C=null, featured=[], hi=0, timer=null, filter='all', lastFocus=null, shotList=[], shotIdx=0, toastTimer=null, currentGame=null;
 var MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
 var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -560,6 +767,21 @@ var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function img(src,alt){var i=document.createElement('img');i.loading='lazy';i.alt=alt||'';i.decoding='async';if(src)i.src=src;return i}
 function norm(s){return (s||'').toLowerCase().replace(/[\u02bb\u02bc\u2018\u2019'`]/g,"'")}
+function som(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+"\u00a0so'm"}
+function isVoice(g){return /ovoz/i.test(g.kind||'')}
+function voiceGames(){return C.games.filter(isVoice)}
+function loadFavs(){try{var a=JSON.parse(localStorage.getItem('satr_sevimli')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function toggleFav(id){
+  var i=favs.indexOf(id); if(i<0)favs.push(id); else favs.splice(i,1);
+  try{localStorage.setItem('satr_sevimli',JSON.stringify(favs))}catch(e){}
+  updateCounts();
+}
+function buy(plan,g){
+  if(window.satrBuy)window.satrBuy(plan,g?{id:g.id,name:g.name}:null);
+  else toast("To'lov oynasi yuklanmadi. Internetni tekshirib, sahifani yangilang.");
+}
+function hasAccess(g){return !!(window.satrAccess&&window.satrAccess(g.id))}
+function dlTime(n){var s=n*8/1e8;return s<60?'1 daqiqadan kam':'~'+Math.round(s/60)+' daqiqa'}
 function isNew(g){var d=Date.parse((g.updated||'')+'T12:00:00');return d&&(Date.now()-d)<5*864e5}
 function fmtSize(n){
   if(!n||n<0)return '';
@@ -605,12 +827,13 @@ function features(g){
   if(t)f.push(/menyu/i.test(k)||k==='Matn'?'O\'zbekcha matn va menyu':'O\'zbekcha matn');
   if(/subtitr/i.test(k))f.push('Subtitrlar');
   f.push('Asl fayllar zaxiralanadi');
-  f.push('Bepul — bir marta yuklab oling');
+  if(!v)f.push('Bepul');
   return f;
 }
 function partsSummary(g){
   var ks=g.parts.map(function(p){return p.kind||''}), v=0, t=false;
   ks.forEach(function(k){if(/ovoz/i.test(k))v++;else t=true});
+  if(/matn|subtitr|menyu/i.test(g.kind||''))t=true;
   var a=[]; if(t)a.push('matn'); if(v===1)a.push('ovoz'); else if(v>1)a.push(v+" ta ovoz bo'lagi");
   return 'Tarkib: '+a.join(' + ')+'. Launcher hammasini avtomatik yuklab, bitta qilib o\'rnatadi.';
 }
@@ -660,21 +883,30 @@ function show(i){
   var b1=el('a','btn red',"O'zbekcha qilish"); b1.href='SATR-Setup.exe'; b1.setAttribute('download','');
   var b2=el('button','btn ghost','Batafsil'); b2.type='button'; b2.onclick=function(){openGame(g)};
   a.appendChild(b1); a.appendChild(b2); t.appendChild(a);
-  t.appendChild(el('div','hmeta','Windows 10/11 · Bepul · SATR launcher'));
+  t.appendChild(el('div','hmeta','Windows 10/11 · '+(isVoice(g)?'Umrbod '+som(N.umrbod)+' yoki obuna oyiga '+som(N.oylik):'Bepul')));
   schedule();
 }
 
 /* ---------- GRID ---------- */
 function counts(){
-  var c={all:0,voice:0,text:0,new:0};
+  var c={all:0,voice:0,text:0,new:0,fav:0};
   C.games.forEach(function(g){
     c.all++; var v=/ovoz/i.test(g.kind||'');
     if(v)c.voice++; else c.text++;
     if(isNew(g))c.new++;
+    if(favs.indexOf(g.id)>=0)c.fav++;
   });
   return c;
 }
+function updateCounts(){
+  var cnt=counts();
+  [].forEach.call(document.querySelectorAll('#filters button'),function(b){
+    var s=b.querySelector('.n'); if(s)s.textContent=String(cnt[b.getAttribute('data-f')]||0);
+  });
+  return cnt;
+}
 function passFilter(g){
+  if(filter==='fav')return favs.indexOf(g.id)>=0;
   if(filter==='voice')return /ovoz/i.test(g.kind||'');
   if(filter==='text')return !/ovoz/i.test(g.kind||'');
   if(filter==='new')return isNew(g);
@@ -690,11 +922,14 @@ function renderGrid(){
     }
     return true;
   });
+  if(sortBy==='name')list.sort(function(a,b){return a.name.localeCompare(b.name)});
+  else if(sortBy==='small')list.sort(function(a,b){return (a.size||0)-(b.size||0)});
+  else if(sortBy==='big')list.sort(function(a,b){return (b.size||0)-(a.size||0)});
   $('totalCnt').textContent=C.games.length+" ta o'yin";
   if(!list.length){
     var e=el('div','empty');
     e.appendChild(el('b',null,'Hech narsa topilmadi'));
-    e.appendChild(el('span',null,q?'«'+$('q').value.trim()+'» bo\'yicha o\'yin topilmadi. Boshqa so\'z bilan qidirib ko\'ring.':"Bu bo'limda hozircha o'yin yo'q."));
+    e.appendChild(el('span',null,q?'«'+$('q').value.trim()+'» bo\'yicha o\'yin topilmadi. Boshqa so\'z bilan qidirib ko\'ring.':filter==='fav'?"O'yin rasmidagi yurakchani bossangiz, u shu yerda saqlanadi.":"Bu bo'limda hozircha o'yin yo'q."));
     if(q||filter!=='all'){
       var rb=el('button','btn ghost sm','Filtrlarni tozalash'); rb.type='button'; rb.onclick=resetFilters; e.appendChild(rb);
     }
@@ -703,10 +938,16 @@ function renderGrid(){
   list.forEach(function(g,idx){
     var c=el('article','card'); c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label',g.name+' — batafsil');
     if(!REDUCE)c.style.animationDelay=Math.min(idx,12)*30+'ms';
-    var p=el('div','poster'); addPoster(p,g.poster,g); p.appendChild(chips(g,true)); p.appendChild(el('span','more','Batafsil →')); c.appendChild(p);
+    var p=el('div','poster'); addPoster(p,g.poster,g); p.appendChild(chips(g,true)); p.appendChild(el('span','more','Batafsil →'));
+    var fv=el('button','fav'); fv.type='button'; fv.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.7c0 6.3-8.5 11.2-8.5 11.2z"/></svg>';
+    fv.setAttribute('aria-label',g.name+' — sevimlilarga'); fv.setAttribute('aria-pressed',favs.indexOf(g.id)>=0?'true':'false');
+    fv.onclick=function(e){e.stopPropagation();toggleFav(g.id);fv.setAttribute('aria-pressed',favs.indexOf(g.id)>=0?'true':'false');if(filter==='fav')renderGrid()};
+    fv.onkeydown=function(e){e.stopPropagation()};
+    p.appendChild(fv); c.appendChild(p);
     c.appendChild(el('h3',null,g.name));
     var sub=kindText(g); if(g.size)sub+=' · '+fmtSize(g.size);
     c.appendChild(el('div','sub',sub));
+    c.appendChild(el('div','price'+(isVoice(g)?'':' free'),isVoice(g)?som(N.umrbod)+' yoki obuna':'Bepul'));
     c.onclick=function(){openGame(g)};
     c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGame(g)}};
     grid.appendChild(c);
@@ -721,14 +962,67 @@ $('filters').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('button'):null; if(!b||!b.getAttribute('data-f'))return;
   filter=b.getAttribute('data-f');
   [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
-  renderGrid();
+  if(C)renderGrid();
 });
-$('q').addEventListener('input',renderGrid);
+$('q').addEventListener('input',function(){if(C)renderGrid()});
+$('sort').addEventListener('change',function(){sortBy=this.value;if(C)renderGrid()});
+
+/* ---------- OVOZLI VITRINA + NARXLAR ---------- */
+function renderBento(){
+  var b=$('bento'), list=voiceGames(); b.textContent='';
+  if(!list.length){$('ovozli').style.display='none';return}
+  list.forEach(function(g){
+    var t=el('button','tile'); t.type='button';
+    var bg=el('span','bg'); bg.style.backgroundImage='url("'+(g.hero||g.header||g.image||'')+'")'; t.appendChild(bg);
+    t.appendChild(el('b',null,g.name));
+    t.appendChild(el('span','pr','Umrbod '+som(N.umrbod)));
+    t.onclick=function(){openGame(g)}; b.appendChild(t);
+  });
+}
+function setPrice(id,n){var e=$(id);e.textContent=som(n).replace(/\u00a0so'm$/,'')+' ';e.appendChild(el('i',null,"so'm"))}
+function pickGame(id){
+  pickId=id;
+  [].forEach.call($('pick').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-id')===id?'true':'false')});
+  var g=C.games.filter(function(x){return x.id===id})[0]; $('pickName').textContent=g?g.name:'';
+}
+function renderPricing(){
+  var v=voiceGames(), free=C.games.length-v.length, save=N.oylik*12-N.yillik;
+  setPrice('pOy',N.oylik); setPrice('pYil',N.yillik); setPrice('pUmr',N.umrbod);
+  $('pYilIzoh').textContent=save>0?som(save)+' tejaysiz':'Oyiga ~'+som(Math.round(N.yillik/12));
+  $('subCnt').textContent="Hozir "+v.length+" ta ovozli o'yin ochiladi";
+  $('freeTxt').textContent=free+" ta matnli tarjima bepul.";
+  var p=$('pick'); p.textContent='';
+  v.forEach(function(g){
+    var b=el('button'); b.type='button'; b.setAttribute('data-id',g.id); b.setAttribute('aria-label',g.name); b.title=g.name;
+    addPoster(b,g.poster,g); b.onclick=function(){pickGame(g.id)}; p.appendChild(b);
+  });
+  if(v.length)pickGame(v[0].id);
+  $('cG').max=String(Math.max(1,v.length)); calc();
+}
+function subCost(m){return Math.floor(m/12)*N.yillik+Math.min((m%12)*N.oylik,N.yillik)}
+function calc(){
+  var g=+$('cG').value, m=+$('cM').value, life=g*N.umrbod, sub=subCost(m), r=$('cRes');
+  $('cGo').textContent=g+' ta'; $('cMo').textContent=m+' oy';
+  r.textContent='Umrbod: '; r.appendChild(el('b',null,som(life))); r.appendChild(document.createTextNode('. Obuna: ')); r.appendChild(el('b',null,som(sub)));
+  r.appendChild(document.createTextNode('. '+(life===sub?"Narxi bir xil: umrbod olsangiz, o'yinlar sizda qoladi.":life<sub?'Umrbod olish '+som(sub-life)+" arzon va o'yinlar sizda qoladi.":'Obuna '+som(life-sub)+' arzon va barcha ovozli o\'yinlar ochiq bo\'ladi.')));
+}
+$('cG').addEventListener('input',calc); $('cM').addEventListener('input',calc);
+$('buySub').addEventListener('click',function(){buy(document.querySelector('input[name=muddat]:checked').value)});
+$('buyLife').addEventListener('click',function(){var g=C&&C.games.filter(function(x){return x.id===pickId})[0];if(g)buy('umrbod',g)});
+$('freeBtn').addEventListener('click',function(){document.querySelector('#filters [data-f=text]').click();$('oyinlar').scrollIntoView()});
+$('askLink').href+='?title='+encodeURIComponent("O'yin so'rovi: ")+'&body='+encodeURIComponent("O'yin nomi:\nSteam havolasi:\nOvoz kerakmi yoki faqat matn:\n");
+window.addEventListener('satr:access',function(){if(C&&currentGame){var g=C.games.filter(function(x){return x.id===currentGame})[0];if(g)openGame(g,true)}});
+
+/* ---------- MOBIL MENYU ---------- */
+function setMenu(on){$('nav').classList.toggle('open',on);$('burger').setAttribute('aria-expanded',on?'true':'false')}
+$('burger').addEventListener('click',function(){setMenu(!$('nav').classList.contains('open'))});
+$('navlinks').addEventListener('click',function(){setMenu(false)});
+document.addEventListener('click',function(e){if(!$('nav').contains(e.target))setMenu(false)});
 
 /* ---------- NEWS + SOON ---------- */
 function renderNews(){
   var n=$('news'); n.textContent='';
-  (C.news||[]).forEach(function(it){
+  (C.news||[]).slice(0,newsAll?undefined:5).forEach(function(it){
     var g=it.game?C.games.filter(function(x){return x.id===it.game})[0]:null;
     var c=el('article','ncard'+(g?' link':''));
     if(g){
@@ -743,6 +1037,7 @@ function renderNews(){
     b.appendChild(meta); b.appendChild(el('h4',null,it.title)); if(it.text)b.appendChild(el('p',null,it.text));
     c.appendChild(b); n.appendChild(c);
   });
+  if(!newsAll&&C.news.length>5){var mb=el('button','btn ghost sm morenews','Yana '+(C.news.length-5)+' ta yangilik'); mb.type='button'; mb.onclick=function(){newsAll=true;renderNews()}; n.appendChild(mb)}
   if(!(C.news||[]).length)n.appendChild(el('div','empty','Hozircha yangilik yo\'q.'));
   var s=$('soon'); s.textContent='';
   (C.soon||[]).forEach(function(it){
@@ -771,7 +1066,7 @@ function openGame(g,fromHistory){
   km.appendChild(el('span',null,kindText(g)));
   if(g.size)km.appendChild(el('span',null,fmtSize(g.size)+' yuklab olish'));
   km.appendChild(el('span',null,'Windows 10/11'));
-  km.appendChild(el('span',null,'Bepul'));
+  km.appendChild(el('span',null,isVoice(g)?'Pullik':'Bepul'));
   tt.appendChild(km); top.appendChild(tt); m.appendChild(top);
 
   var body=el('div','mbody'), L=el('div','ml'), R=el('div','side');
@@ -792,7 +1087,8 @@ function openGame(g,fromHistory){
   if(g.disk)fact('Kerakli joy',fmtSize(g.disk));
   fact('Turi',kindText(g));
   fact('Platforma','Windows 10/11');
-  fact('Narxi','Bepul');
+  fact('Narxi',isVoice(g)?som(N.umrbod)+', umrbod':'Bepul');
+  if(g.size)fact('100 Mbit/s tezlikda',dlTime(g.size));
   fact('Til',"O'zbekcha");
   L.appendChild(facts);
   if(g.shots&&g.shots.length){
@@ -808,8 +1104,18 @@ function openGame(g,fromHistory){
     });
     L.appendChild(sh);
   }
-  var b1=el('a','btn red',"O'zbekcha qilish"); b1.href='SATR-Setup.exe'; b1.setAttribute('download',''); R.appendChild(b1);
-  R.appendChild(el('p','sidehint',"SATR launcher yuklab olinadi. Uni ochib, o'yinni toping va O'ZBEKCHA tugmasini yoqing."));
+  if(isVoice(g)){
+    if(hasAccess(g))R.appendChild(el('div','owned','Bu o\'yin sizda ochiq'));
+    else{
+      var bx=el('div','buybox');
+      [['Umrbod, shu o\'yin',som(N.umrbod)],['Obuna, hammasi','oyiga '+som(N.oylik)]].forEach(function(z){var r=el('div','r');r.appendChild(el('span',null,z[0]));r.appendChild(el('b',null,z[1]));bx.appendChild(r)});
+      var bl=el('button','btn red','Umrbod olish'); bl.type='button'; bl.onclick=function(){buy('umrbod',g)}; bx.appendChild(bl);
+      var bs=el('button','btn ghost','Obuna bo\'lish'); bs.type='button'; bs.onclick=function(){buy('oylik')}; bx.appendChild(bs);
+      R.appendChild(bx);
+    }
+  }
+  var b1=el('a','btn '+(isVoice(g)&&!hasAccess(g)?'ghost':'red'),isVoice(g)?'Launcherni yuklash':"O'zbekcha qilish"); b1.href='SATR-Setup.exe'; b1.setAttribute('download',''); R.appendChild(b1);
+  R.appendChild(el('p','sidehint',isVoice(g)?"Launcherda xarid qilgan Google hisobingiz bilan kiring va O'ZBEKCHA tugmasini yoqing.":"SATR launcher yuklab olinadi. Google bilan kirib, o'yinni toping va O'ZBEKCHA tugmasini yoqing."));
   if(g.appid){var b2=el('a','btn ghost','Steam sahifasi'); b2.href='https://store.steampowered.com/app/'+g.appid+'/'; b2.target='_blank'; b2.rel='noopener'; R.appendChild(b2)}
   var b3=el('button','btn ghost','Havolani nusxalash'); b3.type='button'; b3.onclick=function(){shareGame(g)}; R.appendChild(b3);
   var hs=el('div','ministeps'); hs.appendChild(el('b',null,"Qanday o'rnatiladi?"));
@@ -894,6 +1200,8 @@ $('lbclose').addEventListener('click',closeLB);
 /* ---------- KEYBOARD ---------- */
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'||e.key==='Esc'){
+    setMenu(false);
+    if(window.satrCloseBuy&&window.satrCloseBuy())return;
     if($('lb').classList.contains('on'))closeLB();
     else if($('modal').classList.contains('on'))closeModal();
     return;
@@ -930,7 +1238,7 @@ function scrollSpy(){
       [].forEach.call(links,function(a){a.classList.toggle('on',a.getAttribute('data-sec')===x.target.id)});
     });
   },{rootMargin:'-42% 0px -52% 0px',threshold:0});
-  ['oyinlar','qanday','yangiliklar','savollar'].forEach(function(id){var s=$(id);if(s)spy.observe(s)});
+  ['oyinlar','narxlar','qanday','yangiliklar','savollar'].forEach(function(id){var s=$(id);if(s)spy.observe(s)});
 }
 
 /* ---------- INIT ---------- */
@@ -947,7 +1255,7 @@ function animateNum(elm,to){
 }
 
 $('totop').addEventListener('click',function(){try{window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})}catch(e){window.scrollTo(0,0)}});
-var hero=$('hero');
+var hero=$('top');
 if(hero&&window.matchMedia&&window.matchMedia('(hover:hover)').matches){
   hero.addEventListener('mouseenter',function(){clearTimeout(timer)});
   hero.addEventListener('mouseleave',schedule);
@@ -959,13 +1267,10 @@ fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;retur
   C=c; C.games=C.games||[]; C.news=C.news||[]; C.soon=C.soon||[];
   C.games.forEach(function(g){if(!Array.isArray(g.shots))g.shots=[]});
   C.games.sort(function(a,b){return (b.updated||'').localeCompare(a.updated||'')||a.name.localeCompare(b.name)});
-  var cnt=counts();
-  [].forEach.call(document.querySelectorAll('#filters button'),function(b){
-    var f=b.getAttribute('data-f'), s=b.querySelector('.n'); if(s)s.textContent=String(cnt[f]||0);
-  });
-  animateNum($('stGames'),cnt.all); animateNum($('stVoice'),cnt.voice);
+  var cnt=updateCounts();
+  animateNum($('stFree'),cnt.text); animateNum($('stGames'),cnt.all); animateNum($('stVoice'),cnt.voice);
   featured=featuredGames();
-  buildHero(); renderGrid(); renderNews(); reveal();
+  buildHero(); renderBento(); renderGrid(); renderPricing(); renderNews(); reveal();
   var g=gameFromHash(); if(g)openGame(g,true);
 }).catch(function(){
   var grid=$('grid'); grid.textContent='';
@@ -977,5 +1282,6 @@ fetch('catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;retur
 })();
 </script>
 <script type="module" src="auth.js"></script>
+<script type="module" src="tolov.js"></script>
 </body>
 </html>

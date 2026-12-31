@@ -1,0 +1,11 @@
+(c) 2026 SATR. Barcha huquqlar himoyalangan. All rights reserved.
+
+SATR tayyorlagan o'zbekcha matn, ovoz, launcher, sayt va logotipni SATR'ning yozma
+ruxsatisiz nusxalash, tarqatish, sotish yoki o'zgartirib chiqarish taqiqlanadi.
+Shaxsiy foydalanish shartlari: https://satr-uz.github.io/shartlar.html
+
+The Uzbek text, voice files, launcher, website and logo made by SATR may not be copied,
+redistributed, sold or modified without written permission from SATR.
+
+O'yinlar, ularning nomlari va asl fayllari o'z egalariga tegishli.
+All games, names and original assets belong to their respective owners.
