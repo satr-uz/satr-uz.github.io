@@ -650,6 +650,35 @@
    ]
   },
   {
+   "id": "split-happens",
+   "name": "Split Happens",
+   "kind": "Ovoz + matn",
+   "version": "1.0.0",
+   "appid": "4408560",
+   "steam_dir": "SplitHappens",
+   "exe": "SplitHappens.exe",
+   "process": "SplitHappens-Win64-Shipping",
+   "launch": "steam",
+   "description": "Matn, menyu, plakat va belgilar o'zbekcha. Stiv va e'lonlarning 65 ta replikasi o'zbekcha ovozda.",
+   "note": "O'yinda English o'rnida: Til → O'zbekcha. Ayrim mayda yozuvlar inglizcha qolgan.",
+   "size": 40440584,
+   "sha256": "d53ccdbc419b5b269220e0006aa77bff3fef6ec866f8f282aa3e3ab59e43dd8c",
+   "updated": "2026-12-31",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/split-happens-1.0.0.satr",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/6b14b36724730821c678da849f41c30f16342a15/header.jpg?t=1796407218",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/852be0718567ba3c8f30dd59a4755a061429fe5b/library_capsule_2x.jpg?t=1796407218",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/be1078b18861620ed54c0074c68e01a4a4ab99db/library_hero.jpg?t=1796407218",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/6b14b36724730821c678da849f41c30f16342a15/header.jpg?t=1796407218",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/3daa3a52ed7946fda14b7cdbcab07bb90b84e697/ss_3daa3a52ed7946fda14b7cdbcab07bb90b84e697.jpg?t=1796407218",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/105f771ec8b4c3c90b81190ab100720aeb6bbbdc/ss_105f771ec8b4c3c90b81190ab100720aeb6bbbdc.jpg?t=1796407218",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/961bafaef1c566e5c605a04902a5c41ad32f9a10/ss_961bafaef1c566e5c605a04902a5c41ad32f9a10.jpg?t=1796407218",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4408560/0b9e7d3a58943ac36768a222131d3431d6ccb575/ss_0b9e7d3a58943ac36768a222131d3431d6ccb575.jpg?t=1796407218"
+   ],
+   "paid": true,
+   "enc": 1
+  },
+  {
    "id": "summits-wrong",
    "name": "Summit's Wrong",
    "kind": "Matn",
@@ -730,6 +759,12 @@
  "site": "https://satr-uz.github.io/",
  "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2026-12-31",
+   "title": "Split Happens endi o'zbekcha - ovoz ham, matn ham!",
+   "text": "Eski atom stansiyasini do'stlar bilan boshqaring: menyu, topshiriqlar, plakatlar va ovozlar o'zbek tilida.",
+   "game": "split-happens"
+  },
   {
    "date": "2026-12-31",
    "title": "Marvel's Spider-Man Remastered endi to'liq o'zbekcha!",
