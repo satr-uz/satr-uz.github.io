@@ -1,7 +1,7 @@
 {
  "format": 1,
  "title": "SATR - O'zbekcha o'yinlar",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "games": [
   {
    "id": "50-trillion-grains",
@@ -754,11 +754,59 @@
    ],
    "paid": true,
    "enc": 1
+  },
+  {
+   "id": "what-the-boom",
+   "name": "WHAT THE BOOM AM I?",
+   "kind": "Ovoz + matn",
+   "version": "1.0.0",
+   "appid": "5283140",
+   "steam_dir": "WHAT THE BOOM AM I",
+   "exe": "WHAT THE BOOM AM I.exe",
+   "process": "WHAT THE BOOM AM I",
+   "launch": "steam",
+   "description": "Butun o'yin o'zbek tilida: menyular, qoidalar, kartalar va topiladigan so'zlar. Boshlovchining 92 ta gapi o'zbekcha ovozda.",
+   "note": "O'yinda: Settings → Language → O'zbek, Announcer Language ham O'zbek. Polyak tili o'rnida turadi.",
+   "size": 22676200,
+   "sha256": "5d16b4c201c91867671142dc4a2b40e919c7f59fb8bc3b2b97c5c6abe5e3f645",
+   "updated": "2027-01-01",
+   "url": "https://github.com/satr-uz/satr-uz.github.io/releases/download/paketlar/what-the-boom-1.0.0.satr",
+   "disk": 112382701,
+   "detect": [
+    {
+     "path": "WHAT THE BOOM AM I_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-polish(pl)_assets_all.bundle",
+     "src_size": 37611,
+     "dst_size": 35650
+    },
+    {
+     "path": "WHAT THE BOOM AM I_Data/sharedassets0.resource",
+     "src_size": 42674720,
+     "dst_size": 71388384
+    }
+   ],
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/55cdc4d7291a0873c4bb71fe4b6bc1871bb7be02/header.jpg?t=1798628560",
+   "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/ee979f77a020abaac73bdacbb4a0a4dd0eb0aea0/library_capsule_2x.jpg?t=1798628560",
+   "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/74b1b32f8cfc3062baa70fd89212205967d427d1/library_hero.jpg?t=1798628560",
+   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/55cdc4d7291a0873c4bb71fe4b6bc1871bb7be02/header.jpg?t=1798628560",
+   "shots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/3585953d26d342458b8c8654e5065cd5c895a40f/ss_3585953d26d342458b8c8654e5065cd5c895a40f.jpg?t=1798628560",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/9fbcf7afaa6c17b693b6673ec380d7f14fb84492/ss_9fbcf7afaa6c17b693b6673ec380d7f14fb84492.jpg?t=1798628560",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/b21dd245dd907861bb3ae134e45c8e0aee894b0f/ss_b21dd245dd907861bb3ae134e45c8e0aee894b0f.jpg?t=1798628560",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/263d1a3f759688afd4d75c893efdbe153b7b60dc/ss_263d1a3f759688afd4d75c893efdbe153b7b60dc.jpg?t=1798628560"
+   ],
+   "paid": true,
+   "enc": 1
   }
  ],
  "site": "https://satr-uz.github.io/",
  "stats": "https://satr-uz.goatcounter.com/count",
  "news": [
+  {
+   "date": "2027-01-01",
+   "title": "WHAT THE BOOM AM I? endi o'zbekcha - boshlovchi ham o'zbekcha gapiradi!",
+   "text": "Peshonangizdagi so'zni bomba portlashidan oldin toping: butun o'yin va boshlovchi ovozi o'zbek tilida.",
+   "game": "what-the-boom"
+  },
   {
    "date": "2026-12-31",
    "title": "Split Happens endi o'zbekcha - ovoz ham, matn ham!",
